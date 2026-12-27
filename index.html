@@ -146,16 +146,21 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .scen .sd{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0 0 12px}
 .scen .sdate{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--green)}
 .scen .sdate small{display:block;font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
-details.assump{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
-details.assump summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px}
-details.assump summary::-webkit-details-marker{display:none}
-details.assump summary .chev{transition:transform .2s;color:var(--faint)}
-details.assump[open ] summary .chev{transform:rotate(90deg)}
-.slider-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid #eef2ee}
-.slider-row label{font-size:14.5px;font-weight:600}
-.slider-row .hint{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.5;margin-top:-2px}
-.slider-row output{font-weight:800;font-size:16px;color:var(--green);min-width:96px;text-align:right}
-.slider-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--green2);height:36px;margin:0;cursor:pointer}
+.graph-row{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:22px;align-items:start;margin-top:6px}
+.graph-row .curve-wrap{margin-top:14px;min-width:0}
+@media(max-width:860px){.graph-row{grid-template-columns:1fr;gap:6px}}
+.assump-panel{background:#fbfcfb;border:1px solid var(--line);border-radius:16px;padding:16px 18px 8px;margin-top:14px}
+.assump-panel h3{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
+.assump-intro{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid #eef2ee}
+.slider-row label{font-size:13.5px;font-weight:600;line-height:1.35}
+.slider-row .hint{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:-2px}
+.slider-row output{font-weight:800;font-size:15px;color:var(--green);text-align:right;white-space:nowrap}
+.slider-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--green2);height:34px;margin:0;cursor:pointer}
+.assump-result{background:var(--green-soft);border:1px solid var(--green-mid);
+  border-radius:12px;padding:10px 13px;margin:12px 0 2px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.assump-result b{color:var(--green)}
+.assump-result .delta{color:var(--muted)}
 
 /* receipts */
 .receipts{width:100%;border-collapse:collapse;font-size:14px}
@@ -310,7 +315,32 @@ footer strong{color:var(--muted)}
       <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">The median — as likely to beat it as to miss it.</div></div>
       <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this if you need a date you can rely on.</div></div>
     </div>
+    <div class="graph-row">
     <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 300" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg></div>
+    <aside class="assump-panel" aria-label="Forecast assumptions">
+      <h3>Assumptions — drag to redraw</h3>
+      <p class="assump-intro">Move any slider and the curve and tiles redraw instantly. <a href="#how" data-view-link="how">How the simulation works</a></p>
+      <p class="assump-result" id="assump-result" role="status" aria-live="polite"></p>
+      <div class="slider-row">
+        <label for="sl-supply">Green cards per year for this line (typical year)</label>
+        <output id="out-supply" for="sl-supply"></output>
+        <div class="hint" id="hint-supply"></div>
+        <input type="range" id="sl-supply" min="1500" max="16000" step="100">
+      </div>
+      <div class="slider-row">
+        <label for="sl-attr">Queue exits per year</label>
+        <output id="out-attr" for="sl-attr"></output>
+        <div class="hint">People ahead who leave without a card — denials, withdrawals, duplicates resolved, aging out. Measured floor ≈6%/yr (India EB-2/EB-3); borrowed prior elsewhere. <a href="#data" data-view-link="data">Receipts</a></div>
+        <input type="range" id="sl-attr" min="0" max="10" step="0.5">
+      </div>
+      <div class="slider-row">
+        <label for="sl-addon">People ahead not yet in the official list</label>
+        <output id="out-addon" for="sl-addon"></output>
+        <div class="hint" id="hint-addon"></div>
+        <input type="range" id="sl-addon" min="0" max="80" step="2">
+      </div>
+    </aside>
+    </div>
     <div class="stats">
       <div class="stat"><div class="sv" id="st-ahead">—</div><div class="sl">Filed I-485s ahead of you in this category<span class="tag pub">Published</span></div></div>
       <div class="stat"><div class="sv" id="st-effective">—</div><div class="sl">Effective demand after duplicates &amp; unfiled cases<span class="tag mod">Modeled</span></div></div>
@@ -358,34 +388,6 @@ footer strong{color:var(--muted)}
       </button>
     </div>
 
-    <details class="assump" id="assump">
-      <summary><span class="chev" aria-hidden="true">▸</span> How this forecast works — assumptions you can change</summary>
-      <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:4px 0 6px">
-        In plain words: we replay the line month by month, 3,000 times. Every replay has slightly different luck —
-        more or fewer green cards that year, more or fewer <strong>queue exits</strong> (people who leave the line),
-        and more or fewer people ahead who are not yet in the official list. The curve above is just the share of
-        replays in which everyone ahead of you has been served or has left by each date. Move any slider and the
-        forecast redraws instantly, so you can see what each assumption is worth.
-      </p>
-      <div class="slider-row">
-        <label for="sl-supply">Green cards per year for this line (typical year)</label>
-        <output id="out-supply" for="sl-supply"></output>
-        <div class="hint" id="hint-supply"></div>
-        <input type="range" id="sl-supply" min="1500" max="16000" step="100">
-      </div>
-      <div class="slider-row">
-        <label for="sl-attr">Queue exits per year</label>
-        <output id="out-attr" for="sl-attr"></output>
-        <div class="hint">People ahead of you who leave the line without a green card — denials, withdrawals, moving to another country, duplicate filings being resolved, children aging out. We measured a floor for this: one group (EB-2 + EB-3 India, 2014 priority dates) shrank by 179 people in 32 days when nobody in it could file or be approved — at least about 6% a year. That measurement is India EB-2/EB-3; for other countries we borrow it as a starting prior (estimated, not measured there). Source: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS pending-case inventories, Sep–Nov 2026</a>.</div>
-        <input type="range" id="sl-attr" min="0" max="10" step="0.5">
-      </div>
-      <div class="slider-row">
-        <label for="sl-addon">People ahead not yet in the official list</label>
-        <output id="out-addon" for="sl-addon"></output>
-        <div class="hint" id="hint-addon"></div>
-        <input type="range" id="sl-addon" min="0" max="80" step="2">
-      </div>
-    </details>
   </section>
   </div>
 
@@ -863,16 +865,16 @@ function defaults(){
 function scenCopy(){
   var over = country().oversub, name = country().short;
   $("scen-sub").innerHTML = over
-    ? 'One thing matters more than everything else: how many <strong>unused visas from other countries</strong> (“spillover”) reach '+name+' each year. Tap a scenario to redraw the curve — or open the assumptions and set your own numbers.'
-    : 'One thing matters more than everything else: how large the <strong>overall employment-based visa pool</strong> is each year, and how much demand surges in your line. Tap a scenario to redraw the curve — or open the assumptions and set your own numbers.';
+    ? 'One thing matters more than everything else: how many <strong>unused visas from other countries</strong> (“spillover”) reach '+name+' each year. Tap a scenario to redraw the curve — or set your own numbers with the sliders beside the curve above.'
+    : 'One thing matters more than everything else: how large the <strong>overall employment-based visa pool</strong> is each year, and how much demand surges in your line. Tap a scenario to redraw the curve — or set your own numbers with the sliders beside the curve above.';
   $("scen-heavy-title").textContent = over ? "Heavy spillover" : "Generous supply";
   SCEN.heavy.label = over ? "Heavy spillover" : "Generous supply";
   $("scen-heavy-desc").textContent = over
     ? "Other countries use fewer visas than their share, so large numbers of unused visas flow to "+name+", year after year. The line moves much faster."
     : "The overall pool is large — for example, unused family-sponsored numbers spill into employment-based — and demand in your line stays moderate. The front moves much faster.";
   $("scen-base-desc").textContent = over
-    ? "A moderate amount of unused visas on top of "+name+"'s base share of about 2,800 a year in this category. This is the forecast above."
-    : "Supply near the recent pace for this line (see the assumptions for the number). This is the forecast above.";
+    ? "A moderate amount of unused visas on top of "+name+"'s base share of about 2,800 a year in this category."
+    : "Supply near the recent pace for this line (see the assumptions for the number).";
   $("scen-retro-desc").textContent = over
     ? "Demand surges back, unused visas dry up, and the front of the line stalls or moves backward (“retrogression”) — exactly what the January bulletin warns may happen."
     : "Demand surges, the pool shrinks, and the front of the line stalls or moves backward (“retrogression”) — exactly what the January bulletin warns may happen.";
@@ -888,6 +890,7 @@ function render(){
   if(!pdValid){
     $("hero-eyebrow").textContent = lineName()+" · priority date needed";
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
+    var ar0=$("assump-result"); if(ar0) ar0.textContent = "Pick your priority-date month and year above, then drag these sliders to see the forecast move.";
     $("hero-sub").innerHTML = "Your priority date is your place in line, and the forecast cannot run without it. Choose the <strong>month and year</strong> above — the exact day can stay blank if you don't know it.";
     return;
   }
@@ -907,11 +910,20 @@ function render(){
     (mi(state.year,state.month)===mi(b.fa[0],b.fa[1]) && (state.day||1) < b.fa[2])));
 
   var pdLabel = MONTHS_FULL[state.month-1]+" "+(state.day?state.day+", ":"")+state.year;
+  /* A supply level that matches no scenario card is a custom assumption:
+     say so in the eyebrow and un-press the scenario cards, so moving the
+     slider visibly changes state instead of leaving "Base case" lit. */
+  var scenSupplyNow = Math.round(c.supply*SCEN[state.scen].mult/100)*100;
+  var isCustom = state.supply !== scenSupplyNow;
   $("hero-eyebrow").textContent = lineName()+" · priority date "+pdLabel+" · "+
     (state.status==="pending" ? "I-485 pending" : "I-140 approved, not filed")+" · "+
-    (state.model==="sim" ? SCEN[state.scen].label : MODELS[state.model].label+" model");
+    (state.model==="sim" ? (isCustom ? "Custom assumptions" : SCEN[state.scen].label) : MODELS[state.model].label+" model");
 
   var curveWrap = document.querySelector(".curve-wrap");
+  function setCurveVisible(v){
+    curveWrap.style.display = v ? "" : "none";
+    curveWrap.parentNode.style.gridTemplateColumns = v ? "" : "1fr";
+  }
   var trend = trendCalc(), bounds = supplyBounds(sim.effective);
   modelExplain(trend, bounds);
   function setMarkers(l20,v20,n20,l50,v50,n50,l80,v80,n80){
@@ -923,7 +935,7 @@ function render(){
     $("hero-answer").innerHTML = 'Unavailable <span class="pct">this month</span>';
     $("hero-sub").innerHTML = "The January 2027 bulletin lists "+lineName()+" Final Action as <strong>Unavailable</strong> — no visa numbers are being issued in this line right now, whatever your priority date. All three models agree there is no honest date to give until numbers resume, usually with the new fiscal year in October. Check the next bulletin.";
     setMarkers("20% chance by","—","","50% chance by","—","","80% chance by","—","");
-    curveWrap.style.display = "none";
+    setCurveVisible(false);
   } else if(alreadyCurrent){
     $("hero-answer").innerHTML = 'Your date is <span class="pct">current now</span>';
     var faText = b.fa==="C"
@@ -936,7 +948,7 @@ function render(){
     setMarkers("20% chance by","Now","Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.",
                "50% chance by","Now","The median — as likely to beat it as to miss it.",
                "80% chance by","Now","Plan around this if you need a date you can rely on.");
-    curveWrap.style.display = "none";
+    setCurveVisible(false);
   } else if(state.model==="trend" && (!trend || trend.months===null)){
     $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
     $("hero-sub").innerHTML = !trend
@@ -945,7 +957,7 @@ function render(){
     setMarkers("Trend date","—","No verified rate for this line.",
                "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.",
                "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
-    curveWrap.style.display = "";
+    setCurveVisible(true);
     drawCurve(sim, null);
   } else if(state.model==="trend"){
     $("hero-answer").innerHTML = 'Trend says <span class="pct">'+fmtMI(START+trend.months)+'</span>';
@@ -956,7 +968,7 @@ function render(){
     setMarkers("Final Action "+trend.startLabel.replace("January","Jan"),fmtDateArr(trend.faThen),trend.fallback?"Where the cutoff stood a year ago.":"Where the cutoff stood five years ago.",
                "Trend date",fmtMI(START+trend.months),"If the "+(trend.fallback?"last 12 months'":"five-year average")+" speed simply continues.",
                "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.");
-    curveWrap.style.display = "";
+    setCurveVisible(true);
     drawCurve(sim, {type:"trend", months:trend.months});
   } else if(state.model==="supply"){
     $("hero-answer").innerHTML = 'Between <span class="pct">'+fmtMI(START+bounds.earliest)+'</span> and '+fmtMI(START+bounds.latest);
@@ -964,15 +976,15 @@ function render(){
     setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(state.supply*SCEN.heavy.mult)+" green cards a year, every year.",
                "At base supply",fmtMI(START+bounds.mid),fmt(state.supply)+" a year, every year.",
                "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(state.supply*SCEN.retro.mult)+" a year, every year.");
-    curveWrap.style.display = "";
+    setCurveVisible(true);
     drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
   } else {
     $("hero-answer").innerHTML = '<span class="pct">50% chance</span> current by '+fmtMI(START+sim.p50);
-    $("hero-sub").innerHTML = "Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead of you and the assumptions below — 3,000 simulated futures, not one guessed date. There is a <strong>20% chance by "+fmtMI(START+sim.p20)+"</strong> and an <strong>80% chance by "+fmtMI(START+sim.p80)+"</strong>.";
+    $("hero-sub").innerHTML = "Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead of you and your assumptions beside the curve — 3,000 simulated futures, not one guessed date. There is a <strong>20% chance by "+fmtMI(START+sim.p20)+"</strong> and an <strong>80% chance by "+fmtMI(START+sim.p80)+"</strong>.";
     setMarkers("20% chance by",fmtMI(START+sim.p20),"Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.",
                "50% chance by",fmtMI(START+sim.p50),"The median — as likely to beat it as to miss it.",
                "80% chance by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
-    curveWrap.style.display = "";
+    setCurveVisible(true);
     drawCurve(sim, null);
   }
   var we=$("worked-example");
@@ -1003,7 +1015,29 @@ function render(){
                       seedBase+"|"+scenSupply+"|"+state.attr+"|"+state.addon);
     document.querySelector('[data-scen-date="'+k+'"]').textContent =
       unavailable ? "—" : (alreadyCurrent ? "Now" : fmtMI(START+s2.p50));
+    var card = document.querySelector('button[data-scen="'+k+'"]');
+    if(card) card.setAttribute("aria-pressed", (k===state.scen && !isCustom) ? "true" : "false");
   });
+
+  /* Live readout inside the assumptions panel: the effect of the sliders,
+     visible right where the hand is, with the shift vs default assumptions. */
+  var ar = $("assump-result");
+  if(ar){
+    if(unavailable){
+      ar.innerHTML = "No numbers are being issued in this line this month — assumptions can't move a date that doesn't exist yet.";
+    } else if(alreadyCurrent){
+      ar.innerHTML = "Your date is <b>current now</b> — no assumptions needed.";
+    } else {
+      var baseSim = simulate(state.country, state.cat, q, c.supply, c.attr, d.addon,
+                             seedBase+"|"+c.supply+"|"+c.attr+"|"+d.addon);
+      var delta = sim.p50 - baseSim.p50;
+      var deltaText = delta===0
+        ? " <span class=\"delta\">(the default-assumptions answer)</span>"
+        : " <span class=\"delta\">("+Math.abs(delta)+" mo "+(delta<0?"earlier":"later")+" than default assumptions, "+fmtMI(START+baseSim.p50)+")</span>";
+      ar.innerHTML = "With your assumptions: <b>50% by "+fmtMI(START+sim.p50)+"</b>"+deltaText
+        +" · 20% by "+fmtMI(START+sim.p20)+" · 80% by "+fmtMI(START+sim.p80)+".";
+    }
+  }
 
   var slS=$("sl-supply"), slA=$("sl-attr"), slD=$("sl-addon");
   slS.min = Math.min(1500, Math.max(100, Math.floor(c.supply*0.35/100)*100));
@@ -1013,11 +1047,11 @@ function render(){
   $("out-attr").textContent = state.attr+"% / yr";
   $("out-addon").textContent = "+"+state.addon+"%";
   $("hint-supply").innerHTML = country().oversub
-    ? country().short+"'s base share in "+CAT_LABEL[state.cat]+" is about 2,800 a year before unused visas from other countries are added. Base case: "+fmt(c.supply)+"/yr. Heavy spillover (many unused visas): "+fmt(c.supply*SCEN.heavy.mult)+"/yr. Retrogression (almost none): "+fmt(c.supply*SCEN.retro.mult)+"/yr. Each simulated year varies around the number you set."
-    : "This line is not capped at 2,800 the way oversubscribed countries are — it draws on the "+CAT_LABEL[state.cat]+" pool of roughly 40,000 visas a year (more when unused family numbers spill over), shared across countries. Base case for "+country().short+": "+fmt(c.supply)+"/yr. Generous supply: "+fmt(c.supply*SCEN.heavy.mult)+"/yr. Retrogression: "+fmt(c.supply*SCEN.retro.mult)+"/yr. Each simulated year varies around the number you set.";
+    ? "Base share ≈2,800/yr before spillover. Base case "+fmt(c.supply)+"/yr · heavy spillover "+fmt(c.supply*SCEN.heavy.mult)+"/yr · retrogression "+fmt(c.supply*SCEN.retro.mult)+"/yr."
+    : "Draws on the "+CAT_LABEL[state.cat]+" pool of roughly 40,000/yr, shared across countries. Base case "+fmt(c.supply)+"/yr · generous "+fmt(c.supply*SCEN.heavy.mult)+"/yr · retrogression "+fmt(c.supply*SCEN.retro.mult)+"/yr.";
   $("hint-addon").innerHTML = state.status==="pending"
-    ? "People ahead of you whom the official USCIS list cannot see yet — for example, cases at U.S. consulates abroad and approved petitions whose owners have not filed Form I-485. Default +12% when your own I-485 is pending."
-    : "You are not in the official list yet, and neither are many people ahead of you. Default +38% covers that unseen group, spouses and children included (about 2.1 people per worker).";
+    ? "Cases the USCIS list can't see — consular cases, approved petitions not yet filed. Default +12% with a pending I-485."
+    : "You and many ahead of you aren't in the list yet. Default +38%, spouses and children included.";
 }
 
 /* ---------- intake wiring ---------- */
@@ -1069,9 +1103,24 @@ function render(){
     this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
     render();
   });
-  $("sl-supply").addEventListener("input",function(){state.supply=+this.value;render()});
-  $("sl-attr").addEventListener("input",function(){state.attr=+this.value;render()});
-  $("sl-addon").addEventListener("input",function(){state.addon=+this.value;render()});
+  /* Assumption sliders: update the value label synchronously, coalesce the
+     5-simulation redraw to one per animation frame so dragging stays smooth,
+     and switch off the trend model — it ignores these assumptions, which
+     made the sliders look dead. (Same rule the scenario cards already use.) */
+  var renderQueued = false;
+  function queueRender(){
+    if(renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(function(){ renderQueued = false; render(); });
+  }
+  function sliderMoved(){
+    if(state.model==="trend"){ state.model="sim";
+      document.querySelectorAll("#model-tabs button").forEach(function(x){x.setAttribute("aria-selected", x.dataset.model==="sim"?"true":"false")}); }
+    queueRender();
+  }
+  $("sl-supply").addEventListener("input",function(){state.supply=+this.value;$("out-supply").textContent=fmt(state.supply)+" / yr";sliderMoved()});
+  $("sl-attr").addEventListener("input",function(){state.attr=+this.value;$("out-attr").textContent=state.attr+"% / yr";sliderMoved()});
+  $("sl-addon").addEventListener("input",function(){state.addon=+this.value;$("out-addon").textContent="+"+state.addon+"%";sliderMoved()});
 
   render();
 })();
