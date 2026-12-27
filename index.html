@@ -67,7 +67,6 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .pd-row{display:flex;gap:8px}
 .pd-row select{flex:1 1 0;width:100%;appearance:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
   font-size:15.5px;font-weight:600;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6b61' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;cursor:pointer;min-width:0}
-.pd-row select.day{flex:0 1 92px}
 .toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 @media(max-width:680px){.toggle-row{grid-template-columns:1fr}}
 .toggle-opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .18s}
@@ -295,10 +294,9 @@ footer strong{color:var(--muted)}
         <div class="pd-row">
           <select id="pd-month" required aria-required="true" aria-label="Priority date month, required"></select>
           <select id="pd-year" required aria-required="true" aria-label="Priority date year, required"></select>
-          <select id="pd-day" class="day" aria-label="Exact day, if you know it"></select>
         </div>
-        <p class="pd-help">Your place-in-line date — usually when PERM or I-140 was filed. <strong>Month + year required</strong>; day optional.</p>
-        <p class="pd-error" id="pd-error" role="alert">Pick your priority-date <strong>month and year</strong> — no place in line, no forecast. Day can stay blank.</p>
+        <p class="pd-help">Your place-in-line date — usually when PERM or I-140 was filed. <strong>Month + year is enough</strong> — queue data is monthly.</p>
+        <p class="pd-error" id="pd-error" role="alert">Pick your priority-date <strong>month and year</strong> — no place in line, no forecast.</p>
       </div>
     </div>
     <div class="field" style="margin-top:22px">
@@ -637,7 +635,7 @@ var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov",
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var START = 2027*12 + 0; /* Jan 2027, month index */
 
-var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, day:0, status:"pending", scen:"base",
+var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, status:"pending", scen:"base",
              supply:null, attr:null, addon:null};
 
 /* ---------- helpers ---------- */
@@ -657,7 +655,7 @@ function gauss(rng){var u=0,v=0;while(!u)u=rng();while(!v)v=rng();return Math.sq
 function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
 
 /* ---------- queue math ---------- */
-function queueAhead(countryCode, cat, y, m, day){
+function queueAhead(countryCode, cat, y, m){
   var inv = INVENTORY[countryCode][cat], mod = MODEL[countryCode][cat];
   var byYear = [], filed = 0;
   var userMI = mi(y,m);
@@ -667,7 +665,6 @@ function queueAhead(countryCode, cat, y, m, day){
     for(var mm=1; mm<=12; mm++){
       var idx = yr===0 ? -1 : mi(yr,mm);
       if(yr===0 || idx < userMI) sum += months[mm-1];
-      else if(idx === userMI && day>1) sum += months[mm-1] * (day-1)/30;
     }
     if(sum>0){ byYear.push({label: yr===0 ? mod.priorLabel : String(yr), n:sum, est:false}); filed += sum; }
   });
@@ -722,7 +719,7 @@ function trendCalc(){
   var faThen = mi(then[0],then[1]) + (then[2]-1)/30;
   var advance = faNow - faThen;               /* PD-months gained in window */
   var rate = advance/windowMonths;            /* PD-months per calendar month */
-  var pd = mi(state.year,state.month) + ((state.day||1)-1)/30;
+  var pd = mi(state.year,state.month);
   var gap = pd - faNow;
   var out = {rate:rate, advance:advance, gap:gap, faThen:then,
              windowMonths:windowMonths, startLabel:startLabel, fallback:fallback};
@@ -851,8 +848,8 @@ function drawQueue(q){
 
 function drawStand(){
   var b = BULLETIN[state.country][state.cat];
-  var pd = mi(state.year,state.month) + ((state.day||15)-1)/30;
-  var pdLabel = MONTHS[state.month-1]+" "+(state.day?state.day+", ":"")+state.year;
+  var pd = mi(state.year,state.month) + 0.5; /* mid-month: intake is month + year only */
+  var pdLabel = MONTHS[state.month-1]+" "+state.year;
   function pt(x,color,title,date,above){
     return '<div class="stand-pt" style="left:'+x+'%;background:'+color+'"></div>'
       + '<div class="stand-lab'+(above?" above":"")+'" style="left:'+x+'%"><b style="color:'+color+'">'+title+'</b><span>'+date+'</span></div>';
@@ -880,15 +877,21 @@ function drawStand(){
     + pt(pos(fa), "#84948a", "Final Action", fmtDateArr(b.fa))
     + pt(pos(dff), "#549a72", "Dates for Filing", fmtCutoff(b.dff))
     + pt(pos(pd), "#0b5d3b", "Your priority date", pdLabel, true);
-  var gapFA = Math.round(pd-fa), gapDFF = Math.round(pd-dff);
+  var pdMI = mi(state.year,state.month), faMI = mi(b.fa[0],b.fa[1]);
+  var dffMI = dffIsC ? null : mi(b.dff[0],b.dff[1]);
   function gapText(g, name){
-    if(g<=0) return "Your date is already before the "+name+" date";
     var y = Math.floor(g/12), m = g%12;
     return "Your date is <strong>"+(y?y+" yr ":"")+(m?m+" mo ":"")+"</strong>past "+name;
   }
-  $("stand-sub").innerHTML = src + gapText(gapFA,"Final Action")
-    + "; " + ((dffIsC || gapDFF<=0) ? "you are inside Dates for Filing — filing open when USCIS uses that chart."
-                        : gapText(gapDFF,"Dates for Filing").replace("Your date is","it is") + " — filing door hasn't reached you yet.");
+  /* Intake is month + year, so a PD in the cutoff month itself is
+     undecidable here — the exact day decides. Say so. */
+  var faText = pdMI < faMI ? "Your date is already before the Final Action date"
+    : pdMI === faMI ? "Your priority month is the Final Action month — your exact day decides whether you're already current; check the bulletin"
+    : gapText(pdMI-faMI, "Final Action");
+  var dffText = (dffIsC || pdMI < dffMI) ? "you are inside Dates for Filing — filing open when USCIS uses that chart."
+    : pdMI === dffMI ? "your priority month is the Dates for Filing month — your exact day decides filing eligibility; check the bulletin."
+    : gapText(pdMI-dffMI, "Dates for Filing").replace("Your date is","it is") + " — filing door hasn't reached you yet.";
+  $("stand-sub").innerHTML = src + faText + "; " + dffText;
 }
 
 function defaults(){
@@ -929,7 +932,7 @@ function render(){
     $("hero-eyebrow").textContent = lineName()+" · priority date needed";
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
     var ar0=$("assump-result"); if(ar0) ar0.textContent = "Pick month + year above, then drag sliders.";
-    $("hero-sub").innerHTML = "Priority date = your place in line; forecast needs it. Pick <strong>month + year</strong> above — day optional.";
+    $("hero-sub").innerHTML = "Priority date = your place in line; forecast needs it. Pick <strong>month + year</strong> above.";
     return;
   }
   var c = model(), d = defaults();
@@ -937,17 +940,18 @@ function render(){
   if(state.attr===null) state.attr = d.attr;
   if(state.addon===null) state.addon = d.addon;
 
-  var q = queueAhead(state.country, state.cat, state.year, state.month, state.day);
-  var seedBase = [state.cat,state.year,state.month,state.day,state.status].join("|");
+  var q = queueAhead(state.country, state.cat, state.year, state.month);
+  var seedBase = [state.cat,state.year,state.month,0,state.status].join("|"); /* 0 keeps prior simulation seeds */
   var sim = simulate(state.country, state.cat, q, state.supply, state.attr, state.addon,
                      seedBase+"|"+state.supply+"|"+state.attr+"|"+state.addon);
   var b = BULLETIN[state.country][state.cat];
   var unavailable = b.fa==="U";
-  var alreadyCurrent = b.fa==="C" || (!unavailable &&
-    (mi(state.year,state.month) < mi(b.fa[0],b.fa[1]) ||
-    (mi(state.year,state.month)===mi(b.fa[0],b.fa[1]) && (state.day||1) < b.fa[2])));
+  var pdMI = mi(state.year,state.month);
+  var alreadyCurrent = b.fa==="C" || (!unavailable && pdMI < mi(b.fa[0],b.fa[1]));
+  var cutoffNote = (!unavailable && b.fa!=="C" && pdMI===mi(b.fa[0],b.fa[1]))
+    ? " Your priority month matches the Final Action month — your exact day decides whether you're already current; check the bulletin." : "";
 
-  var pdLabel = MONTHS_FULL[state.month-1]+" "+(state.day?state.day+", ":"")+state.year;
+  var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
   /* A supply level that matches no scenario card is a custom assumption:
      say so in the eyebrow and un-press the scenario cards, so moving the
      slider visibly changes state instead of leaving "Base case" lit. */
@@ -988,9 +992,9 @@ function render(){
     setCurveVisible(false);
   } else if(state.model==="trend" && (!trend || trend.months===null)){
     $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
-    $("hero-sub").innerHTML = !trend
+    $("hero-sub").innerHTML = (!trend
       ? "Current in Jan 2022 and Jan 2026 — no verified rate to extend; inventing one = fake precision. Use simulation for a range."
-      : lineName()+" Final Action didn't advance over the "+(trend.fallback?"last 12 months":"last 5 years")+", so trend gives no date. Simulation handles this better.";
+      : lineName()+" Final Action didn't advance over the "+(trend.fallback?"last 12 months":"last 5 years")+", so trend gives no date. Simulation handles this better.") + cutoffNote;
     setMarkers("Trend date","—","No verified rate.",
                "Simulation 50% by",fmtMI(START+sim.p50),"Recommended model, for comparison.",
                "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this date.");
@@ -1001,7 +1005,7 @@ function render(){
     var winWords = trend.fallback ? "last 12 months" : "last 5 years";
     $("hero-sub").innerHTML = lineName()+" Final Action advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over "+winWords+" ("+fmtDateArr(trend.faThen)+" "+trend.startLabel+" → "+fmtDateArr(b.fa)+" Jan 2027) = <strong>"+trend.rate.toFixed(2)+" PD-months/month</strong>"
       + (trend.fallback ? ". Current in Jan 2022 — no clean 5-year rate; this window is more optimistic" : ", bad years included")
-      + ". Extending across the "+Math.round(trend.gap)+" months to your date: <strong>"+fmtMI(START+trend.months)+"</strong> (amber line). Gap vs simulation = what a straight line misses.";
+      + ". Extending across the "+Math.round(trend.gap)+" months to your date: <strong>"+fmtMI(START+trend.months)+"</strong> (amber line). Gap vs simulation = what a straight line misses." + cutoffNote;
     setMarkers("Final Action "+trend.startLabel.replace("January","Jan"),fmtDateArr(trend.faThen),"Cutoff then.",
                "Trend date",fmtMI(START+trend.months),"If that speed continues.",
                "Simulation 50% by",fmtMI(START+sim.p50),"Recommended model, for comparison.");
@@ -1009,7 +1013,7 @@ function render(){
     drawCurve(sim, {type:"trend", months:trend.months});
   } else if(state.model==="supply"){
     $("hero-answer").innerHTML = 'Between <span class="pct">'+fmtMI(START+bounds.earliest)+'</span> and '+fmtMI(START+bounds.latest);
-    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead, exits "+state.attr+"%/yr. Generous ("+fmt(state.supply*SCEN.heavy.mult)+"/yr): <strong>"+fmtMI(START+bounds.earliest)+"</strong>. Retrogression ("+fmt(state.supply*SCEN.retro.mult)+"/yr): <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue bar). Real supply jumps within — simulation accounts for that.";
+    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead, exits "+state.attr+"%/yr. Generous ("+fmt(state.supply*SCEN.heavy.mult)+"/yr): <strong>"+fmtMI(START+bounds.earliest)+"</strong>. Retrogression ("+fmt(state.supply*SCEN.retro.mult)+"/yr): <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue bar). Real supply jumps within — simulation accounts for that." + cutoffNote;
     setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(state.supply*SCEN.heavy.mult)+"/yr, every year.",
                "At base supply",fmtMI(START+bounds.mid),fmt(state.supply)+"/yr, every year.",
                "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(state.supply*SCEN.retro.mult)+"/yr, every year.");
@@ -1017,7 +1021,7 @@ function render(){
     drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
   } else {
     $("hero-answer").innerHTML = '<span class="pct">50% chance</span> current by '+fmtMI(START+sim.p50);
-    $("hero-sub").innerHTML = "<strong>"+fmt(q.filed)+" filed applications</strong> ahead; assumptions below curve; 3,000 simulated futures. <strong>20% by "+fmtMI(START+sim.p20)+"</strong>, <strong>80% by "+fmtMI(START+sim.p80)+"</strong>.";
+    $("hero-sub").innerHTML = "<strong>"+fmt(q.filed)+" filed applications</strong> ahead; assumptions below curve; 3,000 simulated futures. <strong>20% by "+fmtMI(START+sim.p20)+"</strong>, <strong>80% by "+fmtMI(START+sim.p80)+"</strong>." + cutoffNote;
     setMarkers("20% chance by",fmtMI(START+sim.p20),"Good luck: more visas, more exits ahead.",
                "50% chance by",fmtMI(START+sim.p50),"Median — equally likely earlier or later.",
                "80% chance by",fmtMI(START+sim.p80),"Plan around this date.");
@@ -1093,14 +1097,12 @@ function render(){
 
 /* ---------- intake wiring ---------- */
 (function init(){
-  var mSel=$("pd-month"), ySel=$("pd-year"), dSel=$("pd-day");
+  var mSel=$("pd-month"), ySel=$("pd-year");
   mSel.add(new Option("Month", ""));
   MONTHS.forEach(function(m,i){ mSel.add(new Option(m, i+1)); });
   ySel.add(new Option("Year", ""));
   for(var y=2026;y>=2005;y--) ySel.add(new Option(String(y), y));
-  dSel.add(new Option("Day", 0));
-  for(var dd=1;dd<=31;dd++) dSel.add(new Option(String(dd), dd));
-  mSel.value=state.month; ySel.value=state.year; dSel.value=state.day;
+  mSel.value=state.month; ySel.value=state.year;
 
   $("country-seg").addEventListener("click", function(e){
     var btn=e.target.closest("button[data-country]"); if(!btn) return;
@@ -1122,7 +1124,6 @@ function render(){
   });
   mSel.addEventListener("change",function(){state.month=+this.value;render()});
   ySel.addEventListener("change",function(){state.year=+this.value;render()});
-  dSel.addEventListener("change",function(){state.day=+this.value;render()});
 
   $("model-tabs").addEventListener("click", function(e){
     var btn=e.target.closest("button[data-model]"); if(!btn) return;
