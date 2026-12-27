@@ -85,7 +85,7 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .hero-sub{color:var(--muted);font-size:15.5px;line-height:1.55;margin:12px 0 4px;max-width:64ch}
 .hero-sub strong{color:var(--ink)}
 .curve-wrap{margin-top:20px}
-.model-tabs{display:flex;gap:4px;background:#eef2ee;border-radius:12px;padding:4px;margin-top:18px;flex-wrap:wrap}
+.model-tabs{display:flex;gap:4px;background:#eef2ee;border-radius:12px;padding:4px;margin-top:8px;flex-wrap:wrap}
 .model-tabs button{flex:1 1 150px;border:0;background:transparent;border-radius:9px;padding:10px 8px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:all .18s}
 .model-tabs button[aria-selected="true"]{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(19,32,25,.14)}
 .model-tabs .rec{display:inline-block;background:var(--green-soft);color:var(--green);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
@@ -104,6 +104,18 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .marker .mp{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
 .marker .md{font-size:clamp(18px,3.6vw,24px);font-weight:800;letter-spacing:-.02em;margin:2px 0}
 .marker .mn{font-size:13px;color:var(--muted);line-height:1.45}
+.marker:not(.mid){opacity:.72}
+.marker:not(.mid) .md{font-size:clamp(16px,3vw,20px);font-weight:700;color:var(--muted)}
+.marker.mid .md{font-size:clamp(24px,4.6vw,32px);color:var(--green)}
+.lever-label{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:20px 0 0}
+.lever-label span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.share-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.share-btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+.share-status{font-size:13.5px;color:var(--muted)}
+.next-bulletin{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.next-list{margin:0;padding-left:20px;color:var(--muted);font-size:15px;line-height:1.65}
+.next-list li{margin:8px 0}
+.next-list strong{color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 @media(max-width:680px){.stats{grid-template-columns:1fr 1fr}}
 .stat .sv{font-size:23px;font-weight:800;letter-spacing:-.02em}
@@ -271,7 +283,7 @@ footer strong{color:var(--muted)}
   <!-- INTAKE -->
   <section class="card" aria-label="Your details">
     <div class="field" style="margin-bottom:22px">
-      <span class="flabel" id="country-label">1 · Country of chargeability</span>
+      <span class="flabel" id="country-label">1 · Country of birth (chargeability)</span>
       <div class="seg country-seg" role="group" aria-labelledby="country-label" id="country-seg">
         <button type="button" data-country="IN" aria-pressed="true">India</button>
         <button type="button" data-country="CN" aria-pressed="false">China</button>
@@ -312,7 +324,7 @@ footer strong{color:var(--muted)}
         </button>
       </div>
     </div>
-    <p class="intake-note">Chargeability is usually <strong>country of birth</strong> (“China” = mainland-born). “Rest of World” = countries not listed separately. A spouse's birth country may sometimes count instead — ask an attorney.</p>
+    <p class="intake-note"><strong>Country of birth</strong> is what counts (chargeability) — “China” = mainland-born. “Rest of World” = countries not listed separately.</p>
   </section>
 
   <!-- HERO ANSWER -->
@@ -320,6 +332,7 @@ footer strong{color:var(--muted)}
     <div class="hero-eyebrow" id="hero-eyebrow">EB-2 India · priority date Jan 2015 · I-485 pending</div>
     <p class="hero-answer" id="hero-answer">—</p>
     <p class="hero-sub" id="hero-sub"></p>
+    <p class="lever-label">How we calculate <span>— the recommended model is the answer; others are a cross-check.</span></p>
     <div class="model-tabs" role="tablist" aria-label="Forecast model" id="model-tabs">
       <button type="button" role="tab" data-model="sim" aria-selected="true">Queue simulation<span class="rec">Recommended</span></button>
       <button type="button" role="tab" data-model="trend" aria-selected="false">Bulletin trend</button>
@@ -329,7 +342,7 @@ footer strong{color:var(--muted)}
     <p class="model-agree"><strong>Why do models agree?</strong> Same queue, same cards/year estimate — model choice adds no new data. Scenarios below show the real uncertainty.</p>
     <div class="marker-row">
       <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">Good luck: more visas, more exits ahead.</div></div>
-      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Median — equally likely earlier or later.</div></div>
+      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Coin flip — as likely earlier as later. This is the headline number.</div></div>
       <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this date.</div></div>
     </div>
     <div class="graph-panel">
@@ -337,8 +350,8 @@ footer strong{color:var(--muted)}
     <aside class="assump-panel" aria-label="Forecast assumptions">
       <div class="assump-head">
         <div>
-          <h3>Assumptions</h3>
-          <p class="assump-intro">Drag — curve and tiles redraw instantly. <a href="#how" data-view-link="how">How it works</a></p>
+          <h3>Your own assumptions</h3>
+          <p class="assump-intro">Optional exploration — defaults above are the answer. Drag and the curve redraws instantly. <a href="#how" data-view-link="how">How it works</a></p>
         </div>
         <p class="assump-result" id="assump-result" role="status" aria-live="polite"></p>
       </div>
@@ -377,6 +390,24 @@ footer strong{color:var(--muted)}
       <div class="stat"><div class="sv" id="st-wait">—</div><div class="sl">Median wait from January 2027<span class="tag mod">Modeled</span></div></div>
     </div>
     <p class="source-line">Sources: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS inventory (Nov 9, 2026)</a> · <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 Visa Bulletin</a> · receipts in <a href="#data" data-view-link="data">Data &amp; sources</a>.</p>
+    <div class="share-row">
+      <button type="button" class="share-btn" id="share-btn">Share my result</button>
+      <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="next-bulletin"><strong>Next Visa Bulletin expected mid-January 2027</strong> — check back then; forecasts update with each bulletin.</p>
+  </section>
+
+  <!-- WHAT NEXT -->
+  <section class="card" aria-label="What you can do with this">
+    <h2>What you can do with this</h2>
+    <p class="sub">General information only — not legal advice. Talk to an immigration attorney about your case.</p>
+    <ul class="next-list">
+      <li><strong>Long wait?</strong> Ask whether a higher category fits — e.g. EB-1 eligibility, or moving between EB-2 and EB-3 (downgrade/upgrade) if the other line is faster.</li>
+      <li><strong>Spouse born in a different country?</strong> You may be able to use their country of birth instead (cross-chargeability) — sometimes a much shorter line. Ask an attorney.</li>
+      <li><strong>Already filed?</strong> Keep your I-485, work permit (EAD), and travel permit (Advance Parole) current, and answer any USCIS requests promptly.</li>
+      <li><strong>Not filed yet?</strong> When your date reaches the filing chart (Dates for Filing), filing early can unlock work/travel permits while you wait.</li>
+      <li><strong>Recheck monthly.</strong> Each Visa Bulletin can move dates forward or backward — revisit after the next one drops.</li>
+    </ul>
   </section>
 
   <!-- QUEUE STRIP -->
@@ -635,6 +666,7 @@ var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov",
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var START = 2027*12 + 0; /* Jan 2027, month index */
 
+var lastResult = null;
 var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, status:"pending", scen:"base",
              supply:null, attr:null, addon:null};
 
@@ -906,8 +938,8 @@ function defaults(){
 function scenCopy(){
   var over = country().oversub, name = country().short;
   $("scen-sub").innerHTML = over
-    ? 'Biggest swing: <strong>unused visas from other countries</strong> (“spillover”) reaching '+name+' yearly. Tap a scenario, or use the sliders above.'
-    : 'Biggest swing: <strong>overall visa pool size</strong> and demand surges. Tap a scenario, or use the sliders above.';
+    ? '<strong>How the future could go</strong> — biggest swing: <strong>unused visas from other countries</strong> (spillover) reaching '+name+' yearly. Base case is the answer; tap another to explore.'
+    : '<strong>How the future could go</strong> — biggest swing: <strong>overall visa pool size</strong> and demand surges. Base case is the answer; tap another to explore.';
   $("scen-heavy-title").textContent = over ? "Heavy spillover" : "Generous supply";
   SCEN.heavy.label = over ? "Heavy spillover" : "Generous supply";
   $("scen-heavy-desc").textContent = over
@@ -966,6 +998,9 @@ function render(){
     curveWrap.style.display = v ? "" : "none";
   }
   var trend = trendCalc(), bounds = supplyBounds(sim.effective);
+  lastResult = unavailable ? {text:"Unavailable this month — no date to forecast yet."}
+    : alreadyCurrent ? {text:"My date is current now."}
+    : {text:"20% chance by "+fmtMI(START+sim.p20)+" · 50% by "+fmtMI(START+sim.p50)+" · 80% by "+fmtMI(START+sim.p80)};
   modelExplain(trend, bounds);
   function setMarkers(l20,v20,n20,l50,v50,n50,l80,v80,n80){
     $("mp20").textContent=l20; $("m20").textContent=v20; $("mn20").textContent=n20;
@@ -987,7 +1022,7 @@ function render(){
         ? "Approval = processing, not queue. Keep medical/documents current; answer RFEs promptly."
         : "In the U.S. and eligible? File I-485 now; else consular processing. Don't wait — dates can retrogress; filed is safer.");
     setMarkers("20% chance by","Now","Good luck: more visas, more exits ahead.",
-               "50% chance by","Now","Median — equally likely earlier or later.",
+               "50% chance by","Now","Coin flip — as likely earlier as later. This is the headline number.",
                "80% chance by","Now","Plan around this date.");
     setCurveVisible(false);
   } else if(state.model==="trend" && (!trend || trend.months===null)){
@@ -1020,10 +1055,10 @@ function render(){
     setCurveVisible(true);
     drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
   } else {
-    $("hero-answer").innerHTML = '<span class="pct">50% chance</span> current by '+fmtMI(START+sim.p50);
-    $("hero-sub").innerHTML = "<strong>"+fmt(q.filed)+" filed applications</strong> ahead; assumptions below curve; 3,000 simulated futures. <strong>20% by "+fmtMI(START+sim.p20)+"</strong>, <strong>80% by "+fmtMI(START+sim.p80)+"</strong>." + cutoffNote;
+    $("hero-answer").innerHTML = '<span class="pct">50% chance</span> by '+fmtMI(START+sim.p50);
+    $("hero-sub").innerHTML = "A <strong>coin flip</strong> — as likely to beat it as miss it. <strong>Plan around the 80% date ("+fmtMI(START+sim.p80)+")</strong> if you need certainty. Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead and 3,000 simulated futures." + cutoffNote;
     setMarkers("20% chance by",fmtMI(START+sim.p20),"Good luck: more visas, more exits ahead.",
-               "50% chance by",fmtMI(START+sim.p50),"Median — equally likely earlier or later.",
+               "50% chance by",fmtMI(START+sim.p50),"Coin flip — as likely earlier as later. This is the headline number.",
                "80% chance by",fmtMI(START+sim.p80),"Plan around this date.");
     setCurveVisible(true);
     drawCurve(sim, null);
@@ -1170,6 +1205,30 @@ function render(){
   });
 
   render();
+})();
+
+/* ---------- share result (Web Share API, clipboard fallback) ---------- */
+(function share(){
+  var btn=$("share-btn"), status=$("share-status");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    var pd=MONTHS[state.month-1]+" "+state.year;
+    var text="My green card forecast — "+lineName()+", priority date "+pd+"\n"
+      +(lastResult?lastResult.text:"")+"\n"
+      +"Estimate from public data, not legal advice. Check yours: https://haribits150.github.io/currentby/";
+    function copied(){ status.textContent="Copied — paste it anywhere (WhatsApp-friendly)."; }
+    if(navigator.share){
+      navigator.share({title:"My green card forecast", text:text}).then(function(){status.textContent="Shared.";},function(){});
+    } else if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(copied,function(){fallback();});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); copied(); }catch(e){ status.textContent=text; }
+      document.body.removeChild(ta);
+    }
+  });
 })();
 
 /* ---------- view navigation: Forecast / How it works / Data & sources ---------- */
