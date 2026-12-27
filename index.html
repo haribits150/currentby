@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Green Card Forecast Predictor — EB-1 / EB-2 / EB-3, all countries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f6; --card:#ffffff; --ink:#132019; --muted:#5b6b61; --faint:#84948a;
+  --line:#e3eae4; --green:#0b5d3b; --green2:#0e7a4c; --green-soft:#e7f3ec; --green-mid:#bfe0cd;
+  --amber:#9a6a12; --amber-soft:#fbf2dd; --blue:#2456a6; --blue-soft:#e8effa;
+  --radius:18px; --shadow:0 1px 2px rgba(19,32,25,.05),0 8px 28px rgba(19,32,25,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-feature-settings:"tnum" 1,"cv05" 1;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{font:inherit}
+button,select,summary{min-height:40px}
+:focus-visible{outline:3px solid rgba(14,122,76,.45);outline-offset:2px;border-radius:8px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+a{color:var(--green);text-underline-offset:2px}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;flex:none}
+.mark svg{display:block}
+.wordmark{font-weight:800;letter-spacing:-.02em;font-size:17px}
+.wordmark span{color:var(--green2)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:var(--green-soft);color:var(--green);font-size:12.5px;font-weight:600}
+.chip.grey{background:#eef1ee;color:var(--muted)}
+.top .spacer{flex:1}
+.asof{font-size:12.5px;color:var(--faint);font-weight:500}
+
+h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0;font-weight:800;max-width:16ch}
+.lede{font-size:17px;line-height:1.55;color:var(--muted);margin:0 0 8px;max-width:62ch}
+.lede strong{color:var(--ink);font-weight:600}
+.disclaimer{display:flex;gap:9px;align-items:flex-start;background:var(--amber-soft);border:1px solid #f0dfb4;
+  border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.5;color:#6d5312;margin:0 0 18px}
+.disclaimer svg{flex:none;margin-top:1px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+.card h2{font-size:19px;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+.card .sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 18px}
+
+/* intake */
+.intake-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+.intake-grid>*{min-width:0}
+.field{min-width:0}
+@media(max-width:680px){.intake-grid{grid-template-columns:1fr}}
+.field label,.field .flabel{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.seg{display:flex;background:#eef2ee;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;border-radius:9px;padding:11px 6px;font-weight:600;
+  font-size:15px;color:var(--muted);cursor:pointer;transition:all .18s}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(19,32,25,.14)}
+.seg button small{display:block;font-size:11px;font-weight:500;color:var(--faint);margin-top:1px}
+.country-seg{flex-wrap:wrap}
+.country-seg button{flex:1 1 104px;padding:11px 8px}
+.pd-row{display:flex;gap:8px}
+.pd-row select{flex:1 1 0;width:100%;appearance:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-size:15.5px;font-weight:600;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6b61' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;cursor:pointer;min-width:0}
+.pd-row select.day{flex:0 1 92px}
+.toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+@media(max-width:680px){.toggle-row{grid-template-columns:1fr}}
+.toggle-opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .18s}
+.toggle-opt b{display:block;font-size:15px;margin-bottom:3px}
+.toggle-opt span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+.toggle-opt[aria-pressed="true"]{border-color:var(--green2);background:var(--green-soft)}
+.toggle-opt[aria-pressed="true"] b{color:var(--green)}
+.intake-note{font-size:13px;color:var(--faint);margin:16px 0 0;line-height:1.5}
+
+/* hero answer */
+.hero{padding:28px 24px 18px}
+.hero-eyebrow{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--green2);margin-bottom:8px}
+.hero-answer{font-size:clamp(34px,7vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
+.hero-answer .pct{color:var(--green)}
+.hero-sub{color:var(--muted);font-size:15.5px;line-height:1.55;margin:12px 0 4px;max-width:64ch}
+.hero-sub strong{color:var(--ink)}
+.curve-wrap{margin-top:20px}
+.model-tabs{display:flex;gap:4px;background:#eef2ee;border-radius:12px;padding:4px;margin-top:18px;flex-wrap:wrap}
+.model-tabs button{flex:1 1 150px;border:0;background:transparent;border-radius:9px;padding:10px 8px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:all .18s}
+.model-tabs button[aria-selected="true"]{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(19,32,25,.14)}
+.model-tabs .rec{display:inline-block;background:var(--green-soft);color:var(--green);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.model-explain{background:#fbfcfb;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.model-explain strong{color:var(--ink)}
+.model-explain .weak{color:var(--amber);font-weight:600}
+@keyframes modelSwitch{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+.curve-wrap.switching{animation:modelSwitch .35s ease}
+@media(prefers-reduced-motion:reduce){.curve-wrap.switching{animation:none}}
+.curve-wrap svg{width:100%;height:auto;display:block}
+.marker-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.marker{border-top:3px solid var(--green-mid);padding-top:10px}
+.marker.mid{border-top-color:var(--green)}
+.marker .mp{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.marker .md{font-size:clamp(18px,3.6vw,24px);font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.marker .mn{font-size:13px;color:var(--muted);line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}}
+.stat .sv{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.stat .sl{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 7px;border-radius:999px;vertical-align:2px;margin-left:5px}
+.tag.pub{background:var(--green-soft);color:var(--green)}
+.tag.est{background:var(--amber-soft);color:var(--amber)}
+.tag.mod{background:var(--blue-soft);color:var(--blue)}
+
+/* queue strip */
+.queue-bar{display:flex;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.queue-bar .segq{height:100%;min-width:2px;transition:flex-grow .5s ease}
+.queue-bar .est-seg{background:repeating-linear-gradient(45deg,#cfe6d8 0 6px,#e7f3ec 6px 12px)}
+.queue-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--muted)}
+.queue-legend b{color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.you-line{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14.5px}
+.you-line .pin{background:var(--green);color:#fff;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px;flex:none}
+
+/* where you stand */
+.stand{position:relative;margin:44px 6px 8px;height:64px}
+.stand-lab.above{top:-40px}
+.stand-track{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:3px;background:#e6ede7}
+.stand-fill{position:absolute;left:0;top:26px;height:6px;border-radius:3px;background:var(--green-mid);transition:width .5s ease}
+.stand-pt{position:absolute;top:20px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;
+  box-shadow:0 1px 5px rgba(19,32,25,.25);transform:translateX(-50%);transition:left .5s ease}
+.stand-lab{position:absolute;top:44px;transform:translateX(-50%);text-align:center;font-size:12px;line-height:1.35;white-space:nowrap}
+.stand-lab b{display:block;font-size:13px}
+.stand-lab span{color:var(--muted)}
+@media(max-width:560px){.stand-lab{font-size:11px}.stand-lab b{font-size:12px}}
+
+/* scenarios */
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:680px){.scen-grid{grid-template-columns:1fr}}
+.scen{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer;transition:all .18s;width:100%}
+.scen:hover{border-color:var(--green-mid)}
+.scen[aria-pressed="true"]{border-color:var(--green2);background:var(--green-soft)}
+.scen .st{font-weight:700;font-size:15.5px;margin-bottom:5px}
+.scen .sd{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+.scen .sdate{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--green)}
+.scen .sdate small{display:block;font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+details.assump{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+details.assump summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px}
+details.assump summary::-webkit-details-marker{display:none}
+details.assump summary .chev{transition:transform .2s;color:var(--faint)}
+details.assump[open ] summary .chev{transform:rotate(90deg)}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid #eef2ee}
+.slider-row label{font-size:14.5px;font-weight:600}
+.slider-row .hint{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.5;margin-top:-2px}
+.slider-row output{font-weight:800;font-size:16px;color:var(--green);min-width:96px;text-align:right}
+.slider-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--green2);height:36px;margin:0;cursor:pointer}
+
+/* receipts */
+.receipts{width:100%;border-collapse:collapse;font-size:14px}
+.receipts td{padding:13px 8px;border-top:1px solid #eef2ee;vertical-align:top;line-height:1.55}
+.receipts td:first-child{padding-left:0;width:46%}
+.receipts .rv{font-weight:700}
+.receipts .rs{color:var(--muted);font-size:13px}
+@media(max-width:560px){.receipts td{display:block;width:100%!important;padding:4px 0;border:0}
+  .receipts tr{display:block;padding:12px 0;border-top:1px solid #eef2ee}}
+
+/* explainers */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.exp-grid{grid-template-columns:1fr}}
+.exp{background:#fbfcfb;border:1px solid var(--line);border-radius:16px;padding:20px}
+.exp h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em}
+.exp p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+.exp p strong{color:var(--ink)}
+
+
+.req{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:7px;vertical-align:2px}
+.pd-help{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0 0}
+.pd-error{display:none;background:var(--amber-soft);border:1px solid #f0dfb4;color:#6d5312;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-top:10px}
+.pd-error.show{display:block}
+.pd-row select[aria-invalid="true"]{border-color:#c98a12;box-shadow:0 0 0 3px rgba(201,138,18,.18)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+@media(max-width:680px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--green-soft);border-radius:14px;padding:16px 14px;position:relative}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;margin-bottom:10px}
+.step b{display:block;font-size:14.5px;margin-bottom:5px}
+.step span{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+.plain{font-size:15.5px;line-height:1.7;color:var(--muted);margin:0 0 12px;max-width:68ch}
+.plain strong{color:var(--ink)}
+.line-visual{display:flex;align-items:center;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
+.person{width:26px;height:26px;border-radius:50%;background:var(--green-mid);display:grid;place-items:center;color:var(--green);font-size:13px;flex:none}
+.person.you{background:var(--green);color:#fff;width:auto;border-radius:999px;padding:0 12px;font-weight:700;font-size:12.5px;height:28px}
+.counter{background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;flex:none}
+.line-arrow{color:var(--faint);font-weight:700}
+.source-line{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+@media(max-width:760px){.sources{grid-template-columns:1fr}}
+.source{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfcfb}
+.source b{display:block;font-size:14.5px;margin-bottom:6px}
+.source p{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.source .when{font-size:12.5px;color:var(--faint);font-weight:600;display:block;margin-bottom:10px}
+.source a{font-weight:700;font-size:13.5px}
+
+/* view navigation */
+.view-nav{position:sticky;top:10px;z-index:20;display:flex;gap:4px;background:#eef2ee;border:1px solid var(--line);
+  border-radius:14px;padding:4px;margin:20px 0 22px;box-shadow:0 4px 18px rgba(19,32,25,.08)}
+.view-nav button{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;padding:12px 6px;
+  font-weight:700;font-size:14.5px;color:var(--muted);cursor:pointer;transition:all .18s;white-space:nowrap}
+.view-nav button[aria-selected="true"]{background:var(--green);color:#fff;box-shadow:0 1px 4px rgba(19,32,25,.2)}
+.view[hidden]{display:none!important}
+.view .lede{margin-bottom:20px}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.model-grid{grid-template-columns:1fr}}
+.rec-tag{display:inline-block;background:var(--green-soft);color:var(--green);font-size:10px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:2px}
+@media(max-width:420px){.view-nav button{font-size:13.5px;padding:11px 2px}}
+footer{color:var(--faint);font-size:13px;line-height:1.65;padding:8px 4px 0}
+footer strong{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 19c5-1 6-12 11-13 3-.6 5 1 7 1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.5" cy="7" r="2.2" fill="#fff"/></svg></div>
+    <div class="wordmark">Current<span>By</span></div>
+    <span class="chip">All countries · EB-1 / EB-2 / EB-3</span>
+    <span class="chip grey">Free · no account · nothing you enter leaves this page</span>
+    <div class="spacer"></div>
+    <div class="asof">Data as of Dec 26, 2026</div>
+  </div>
+
+  <h1>When will your priority date become current?</h1>
+  <nav class="view-nav" role="tablist" aria-label="Views">
+    <button type="button" role="tab" data-view="forecast" aria-selected="true">Forecast</button>
+    <button type="button" role="tab" data-view="how" aria-selected="false">How it works</button>
+    <button type="button" role="tab" data-view="data" aria-selected="false">Data &amp; sources</button>
+  </nav>
+
+  <div class="view" id="view-forecast" role="tabpanel" aria-label="Forecast">
+  <div class="disclaimer" role="note">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="#9a6a12" stroke-width="2"/><path d="M12 11v5" stroke="#9a6a12" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#9a6a12"/></svg>
+    <div><strong>Not legal advice.</strong> This is an estimate from public government data, not a promise and not a substitute for an immigration attorney. Dates can retrogress — the State Department is warning of exactly that right now.</div>
+  </div>
+
+  <!-- INTAKE -->
+  <section class="card" aria-label="Your details">
+    <div class="field" style="margin-bottom:22px">
+      <span class="flabel" id="country-label">1 · Country of chargeability</span>
+      <div class="seg country-seg" role="group" aria-labelledby="country-label" id="country-seg">
+        <button type="button" data-country="IN" aria-pressed="true">India</button>
+        <button type="button" data-country="CN" aria-pressed="false">China</button>
+        <button type="button" data-country="PH" aria-pressed="false">Philippines</button>
+        <button type="button" data-country="MX" aria-pressed="false">Mexico</button>
+        <button type="button" data-country="ROW" aria-pressed="false">Rest of World</button>
+      </div>
+    </div>
+    <div class="intake-grid">
+      <div class="field">
+        <span class="flabel" id="cat-label">2 · Category</span>
+        <div class="seg" role="group" aria-labelledby="cat-label" id="cat-seg">
+          <button type="button" data-cat="EB1" aria-pressed="false">EB-1<small>Priority workers</small></button>
+          <button type="button" data-cat="EB2" aria-pressed="true">EB-2<small>Advanced degree</small></button>
+          <button type="button" data-cat="EB3" aria-pressed="false">EB-3<small>Skilled / professional</small></button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pd-month">3 · Priority date</label>
+        <div class="pd-row">
+          <select id="pd-month" required aria-required="true" aria-label="Priority date month, required"></select>
+          <select id="pd-year" required aria-required="true" aria-label="Priority date year, required"></select>
+          <select id="pd-day" class="day" aria-label="Exact day, if you know it"></select>
+        </div>
+        <p class="pd-help">Your place-in-line date — usually the date your PERM labor certification or I-140 petition was filed. <strong>Month and year are required</strong>; add the exact day only if you know it.</p>
+        <p class="pd-error" id="pd-error" role="alert">Please pick your priority-date <strong>month and year</strong> — without them there is no place in line to forecast from. The exact day can stay blank.</p>
+      </div>
+    </div>
+    <div class="field" style="margin-top:22px">
+      <span class="flabel" id="status-label">4 · Where are you in the process?</span>
+      <div class="toggle-row" role="group" aria-labelledby="status-label" id="status-toggle">
+        <button type="button" class="toggle-opt" data-status="pending" aria-pressed="true">
+          <b>I have a pending I-485</b>
+          <span>Form I-485 is the green-card application itself. You're already counted in the official USCIS list of pending cases.</span>
+        </button>
+        <button type="button" class="toggle-opt" data-status="notfiled" aria-pressed="false">
+          <b>I-140 approved, not filed yet</b>
+          <span>Form I-140 is the employer's petition. You aren't in the pending-case list yet, so we add an estimate for people like you (spouses and children included).</span>
+        </button>
+      </div>
+    </div>
+    <p class="intake-note">Country of chargeability is usually your <strong>country of birth</strong>, not citizenship — “China” means mainland-born. “Rest of World” is every country not listed separately in the Visa Bulletin. A spouse's country of birth can sometimes be used instead (cross-chargeability) — an attorney can tell you if that helps.</p>
+  </section>
+
+  <!-- HERO ANSWER -->
+  <section class="card hero" aria-label="Your forecast">
+    <div class="hero-eyebrow" id="hero-eyebrow">EB-2 India · priority date Jan 2015 · I-485 pending</div>
+    <p class="hero-answer" id="hero-answer">—</p>
+    <p class="hero-sub" id="hero-sub"></p>
+    <div class="model-tabs" role="tablist" aria-label="Forecast model" id="model-tabs">
+      <button type="button" role="tab" data-model="sim" aria-selected="true">Queue simulation<span class="rec">Recommended</span></button>
+      <button type="button" role="tab" data-model="trend" aria-selected="false">Bulletin trend</button>
+      <button type="button" role="tab" data-model="supply" aria-selected="false">Supply math</button>
+    </div>
+    <div class="model-explain" id="model-explain"></div>
+    <div class="marker-row">
+      <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.</div></div>
+      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">The median — as likely to beat it as to miss it.</div></div>
+      <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this if you need a date you can rely on.</div></div>
+    </div>
+    <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 300" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg></div>
+    <div class="stats">
+      <div class="stat"><div class="sv" id="st-ahead">—</div><div class="sl">Filed I-485s ahead of you in this category<span class="tag pub">Published</span></div></div>
+      <div class="stat"><div class="sv" id="st-effective">—</div><div class="sl">Effective demand after duplicates &amp; unfiled cases<span class="tag mod">Modeled</span></div></div>
+      <div class="stat"><div class="sv" id="st-supply">—</div><div class="sl">Visas per year to this queue, median assumption<span class="tag est">Estimated</span></div></div>
+      <div class="stat"><div class="sv" id="st-wait">—</div><div class="sl">Median wait from January 2027<span class="tag mod">Modeled</span></div></div>
+    </div>
+    <p class="source-line">Sources: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS pending I-485 inventory (Nov 9, 2026)</a> · <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">January 2027 Visa Bulletin</a> — full receipts in <a href="#data" data-view-link="data">Data &amp; sources</a>.</p>
+  </section>
+
+  <!-- QUEUE STRIP -->
+  <section class="card" aria-label="The queue ahead of you">
+    <h2>The queue ahead of you</h2>
+    <p class="sub" id="queue-sub"></p>
+    <div class="queue-bar" id="queue-bar" role="img" aria-label="Bar showing applications ahead of you, grouped by priority-date year"></div>
+    <div class="queue-legend" id="queue-legend"></div>
+    <div class="you-line"><span class="pin">You are here</span><span id="you-text"></span></div>
+  </section>
+
+  <!-- WHERE YOU STAND -->
+  <section class="card" aria-label="Where you stand today">
+    <h2>Where you stand today</h2>
+    <p class="sub" id="stand-sub"></p>
+    <div class="stand" id="stand"></div>
+  </section>
+
+  <!-- SCENARIOS -->
+  <section class="card" aria-label="What could move this">
+    <h2>What could move this</h2>
+    <p class="sub" id="scen-sub"></p>
+    <div class="scen-grid" id="scen-grid">
+      <button type="button" class="scen" data-scen="heavy" aria-pressed="false">
+        <div class="st" id="scen-heavy-title">Heavy spillover</div>
+        <p class="sd" id="scen-heavy-desc"></p>
+        <div class="sdate"><small>50% by</small><span data-scen-date="heavy">—</span></div>
+      </button>
+      <button type="button" class="scen" data-scen="base" aria-pressed="true">
+        <div class="st">Base case</div>
+        <p class="sd" id="scen-base-desc"></p>
+        <div class="sdate"><small>50% by</small><span data-scen-date="base">—</span></div>
+      </button>
+      <button type="button" class="scen" data-scen="retro" aria-pressed="false">
+        <div class="st">Retrogression</div>
+        <p class="sd" id="scen-retro-desc"></p>
+        <div class="sdate"><small>50% by</small><span data-scen-date="retro">—</span></div>
+      </button>
+    </div>
+
+    <details class="assump" id="assump">
+      <summary><span class="chev" aria-hidden="true">▸</span> How this forecast works — assumptions you can change</summary>
+      <p style="font-size:14.5px;color:var(--muted);line-height:1.65;margin:4px 0 6px">
+        In plain words: we replay the line month by month, 3,000 times. Every replay has slightly different luck —
+        more or fewer green cards that year, more or fewer <strong>queue exits</strong> (people who leave the line),
+        and more or fewer people ahead who are not yet in the official list. The curve above is just the share of
+        replays in which everyone ahead of you has been served or has left by each date. Move any slider and the
+        forecast redraws instantly, so you can see what each assumption is worth.
+      </p>
+      <div class="slider-row">
+        <label for="sl-supply">Green cards per year for this line (typical year)</label>
+        <output id="out-supply" for="sl-supply"></output>
+        <div class="hint" id="hint-supply"></div>
+        <input type="range" id="sl-supply" min="1500" max="16000" step="100">
+      </div>
+      <div class="slider-row">
+        <label for="sl-attr">Queue exits per year</label>
+        <output id="out-attr" for="sl-attr"></output>
+        <div class="hint">People ahead of you who leave the line without a green card — denials, withdrawals, moving to another country, duplicate filings being resolved, children aging out. We measured a floor for this: one group (EB-2 + EB-3 India, 2014 priority dates) shrank by 179 people in 32 days when nobody in it could file or be approved — at least about 6% a year. That measurement is India EB-2/EB-3; for other countries we borrow it as a starting prior (estimated, not measured there). Source: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS pending-case inventories, Sep–Nov 2026</a>.</div>
+        <input type="range" id="sl-attr" min="0" max="10" step="0.5">
+      </div>
+      <div class="slider-row">
+        <label for="sl-addon">People ahead not yet in the official list</label>
+        <output id="out-addon" for="sl-addon"></output>
+        <div class="hint" id="hint-addon"></div>
+        <input type="range" id="sl-addon" min="0" max="80" step="2">
+      </div>
+    </details>
+  </section>
+  </div>
+
+  <div class="view" id="view-how" role="tabpanel" aria-label="How it works" hidden>
+  <p class="lede">Think of it as a long line at a counter. Your <strong>priority date</strong> is your place-in-line date. We count the applications ahead of you in your country and category, estimate how many green cards that line gets each year, and simulate the line thousands of times — good years and bad years — so you see a <strong>range of likely dates</strong>, not one guessed date.</p>
+
+  <!-- HOW IT WORKS, PLAIN ENGLISH -->
+  <section class="card" aria-label="How this forecast works, in plain English">
+    <h2>How this forecast works — in plain English</h2>
+    <div class="line-visual" aria-hidden="true">
+      <span class="counter">Counter<br><small style="font-weight:500;opacity:.8">green cards handed out here</small></span>
+      <span class="line-arrow">←</span><span class="person">●</span><span class="person">●</span><span class="person">●</span><span class="person">●</span><span class="person">●</span>
+      <span style="color:var(--faint);font-size:13px;font-weight:600">… thousands of people …</span>
+      <span class="person you">You</span>
+    </div>
+    <p class="plain"><strong>Picture a line at a counter.</strong> Everyone in the line has a priority date — their place-in-line date. Earlier date, closer to the front. Each year the government hands out only a limited number of green cards to this line, so the front moves slowly. Some people also leave the line without a card. We call those <strong>queue exits</strong>.</p>
+    <p class="plain" id="worked-example">A worked example: about <strong>26,468 filed applications</strong> are ahead of a January 2015 priority date in EB-2 India. If this line gets roughly <strong>6,200 green cards a year</strong> and about 5% of the people ahead leave each year, simple division says “about four years” — but real years are not average. Some years bring many extra unused visas; some bring almost none. So instead of one division, we replay the line <strong>3,000 times</strong> with different luck each time, and count how often your turn has come by each future date. That count is the curve on the Forecast view.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Count the line</b><span>How many filed applications have an earlier priority date than yours? From the official USCIS list.</span></div>
+      <div class="step"><div class="n">2</div><b>Estimate cards per year</b><span>Oversubscribed countries get a small base share; unused visas from other countries can add a lot — or almost nothing.</span></div>
+      <div class="step"><div class="n">3</div><b>Simulate thousands of futures</b><span>Each run has different luck: card supply, queue exits, and people not yet in the official list.</span></div>
+      <div class="step"><div class="n">4</div><b>Show the range</b><span>“50% chance by …” means your turn came by then in half the simulated futures. Plan around the 80% date.</span></div>
+    </div>
+    <p class="plain" style="margin-top:14px">Three terms you will see below, in plain words: <strong>Final Action</strong> = who is being served at the counter right now. <strong>Dates for Filing</strong> = who may join the paperwork line early, in months the government allows it. <strong>Current</strong> = the counter has reached your priority date, so a green card can be approved.</p>
+  </section>
+
+  <!-- THE THREE MODELS -->
+  <section class="card" aria-label="The three forecast models">
+    <h2>Three ways to forecast — pick your lens</h2>
+    <p class="sub">The Forecast view lets you switch between these. They use the same published data; they differ in what they assume. When they disagree, that disagreement is information.</p>
+    <div class="model-grid">
+      <div class="exp"><h3>Queue simulation <span class="rec-tag">Recommended</span></h3>
+        <p>Counts everyone ahead of you and simulates the line thousands of times, with different luck each time — more or fewer green cards that year, more or fewer queue exits, more or fewer people not yet in the official list. <strong>Best for:</strong> an honest range you can plan around. This is the curve and the 20% / 50% / 80% tiles.</p></div>
+      <div class="exp"><h3>Bulletin trend</h3>
+        <p>Extends the recent speed of the Final Action date — here, its movement over the last 12 months (January 2026 → January 2027 bulletins). <strong>Best for:</strong> a quick gut-check. <strong>Simple, but breaks when dates retrogress — treat as optimistic.</strong> If the cutoff barely moved, this model honestly has no date to give.</p></div>
+      <div class="exp"><h3>Supply math</h3>
+        <p>People ahead ÷ green cards per year, no luck involved — earliest at the generous-supply level, latest at the retrogression level, queue exits at your slider rate. <strong>Best for:</strong> spreadsheet bounds. <strong>Pretends supply is steady, which it never is.</strong></p></div>
+    </div>
+    <p class="plain" style="margin-top:16px">Track record starts at launch — no model here has earned a score yet. As monthly bulletins land, each model's median error will be published in <a href="#data" data-view-link="data">Data &amp; sources</a>, so you can pick with evidence instead of vibes.</p>
+  </section>
+
+  <!-- PLAIN-LANGUAGE DEFINITIONS -->
+  <section aria-label="Plain-language definitions" style="margin-bottom:18px">
+    <div class="exp-grid">
+      <div class="exp"><h3>Priority date</h3>
+        <p>Your <strong>place-in-line date</strong> — usually the date your PERM labor certification or I-140 petition was filed. Earlier date, closer to the front of the line. It is the one input this forecast cannot run without.</p></div>
+      <div class="exp"><h3>Final Action</h3>
+        <p>“Now serving.” Only people whose priority date is <strong>earlier</strong> than the Final Action date can actually be approved for a green card. This forecast predicts when the “now serving” line reaches you. Published monthly in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Visa Bulletin</a>.</p></div>
+      <div class="exp"><h3>Dates for Filing</h3>
+        <p>Runs ahead of Final Action. In months the government allows, it lets you hand in your paperwork (Form I-485) <strong>early</strong>, which can bring a work permit and travel permit while you still wait for Final Action to reach you.</p></div>
+      <div class="exp"><h3>Spillover — unused visas</h3>
+        <p>No country may take more than 7% of the total, so oversubscribed countries like India and China start from a base share of only about <strong>2,800 green cards a year</strong> in each EB category. Visas other countries don't use are handed to the longest lines — in a generous year India can get several times its base share; in a lean year, barely more. That swing is most of the width of your curve.</p></div>
+      <div class="exp"><h3>Retrogression</h3>
+        <p>Sometimes the “now serving” date moves <strong>backward</strong> instead of forward, when demand surges or supply shrinks. The January 2027 bulletin moved most EB dates forward while warning they may move backward in coming months. Any forecast that never shows that outcome is not being honest with you.</p></div>
+      <div class="exp"><h3>Queue exits</h3>
+        <p>People ahead of you who <strong>leave the line without a green card</strong> — denials, withdrawals, moving to another country, duplicate filings being resolved, children aging out. We measured a floor for this from USCIS snapshots (details in <a href="#data" data-view-link="data">Data &amp; sources</a>); every exit ahead of you moves you one place closer.</p></div>
+    </div>
+    <div class="exp" style="margin-top:14px"><h3>Why a range, not one date?</h3>
+      <p>Anyone can divide “people ahead” by “cards per year” and print a month. But each input — unused visas, queue exits, people not yet in the official list — is uncertain, so the honest answer is a <strong>range with odds attached</strong>: 20% by one date, 50% by another, 80% by a third. Hope for the 20% date; plan your life around the 80% one.</p></div>
+  </section>
+  </div>
+
+  <div class="view" id="view-data" role="tabpanel" aria-label="Data and sources" hidden>
+  <!-- RECEIPTS -->
+  <section class="card" aria-label="Data sources and receipts" id="data-sources">
+    <h2>Data sources</h2>
+    <p class="sub">Every published number on this page comes from one of these official sources. Click through and check us.</p>
+    <div class="sources">
+      <div class="source">
+        <b>USCIS — Pending I-485 inventory</b>
+        <span class="when">Snapshot as of Nov 9, 2026 · posted Dec 1, 2026</span>
+        <p>What we took: how many filed green-card applications are waiting, by category, country, and priority-date month. This is the “count the line” step.</p>
+        <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">uscis.gov data library ↗</a>
+      </div>
+      <div class="source">
+        <b>State Department — Visa Bulletin</b>
+        <span class="when">January 2027 bulletin · released Dec 22, 2026 · effective Jan 1, 2027</span>
+        <p>What we took: the Final Action dates (who is being served now) and Dates for Filing (who may join the paperwork line) for EB-1, EB-2, and EB-3 in every chargeability area — India, China, Philippines, Mexico, and Rest of World.</p>
+        <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">travel.state.gov — January 2027 bulletin ↗</a>
+      </div>
+      <div class="source">
+        <b>USCIS — Which filing chart applies</b>
+        <span class="when">January 2027: Dates for Filing chart</span>
+        <p>What we took: USCIS's monthly decision on whether people may file using the earlier Dates for Filing chart. For January 2027, they may.</p>
+        <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">uscis.gov filing charts ↗</a><br>
+        <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/when-to-file-your-adjustment-of-status-application-for-family-sponsored-or-employment-based-132" target="_blank" rel="noopener">January 2027 filing chart ↗</a>
+      </div>
+    </div>
+    <h2 style="margin-top:22px">Receipts, number by number</h2>
+    <p class="sub">Three kinds of numbers live on this page, and they are never blended silently:
+      <span class="tag pub">Published</span> government figures,
+      <span class="tag est">Estimated</span> derived from published data, and
+      <span class="tag mod">Modeled</span> simulation output.</p>
+    <table class="receipts">
+      <tr>
+        <td><span class="rv">January 2027 Visa Bulletin</span> <span class="tag pub">Published</span><br>
+          <span class="rs"><strong>Final Action</strong> — EB-1: Rest of World / Mexico / Philippines <strong>Current</strong>, China Oct 1, 2023, India Jun 1, 2023. EB-2: Rest of World / Mexico / Philippines Jan 1, 2026, China Apr 1, 2022, India Mar 1, 2014. EB-3: Rest of World / Mexico Aug 15, 2024, China Jun 22, 2023, Philippines Nov 15, 2023, India May 22, 2014.<br><strong>Dates for Filing</strong> — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Jul 1, 2024. EB-2: Rest of World / Mexico / Philippines Aug 15, 2026, China Jan 1, 2023, India Jan 15, 2015. EB-3: Rest of World / Mexico Nov 1, 2024, China Apr 1, 2024, Philippines Jan 1, 2024, India Jan 15, 2015. USCIS accepts the Dates for Filing chart for January filings. No EB-1/2/3 category is “Unavailable” this month; the bulletin warns retrogression may follow the January advances.</span></td>
+        <td><span class="rs">U.S. Dept. of State, Bulletin No. 22, Vol. XI, released Dec 22, 2026, effective Jan 1, 2027. Values cross-checked Dec 26, 2026 against multiple independent reports of the bulletin (the official page itself was not directly retrievable that day); confirm in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official January 2027 bulletin at travel.state.gov</a> before acting. December 2026 dates govern through Dec 31. Which chart USCIS accepts for January filings is on the <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">USCIS filing-charts page</a>.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Pending I-485 inventory</span> <span class="tag pub">Published</span><br>
+          <span class="rs">Queue counts by country, category, and priority-date month. Pending totals — India: EB-1 22,293 · EB-2 27,544 · EB-3 15,357. China: 7,787 · 7,776 · 6,667. Philippines: 499 · 866 · 1,531. Mexico: 2,139 · 2,210 · 3,136. Rest of World: 31,374 · 46,805 · 26,104. Cells USCIS suppresses (1–9 cases, shown as “D”) are counted at the midpoint, 5 — that part is <span class="tag est">Estimated</span>; it is negligible for India/China/Rest of World but a larger share of the small Mexico and Philippines queues.</span></td>
+        <td><span class="rs">USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Pending Applications for Employment-Based Preference Categories</a>, as of Nov 9, 2026 (posted Dec 1, 2026). Adjustment-of-status cases only — consular and not-yet-filed cases are not in this file.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Queue exits ≈ 6%/yr floor</span> <span class="tag est">Estimated</span><br>
+          <span class="rs">EB-2+EB-3 India, 2014 priority dates: 34,025 pending on Sep 3, 2026 → 33,846 on Oct 5, in a window when that cohort could neither file nor be approved. Net exits of at least 179 in 32 days. One window, not a fitted rate — the model samples 2–8%/yr around it.</span></td>
+        <td><span class="rs">Measured Dec 24, 2026 from the archived USCIS Sep/Oct/Nov 2026 inventory snapshots in the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. The following month the same cohort grew by 408 when Dates for Filing opened — inflow is modeled separately, gated by the filing chart.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Visa supply &amp; spillover</span> <span class="tag est">Estimated</span><br>
+          <span class="rs">Each of EB-1/EB-2/EB-3 gets 28.6% of ~140,000 employment-based visas a year (~40,000 per category, more when unused family-sponsored numbers spill over). No single country may take more than 7%, so oversubscribed India and China start from a base of ≈ 2,800/year per category and depend on spillover of unused numbers; Rest of World, Mexico, and Philippines lines are modeled from their share of the category pool relative to their queues. The median actually modeled for your line is on the slider. Supply is the forecast's biggest uncertainty, which is why you get a curve.</span></td>
+        <td><span class="rs">INA §§201–203 allocation structure; USCIS summarizes the ~140,000/year employment-based total on its <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers" target="_blank" rel="noopener">Permanent Workers page</a>. The real number varies by year, so the simulation samples it instead of assuming it stays constant.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Duplicates &amp; unfiled demand</span> <span class="tag mod">Modeled</span><br>
+          <span class="rs">Many people sit in both the EB-2 and EB-3 queues after a downgrade; counting both queues at face value double-counts them. The model discounts effective demand for overlap, and adds an unfiled/consular pool the inventory cannot see. For priority dates past the filing cutoff, demand ahead is extrapolated at the recent monthly filing pace — treat those forecasts as rougher.</span></td>
+        <td><span class="rs">No public file counts these directly. Ranges are stated in the assumptions panel and sampled in every run, so the uncertainty shows up in the curve instead of hiding.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Bulletin trend history</span> <span class="tag pub">Published</span><br>
+          <span class="rs">The trend model uses one verified window: Final Action movement from the January 2026 bulletin to January 2027. January 2026 Final Action — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Feb 1, 2023. EB-2: Rest of World / Mexico / Philippines Apr 1, 2024, China Sep 1, 2021, India Jul 15, 2013. EB-3: Rest of World / Mexico / Philippines Apr 22, 2023, China May 1, 2021, India Nov 15, 2013. Lines that were Current in both bulletins have no trend rate, and the page says so instead of inventing one.</span></td>
+        <td><span class="rs">U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html" target="_blank" rel="noopener">Visa Bulletin for January 2026 at travel.state.gov</a>, cross-checked against law-firm reports of that bulletin. A 12-month window is short and includes the January 2027 jump — which is exactly why the trend answer is labeled optimistic.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Accuracy scorecard</span> <span class="tag mod">Modeled</span><br>
+          <span class="rs">Starts at launch — honestly empty today. Every monthly forecast from each of the three models is archived with its inputs; as bulletins land, we will publish per-model median error in months and whether actual dates fall inside the simulation's 20–80% band about 60% of the time. No backtest is claimed until there is one.</span></td>
+        <td><span class="rs">First scorecard entries mature with the February 2027 bulletin. If the band is wrong, the page will say so.</span></td>
+      </tr>
+    </table>
+  </section>
+  </div>
+
+  <footer>
+    <strong>Not legal advice — estimates only.</strong> Built from public U.S. government data (State Department Visa Bulletins; USCIS pending-application inventory as of Nov 9, 2026, all chargeability areas). Free, with no accounts, ads, or data collection: your inputs never leave this page. Confirm any date that matters in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an immigration attorney before acting.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- Published data: USCIS pending I-485 inventory as of Nov 9, 2026,
+   every chargeability area x EB-1/EB-2/EB-3. Monthly counts by priority-date
+   year (Jan..Dec), "Available" + "Awaiting Availability" summed. Suppressed
+   "D" cells (1-9 cases) counted at the midpoint, 5 (estimated).
+   Year 0 = USCIS "Prior Years" bucket. */
+var INVENTORY = {"IN": {"EB1": {"0": [60, 90, 94, 93, 111, 118, 120, 112, 108, 140, 115, 176], "2017": [40, 35, 27, 41, 46, 50, 32, 43, 34, 65, 41, 50], "2018": [36, 35, 52, 46, 38, 55, 69, 22, 31, 58, 34, 43], "2019": [16, 25, 41, 39, 39, 67, 35, 53, 35, 37, 25, 49], "2020": [37, 32, 36, 63, 43, 54, 34, 39, 30, 27, 40, 44], "2021": [32, 35, 39, 41, 39, 32, 51, 56, 42, 35, 51, 36], "2022": [37, 71, 139, 167, 161, 211, 212, 226, 215, 308, 386, 828], "2023": [294, 460, 697, 1367, 1559, 1448, 1270, 1360, 1304, 1215, 1196, 520], "2024": [498, 661, 520, 323, 485, 366, 0, 0, 0, 0, 0, 0]}, "EB2": {"0": [0, 5, 5, 5, 5, 5, 5, 5, 11, 5, 13, 5], "2006": [0, 0, 5, 0, 0, 5, 5, 0, 5, 5, 5, 5], "2007": [5, 0, 5, 5, 5, 0, 0, 5, 0, 0, 0, 0], "2008": [0, 5, 5, 5, 5, 0, 5, 0, 0, 5, 0, 0], "2009": [0, 0, 5, 5, 0, 0, 0, 5, 5, 5, 0, 0], "2010": [5, 5, 5, 5, 5, 5, 0, 5, 5, 5, 11, 14], "2011": [5, 5, 5, 5, 15, 14, 16, 15, 5, 12, 5, 5], "2012": [5, 24, 30, 19, 12, 25, 27, 24, 27, 30, 29, 28], "2013": [96, 71, 57, 100, 162, 205, 279, 341, 719, 559, 1072, 1216], "2014": [1185, 1037, 985, 1102, 1597, 1890, 1865, 1772, 2276, 2725, 2365, 2151], "2015": [1076, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "EB3": {"0": [19, 5, 5, 32, 5, 5, 0, 5, 5, 5, 5, 11], "2006": [5, 0, 5, 0, 5, 5, 0, 0, 5, 5, 0, 5], "2007": [0, 5, 0, 5, 0, 5, 5, 5, 5, 5, 0, 0], "2008": [0, 5, 5, 5, 5, 5, 5, 5, 5, 0, 5, 5], "2009": [0, 5, 5, 0, 5, 0, 0, 0, 5, 0, 0, 0], "2010": [0, 0, 0, 5, 5, 0, 5, 5, 0, 0, 5, 0], "2011": [5, 0, 5, 0, 5, 5, 5, 5, 5, 5, 5, 5], "2012": [5, 5, 5, 5, 13, 12, 5, 22, 5, 11, 5, 18], "2013": [38, 41, 18, 43, 37, 62, 53, 90, 171, 148, 337, 418], "2014": [769, 660, 610, 732, 947, 1341, 1410, 1045, 805, 1280, 1035, 2670], "2015": [169, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "CN": {"EB1": {"0": [5, 5, 19, 11, 16, 13, 11, 5, 5, 16, 13, 5], "2017": [5, 5, 0, 5, 5, 5, 5, 5, 5, 5, 5, 5], "2018": [5, 5, 5, 5, 5, 5, 0, 5, 5, 5, 5, 5], "2019": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "2020": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 21], "2021": [5, 5, 15, 5, 5, 12, 18, 5, 11, 13, 19, 26], "2022": [30, 28, 22, 29, 32, 28, 42, 51, 49, 55, 78, 176], "2023": [187, 229, 377, 351, 499, 501, 624, 582, 625, 561, 583, 303], "2024": [213, 263, 254, 132, 184, 190, 0, 0, 0, 0, 0, 0]}, "EB2": {"0": [20, 13, 15, 11, 17, 11, 17, 5, 19, 24, 5, 11], "2017": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "2018": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 11, 5], "2019": [14, 14, 16, 11, 18, 26, 25, 24, 43, 29, 37, 44], "2020": [46, 31, 52, 62, 35, 66, 44, 27, 60, 87, 79, 146], "2021": [80, 111, 97, 127, 104, 170, 219, 214, 516, 523, 456, 294], "2022": [155, 203, 252, 309, 341, 268, 215, 462, 294, 341, 344, 351]}, "EB3": {"0": [12, 14, 15, 21, 5, 12, 5, 5, 12, 11, 5, 5], "2017": [5, 0, 5, 5, 5, 5, 5, 5, 5, 0, 5, 5], "2018": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "2019": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 16, 11], "2020": [21, 12, 5, 13, 13, 24, 18, 32, 21, 53, 72, 139], "2021": [41, 66, 80, 167, 140, 254, 111, 170, 160, 156, 150, 369], "2022": [81, 115, 126, 98, 128, 115, 129, 221, 108, 171, 158, 144], "2023": [171, 131, 142, 129, 204, 101, 125, 194, 229, 149, 255, 160], "2024": [149, 198, 140, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, "PH": {"EB1": {"0": [0, 0, 5, 0, 5, 0, 0, 0, 0, 0, 0, 5], "2017": [0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0], "2018": [0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0], "2020": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0], "2022": [0, 0, 5, 0, 5, 5, 0, 5, 0, 0, 5, 0], "2023": [0, 0, 5, 0, 0, 0, 0, 0, 5, 0, 5, 5], "2024": [5, 13, 15, 5, 5, 11, 14, 16, 5, 17, 25, 5], "2025": [12, 5, 5, 5, 16, 5, 13, 13, 5, 11, 17, 15], "2026": [24, 29, 20, 23, 25, 5, 5, 5, 20, 5, 5, 0]}, "EB2": {"0": [5, 5, 5, 5, 0, 5, 5, 5, 5, 5, 0, 0], "2017": [0, 0, 5, 0, 0, 0, 0, 0, 0, 5, 0, 5], "2018": [0, 0, 5, 5, 0, 5, 0, 5, 0, 0, 0, 0], "2019": [5, 0, 0, 0, 5, 5, 5, 0, 0, 5, 0, 0], "2020": [0, 0, 5, 0, 0, 0, 0, 0, 0, 5, 0, 0], "2021": [0, 0, 5, 5, 5, 0, 0, 0, 0, 0, 0, 5], "2022": [0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5], "2023": [5, 0, 5, 0, 5, 5, 5, 5, 28, 13, 13, 5], "2024": [5, 14, 5, 19, 33, 15, 27, 37, 21, 24, 31, 24], "2025": [13, 5, 22, 19, 27, 25, 16, 27, 19, 5, 5, 5], "2026": [0, 14, 14, 25, 16, 23, 24, 19, 54, 0, 0, 0]}, "EB3": {"0": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "2017": [0, 0, 0, 0, 0, 0, 5, 0, 0, 5, 0, 5], "2018": [0, 0, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0], "2019": [0, 0, 0, 5, 5, 0, 0, 5, 0, 5, 5, 5], "2020": [0, 0, 0, 0, 0, 5, 5, 0, 0, 5, 5, 0], "2021": [0, 0, 5, 5, 0, 5, 0, 5, 0, 5, 5, 5], "2022": [5, 0, 0, 5, 5, 5, 5, 5, 5, 5, 0, 15], "2023": [5, 5, 22, 73, 25, 59, 86, 250, 243, 218, 229, 91]}}, "MX": {"EB1": {"0": [5, 0, 5, 5, 5, 0, 5, 5, 5, 5, 5, 5], "2018": [0, 5, 5, 0, 0, 0, 0, 5, 0, 0, 0, 0], "2020": [0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "2021": [0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5], "2022": [5, 0, 5, 0, 0, 0, 0, 0, 0, 0, 5, 0], "2023": [5, 0, 0, 5, 5, 0, 5, 5, 0, 11, 5, 5], "2024": [28, 17, 35, 14, 22, 27, 38, 44, 79, 28, 59, 49], "2025": [56, 41, 56, 53, 53, 67, 58, 58, 93, 74, 93, 41], "2026": [65, 114, 94, 110, 101, 91, 43, 75, 70, 33, 19, 0]}, "EB2": {"0": [0, 5, 5, 0, 0, 5, 0, 0, 0, 0, 5, 5], "2017": [0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5], "2018": [0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0], "2020": [0, 0, 5, 0, 0, 0, 0, 0, 5, 5, 5, 5], "2021": [0, 5, 0, 0, 5, 5, 5, 0, 0, 5, 0, 0], "2022": [0, 0, 0, 5, 5, 0, 0, 5, 5, 5, 5, 5], "2023": [5, 5, 5, 5, 11, 5, 15, 21, 42, 22, 50, 42], "2024": [30, 29, 36, 36, 63, 33, 87, 93, 96, 131, 101, 91], "2025": [56, 68, 58, 64, 60, 53, 89, 46, 62, 27, 25, 29], "2026": [5, 16, 27, 33, 22, 44, 48, 76, 118, 0, 0, 0]}, "EB3": {"0": [28, 12, 5, 88, 5, 5, 5, 5, 5, 5, 5, 5], "2019": [0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0], "2020": [5, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0], "2021": [0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0, 5], "2022": [0, 5, 5, 0, 0, 0, 5, 5, 5, 5, 5, 12], "2023": [5, 5, 29, 11, 49, 24, 77, 125, 143, 149, 122, 156], "2024": [128, 153, 120, 141, 221, 273, 252, 221, 137, 155, 72, 23], "2025": [5, 5, 0, 5, 5, 5, 5, 5, 12, 5, 0, 0], "2026": [0, 5, 5, 18, 0, 0, 0, 0, 0, 0, 0, 0]}}, "ROW": {"EB1": {"0": [40, 43, 55, 53, 49, 34, 45, 44, 40, 29, 41, 46], "2017": [5, 13, 5, 5, 5, 5, 5, 12, 5, 17, 5, 5], "2018": [5, 5, 5, 5, 12, 5, 5, 5, 5, 5, 5, 5], "2019": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 17], "2020": [5, 16, 5, 5, 5, 5, 13, 5, 5, 5, 5, 5], "2021": [5, 5, 5, 13, 22, 22, 5, 5, 5, 14, 16, 5], "2022": [5, 33, 5, 24, 5, 19, 5, 34, 20, 29, 34, 52], "2023": [25, 49, 81, 64, 84, 116, 248, 160, 107, 117, 260, 283], "2024": [239, 284, 488, 143, 293, 295, 481, 528, 679, 823, 779, 683], "2025": [662, 723, 805, 831, 851, 853, 929, 999, 1075, 1402, 1139, 1233], "2026": [1045, 1477, 1352, 1392, 1077, 1178, 1033, 985, 1127, 599, 87, 0]}, "EB2": {"0": [19, 32, 25, 21, 26, 25, 31, 24, 28, 37, 33, 13], "2017": [5, 5, 5, 5, 12, 5, 5, 14, 5, 5, 5, 5], "2018": [5, 5, 5, 0, 5, 11, 5, 15, 5, 5, 5, 14], "2019": [5, 12, 17, 17, 5, 13, 29, 5, 5, 20, 15, 11], "2020": [20, 20, 5, 13, 14, 21, 22, 18, 27, 25, 18, 29], "2021": [18, 32, 31, 33, 42, 63, 49, 61, 47, 27, 34, 75], "2022": [34, 38, 56, 41, 87, 98, 91, 85, 116, 118, 366, 142], "2023": [142, 118, 226, 190, 323, 291, 303, 724, 906, 909, 950, 955], "2024": [861, 1110, 1170, 832, 1001, 1214, 1382, 1428, 1452, 1723, 1742, 1652], "2025": [1613, 1310, 1365, 1219, 1283, 1264, 1196, 1077, 1008, 811, 766, 736], "2026": [646, 747, 882, 1103, 1175, 1045, 1060, 1057, 1198, 0, 0, 0]}, "EB3": {"0": [158, 108, 184, 619, 70, 81, 80, 78, 100, 64, 92, 65], "2017": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "2018": [5, 5, 12, 5, 5, 12, 5, 5, 0, 5, 5, 20], "2019": [5, 5, 13, 19, 5, 17, 11, 5, 5, 14, 5, 5], "2020": [5, 5, 12, 15, 5, 5, 5, 14, 5, 20, 5, 18], "2021": [16, 5, 5, 19, 12, 17, 25, 23, 21, 25, 20, 35], "2022": [24, 22, 31, 31, 31, 66, 54, 48, 73, 57, 57, 128], "2023": [103, 164, 247, 425, 491, 465, 637, 813, 930, 914, 1082, 1206], "2024": [926, 1193, 1093, 1183, 1597, 1859, 1448, 1384, 1151, 1054, 779, 513], "2025": [67, 61, 72, 110, 57, 134, 68, 93, 77, 174, 66, 91], "2026": [55, 81, 119, 211, 0, 0, 0, 0, 0, 0, 0, 0]}}};
+/* January 2027 Visa Bulletin (effective Jan 1, 2027), Final Action + Dates
+   for Filing. "C" = Current, "U" = Unavailable. Cross-checked Dec 26, 2026
+   against multiple reports; confirm at travel.state.gov. */
+var BULLETIN = {
+  IN:  {EB1:{fa:[2023,6,1],  dff:[2024,7,1]},  EB2:{fa:[2014,3,1],  dff:[2015,1,15]}, EB3:{fa:[2014,5,22], dff:[2015,1,15]}},
+  CN:  {EB1:{fa:[2023,10,1], dff:[2024,7,1]},  EB2:{fa:[2022,4,1],  dff:[2023,1,1]},  EB3:{fa:[2023,6,22], dff:[2024,4,1]}},
+  PH:  {EB1:{fa:"C",          dff:"C"},         EB2:{fa:[2026,1,1],  dff:[2026,8,15]}, EB3:{fa:[2023,11,15],dff:[2024,1,1]}},
+  MX:  {EB1:{fa:"C",          dff:"C"},         EB2:{fa:[2026,1,1],  dff:[2026,8,15]}, EB3:{fa:[2024,8,15], dff:[2024,11,1]}},
+  ROW: {EB1:{fa:"C",          dff:"C"},         EB2:{fa:[2026,1,1],  dff:[2026,8,15]}, EB3:{fa:[2024,8,15], dff:[2024,11,1]}}
+};
+var COUNTRIES = {
+  IN:{label:"India", short:"India", oversub:true},
+  CN:{label:"China (mainland-born)", short:"China", oversub:true},
+  PH:{label:"Philippines", short:"Philippines", oversub:false},
+  MX:{label:"Mexico", short:"Mexico", oversub:false},
+  ROW:{label:"Rest of World", short:"Rest of World", oversub:false}
+};
+var CAT_LABEL = {EB1:"EB-1", EB2:"EB-2", EB3:"EB-3"};
+/* Model assumptions per country x category (estimated/modeled, see receipts).
+   supply = median visas/yr to this line; attr = queue exits %/yr (India
+   EB-2/3 measured floor ~6%/yr; borrowed prior elsewhere); overlap =
+   EB-2/EB-3 duplicate-discount; unfiledMonthly = estimated demand per
+   priority-date month past the inventory horizon; horizon = last PD month
+   the inventory meaningfully covers. */
+var MODEL = {
+  IN:  {EB1:{supply:7500,  attr:3, overlap:0.985, overlapSd:0.012, unfiledMonthly:950,  horizon:[2024,6],  priorLabel:"Before 2017"},
+        EB2:{supply:6200,  attr:5, overlap:0.86,  overlapSd:0.05,  unfiledMonthly:1650, horizon:[2015,1],  priorLabel:"Before 2006"},
+        EB3:{supply:5200,  attr:5, overlap:0.91,  overlapSd:0.04,  unfiledMonthly:1150, horizon:[2015,1],  priorLabel:"Before 2006"}},
+  CN:  {EB1:{supply:4200,  attr:3, overlap:0.985, overlapSd:0.012, unfiledMonthly:250,  horizon:[2024,7],  priorLabel:"Before 2017"},
+        EB2:{supply:3800,  attr:5, overlap:0.92,  overlapSd:0.04,  unfiledMonthly:350,  horizon:[2023,1],  priorLabel:"Before 2017"},
+        EB3:{supply:3600,  attr:5, overlap:0.94,  overlapSd:0.035, unfiledMonthly:300,  horizon:[2024,4],  priorLabel:"Before 2017"}},
+  PH:  {EB1:{supply:900,   attr:3, overlap:0.99,  overlapSd:0.008, unfiledMonthly:40,   horizon:[2026,12], priorLabel:"Before 2017"},
+        EB2:{supply:1500,  attr:5, overlap:0.96,  overlapSd:0.03,  unfiledMonthly:60,   horizon:[2026,8],  priorLabel:"Before 2017"},
+        EB3:{supply:1800,  attr:5, overlap:0.97,  overlapSd:0.025, unfiledMonthly:220,  horizon:[2024,1],  priorLabel:"Before 2017"}},
+  MX:  {EB1:{supply:1600,  attr:3, overlap:0.99,  overlapSd:0.008, unfiledMonthly:120,  horizon:[2026,12], priorLabel:"Before 2017"},
+        EB2:{supply:1800,  attr:5, overlap:0.96,  overlapSd:0.03,  unfiledMonthly:140,  horizon:[2026,8],  priorLabel:"Before 2017"},
+        EB3:{supply:2200,  attr:5, overlap:0.97,  overlapSd:0.025, unfiledMonthly:160,  horizon:[2024,11], priorLabel:"Before 2017"}},
+  ROW: {EB1:{supply:24000, attr:3, overlap:0.99,  overlapSd:0.008, unfiledMonthly:1600, horizon:[2026,12], priorLabel:"Before 2017"},
+        EB2:{supply:30000, attr:5, overlap:0.95,  overlapSd:0.03,  unfiledMonthly:1400, horizon:[2026,8],  priorLabel:"Before 2017"},
+        EB3:{supply:22000, attr:5, overlap:0.96,  overlapSd:0.025, unfiledMonthly:1300, horizon:[2024,11], priorLabel:"Before 2017"}}
+};
+/* Final Action dates, January 2026 bulletin — trend model window start. */
+var FA_JAN26 = {
+  IN:  {EB1:[2023,2,1], EB2:[2013,7,15], EB3:[2013,11,15]},
+  CN:  {EB1:[2023,2,1], EB2:[2021,9,1],  EB3:[2021,5,1]},
+  PH:  {EB1:"C",         EB2:[2024,4,1],  EB3:[2023,4,22]},
+  MX:  {EB1:"C",         EB2:[2024,4,1],  EB3:[2023,4,22]},
+  ROW: {EB1:"C",         EB2:[2024,4,1],  EB3:[2023,4,22]}
+};
+var MODELS = {
+  sim:{label:"Queue simulation"},
+  trend:{label:"Bulletin trend"},
+  supply:{label:"Supply math"}
+};
+var SCEN = {heavy:{mult:1.55,label:"Heavy spillover"}, base:{mult:1,label:"Base case"}, retro:{mult:0.58,label:"Retrogression"}};
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var START = 2027*12 + 0; /* Jan 2027, month index */
+
+var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, day:0, status:"pending", scen:"base",
+             supply:null, attr:null, addon:null};
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function mi(y,m){return y*12+(m-1)}
+function fmtMI(idx){var y=Math.floor(idx/12), m=idx%12; return MONTHS[m]+" "+y}
+function fmtDateArr(a){return MONTHS[a[1]-1]+" "+a[2]+", "+a[0]}
+function fmtCutoff(v){return v==="C" ? "Current" : (v==="U" ? "Unavailable" : fmtDateArr(v))}
+function model(){return MODEL[state.country][state.cat]}
+function country(){return COUNTRIES[state.country]}
+function lineName(){return CAT_LABEL[state.cat]+" "+country().short}
+/* seeded RNG so the same inputs always give the same forecast */
+function hashSeed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(rng){var u=0,v=0;while(!u)u=rng();while(!v)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+
+/* ---------- queue math ---------- */
+function queueAhead(countryCode, cat, y, m, day){
+  var inv = INVENTORY[countryCode][cat], mod = MODEL[countryCode][cat];
+  var byYear = [], filed = 0;
+  var userMI = mi(y,m);
+  var years = Object.keys(inv).map(Number).sort(function(a,b){return a-b});
+  years.forEach(function(yr){
+    var months = inv[String(yr)], sum = 0;
+    for(var mm=1; mm<=12; mm++){
+      var idx = yr===0 ? -1 : mi(yr,mm);
+      if(yr===0 || idx < userMI) sum += months[mm-1];
+      else if(idx === userMI && day>1) sum += months[mm-1] * (day-1)/30;
+    }
+    if(sum>0){ byYear.push({label: yr===0 ? mod.priorLabel : String(yr), n:sum, est:false}); filed += sum; }
+  });
+  var horizonMI = mi(mod.horizon[0], mod.horizon[1]);
+  var unfiledMonths = Math.max(0, userMI - horizonMI);
+  if(userMI > horizonMI){
+    byYear.push({label:"Unfiled demand est.", n:unfiledMonths * mod.unfiledMonthly, est:true});
+  }
+  return {filed:filed, byYear:byYear, unfiledMonths:unfiledMonths};
+}
+
+function simulate(countryCode, cat, q, supplyMedian, attrPct, addonPct, seedKey){
+  var c = MODEL[countryCode][cat], rng = mulberry(hashSeed(seedKey)), RUNS = 3000, results = [];
+  var filedEff = q.filed, unfiledEst = q.unfiledMonths * c.unfiledMonthly;
+  for(var r=0;r<RUNS;r++){
+    var overlap = clamp(gauss(rng)*c.overlapSd + c.overlap, 0.6, 1);
+    var addon = Math.max(0, gauss(rng)*0.07 + addonPct/100);
+    var unfiled = unfiledEst * Math.exp(gauss(rng)*0.25);
+    var queue = (filedEff*(1+addon) + unfiled) * overlap;
+    var attr = clamp(gauss(rng)*1.8 + attrPct, 0.5, 9.5)/100;
+    var level = Math.exp(gauss(rng)*0.38 + Math.log(supplyMedian));
+    var fySupply = level, month = 0;
+    while(queue > 0 && month < 480){
+      if(month % 12 === 0) fySupply = level * Math.exp(gauss(rng)*0.22);
+      var calMonth = (START + month) % 12; /* 0=Jan */
+      var w = [0.92,0.92,0.98,0.98,1.0,1.0,1.12,1.12,1.18,0.86,0.9,0.92][calMonth];
+      queue = queue*(1-attr/12) - fySupply/12*w;
+      month++;
+    }
+    results.push(month);
+  }
+  results.sort(function(a,b){return a-b});
+  function pct(p){return results[Math.min(RUNS-1, Math.floor(p*RUNS))]}
+  var effective = (filedEff*(1+addonPct/100) + unfiledEst) * c.overlap;
+  return {p20:pct(.2), p50:pct(.5), p80:pct(.8), p95:pct(.95), results:results, effective:effective};
+}
+
+/* ---------- alternative models ---------- */
+function trendCalc(){
+  var b = BULLETIN[state.country][state.cat], then = FA_JAN26[state.country][state.cat];
+  if(b.fa==="C" || b.fa==="U" || then==="C" || then==="U") return null;
+  var faNow = mi(b.fa[0],b.fa[1]) + (b.fa[2]-1)/30;
+  var faThen = mi(then[0],then[1]) + (then[2]-1)/30;
+  var advance = faNow - faThen;               /* PD-months gained in 12 months */
+  var rate = advance/12;                      /* PD-months per calendar month */
+  var pd = mi(state.year,state.month) + ((state.day||1)-1)/30;
+  var gap = pd - faNow;
+  if(rate <= 0) return {rate:rate, advance:advance, gap:gap, months:null, faThen:then};
+  return {rate:rate, advance:advance, gap:gap, months:Math.round(gap/rate), faThen:then};
+}
+function supplyBounds(effective){
+  /* deterministic: same queue, three supply levels, queue exits at the
+     slider rate, no luck. Returns months from Jan 2027. */
+  function clear(supply){
+    var q = effective, m = 0, attr = state.attr/100;
+    while(q > 0 && m < 600){ q = q*(1-attr/12) - supply/12; m++; }
+    return m;
+  }
+  return {earliest:clear(state.supply*SCEN.heavy.mult),
+          mid:clear(state.supply),
+          latest:clear(state.supply*SCEN.retro.mult)};
+}
+function modelExplain(trend, bounds){
+  var el = $("model-explain"), track = ' Track record starts at launch — no model here has earned a score yet.';
+  if(state.model==="sim"){
+    el.innerHTML = "<strong>Queue simulation.</strong> Counts everyone ahead of you and simulates the line thousands of times, with different luck each time. <strong>Best for:</strong> an honest range you can plan around." + track;
+  } else if(state.model==="trend"){
+    el.innerHTML = "<strong>Bulletin trend.</strong> Extends the recent speed of the Final Action date — here, its movement over the last 12 months (January 2026 → January 2027 bulletins; <a href=\"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html\" target=\"_blank\" rel=\"noopener\">January 2026 bulletin</a>). <strong>Best for:</strong> a quick gut-check. <span class=\"weak\">Simple, but breaks when dates retrogress — treat as optimistic.</span>" + track;
+  } else {
+    el.innerHTML = "<strong>Supply math.</strong> People ahead ÷ green cards per year, no luck involved — earliest at the generous-supply level, latest at the retrogression level, queue exits at your slider rate. <strong>Best for:</strong> spreadsheet bounds. <span class=\"weak\">Pretends supply is steady, which it never is.</span>" + track;
+  }
+}
+
+/* ---------- rendering ---------- */
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animateNum(el, to, suffix){
+  var from = parseFloat(el.dataset.v || "0"); el.dataset.v = to;
+  if(reduceMotion || !from){ el.textContent = fmt(to)+(suffix||""); return; }
+  var t0 = performance.now();
+  (function step(t){
+    var k = clamp((t-t0)/450, 0, 1), e = 1-Math.pow(1-k,3);
+    el.textContent = fmt(from+(to-from)*e)+(suffix||"");
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+}
+
+function drawCurve(sim, overlay){
+  var svg = $("curve"), W=860, H=300, padL=46, padR=18, padT=26, padB=40;
+  var iw = W-padL-padR, ih = H-padT-padB;
+  var maxM = Math.max(24, sim.p95 + 6);
+  if(overlay && overlay.type==="trend" && overlay.months!==null) maxM = Math.max(maxM, overlay.months + 6);
+  if(overlay && overlay.type==="supply") maxM = Math.max(maxM, overlay.latest + 6);
+  maxM = Math.ceil(maxM/12)*12;
+  function X(m){return padL + iw*clamp(m,0,maxM)/maxM}
+  function Y(p){return padT + ih*(1-p)}
+  var s = "";
+  [0,.2,.5,.8,1].forEach(function(p){
+    s += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="'+(p===.5?"#cfded3":"#e9efe9")+'" stroke-width="1"/>'
+       + '<text x="'+(padL-8)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="12" fill="#84948a" font-weight="600">'+Math.round(p*100)+'%</text>';
+  });
+  var stepY = maxM>144?3:(maxM>84?2:1);
+  for(var m=0;m<=maxM;m+=12*stepY){
+    var yr = 2027 + m/12;
+    s += '<text x="'+X(m)+'" y="'+(H-14)+'" text-anchor="middle" font-size="12" fill="#84948a" font-weight="600">'+yr+'</text>';
+  }
+  var pts = [[0,0]], res = sim.results, n = res.length;
+  for(var m2=1;m2<=maxM;m2++){
+    var lo=0, hi=n;
+    while(lo<hi){var mid=(lo+hi)>>1; if(res[mid]<=m2) lo=mid+1; else hi=mid;}
+    pts.push([m2, lo/n]);
+  }
+  var line = pts.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ");
+  s += '<path d="'+line+' L'+X(maxM)+' '+Y(0)+' L'+X(0)+' '+Y(0)+' Z" fill="rgba(14,122,76,.10)"/>';
+  s += '<path d="'+line+'" fill="none" stroke="#0e7a4c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  [[sim.p20,.2],[sim.p50,.5],[sim.p80,.8]].forEach(function(mk,i){
+    var big = i===1;
+    s += '<line x1="'+X(mk[0])+'" x2="'+X(mk[0])+'" y1="'+Y(mk[1])+'" y2="'+Y(0)+'" stroke="#0b5d3b" stroke-opacity="'+(big?.35:.18)+'" stroke-dasharray="3 4"/>'
+       + '<circle cx="'+X(mk[0])+'" cy="'+Y(mk[1])+'" r="'+(big?7:5.5)+'" fill="#fff" stroke="#0b5d3b" stroke-width="3"/>'
+       + '<text x="'+X(mk[0])+'" y="'+(Y(mk[1])-14)+'" text-anchor="middle" font-size="'+(big?15:13)+'" font-weight="800" fill="#0b5d3b">'+fmtMI(START+mk[0])+'</text>';
+  });
+  if(overlay && overlay.type==="trend" && overlay.months!==null && overlay.months>=0){
+    var tx = X(overlay.months), anchor = tx > W-170 ? "end" : "middle";
+    s += '<line x1="'+tx+'" x2="'+tx+'" y1="'+padT+'" y2="'+Y(0)+'" stroke="#9a6a12" stroke-width="2.5" stroke-dasharray="6 4"/>'
+       + '<circle cx="'+tx+'" cy="'+Y(0.5)+'" r="6" fill="#fff" stroke="#9a6a12" stroke-width="3"/>'
+       + '<text x="'+tx+'" y="'+(padT-8)+'" text-anchor="'+anchor+'" font-size="13" font-weight="800" fill="#9a6a12">Trend: '+fmtMI(START+overlay.months)+'</text>';
+  }
+  if(overlay && overlay.type==="supply"){
+    var yBar = Y(0.93), x1 = X(overlay.earliest), x2 = X(overlay.latest), xm = X(overlay.mid);
+    s += '<rect x="'+x1+'" y="'+(yBar-6)+'" width="'+Math.max(4,x2-x1)+'" height="12" rx="6" fill="rgba(36,86,166,.28)"/>'
+       + '<line x1="'+xm+'" x2="'+xm+'" y1="'+(yBar-10)+'" y2="'+(yBar+10)+'" stroke="#2456a6" stroke-width="3"/>'
+       + '<text x="'+x1+'" y="'+(yBar-14)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2456a6">'+fmtMI(START+overlay.earliest)+'</text>'
+       + '<text x="'+x2+'" y="'+(yBar-14)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2456a6">'+fmtMI(START+overlay.latest)+'</text>'
+       + '<text x="'+xm+'" y="'+(yBar+26)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#2456a6">Supply-math range</text>';
+  }
+  svg.innerHTML = s;
+}
+
+var QUEUE_COLORS = ["#cfe0d4","#a9cbb5","#7fb294","#549a72","#2f7f52","#0e7a4c","#0b5d3b","#084a2f"];
+function drawQueue(q){
+  var bar = $("queue-bar"), legend = $("queue-legend");
+  var total = q.byYear.reduce(function(a,b){return a+b.n},0) || 1;
+  var segs = q.byYear.slice();
+  while(segs.length > 7){
+    var a = segs.shift(), b = segs.shift();
+    var merged = a.label.indexOf("Before")===0 ? "Prior years–"+b.label : a.label.split("–")[0]+"–"+b.label;
+    segs.unshift({label:merged, n:a.n+b.n, est:false});
+  }
+  if(!segs.length) segs = [{label:"No filed applications ahead", n:1, est:false}];
+  bar.innerHTML = segs.map(function(sg,i){
+    var color = QUEUE_COLORS[Math.min(i, QUEUE_COLORS.length-1)];
+    var style = sg.est ? "" : 'background:'+color+";";
+    return '<div class="segq'+(sg.est?" est-seg":"")+'" style="'+style+'flex-grow:'+sg.n+'" title="'+sg.label+': '+fmt(sg.n)+'"></div>';
+  }).join("");
+  legend.innerHTML = segs.map(function(sg,i){
+    var color = QUEUE_COLORS[Math.min(i, QUEUE_COLORS.length-1)];
+    return '<span><span class="dot" style="background:'+(sg.est?"#cfe6d8":color)+'"></span><b>'+sg.label+'</b> · '+fmt(sg.n)+'</span>';
+  }).join("");
+  return total;
+}
+
+function drawStand(){
+  var b = BULLETIN[state.country][state.cat];
+  var pd = mi(state.year,state.month) + ((state.day||15)-1)/30;
+  var pdLabel = MONTHS[state.month-1]+" "+(state.day?state.day+", ":"")+state.year;
+  function pt(x,color,title,date,above){
+    return '<div class="stand-pt" style="left:'+x+'%;background:'+color+'"></div>'
+      + '<div class="stand-lab'+(above?" above":"")+'" style="left:'+x+'%"><b style="color:'+color+'">'+title+'</b><span>'+date+'</span></div>';
+  }
+  var src = 'From the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">January 2027 Visa Bulletin</a>, '+lineName()+' — Final Action is who is being served now; Dates for Filing is who may join the paperwork line. ';
+  if(b.fa==="C" || b.fa==="U"){
+    var isC = b.fa==="C";
+    $("stand").innerHTML =
+      '<div class="stand-track"></div><div class="stand-fill" style="width:'+(isC?100:0)+'%"></div>'
+      + pt(16, isC?"#0e7a4c":"#9a6a12", "Final Action", fmtCutoff(b.fa))
+      + pt(50, "#549a72", "Dates for Filing", fmtCutoff(b.dff))
+      + pt(84, "#0b5d3b", "Your priority date", pdLabel, true);
+    $("stand-sub").innerHTML = src + (isC
+      ? "<strong>Final Action is Current</strong> — there is no cutoff date, so a visa number is available regardless of priority date. What remains is processing, not queueing."
+      : "<strong>Final Action is Unavailable</strong> this month — no visa numbers are being issued in this line at all. That usually lifts when the new fiscal year starts in October; check the next bulletin.");
+    return;
+  }
+  var fa = mi(b.fa[0],b.fa[1]) + (b.fa[2]-1)/30;
+  var dffIsC = b.dff==="C";
+  var dff = dffIsC ? pd+12 : mi(b.dff[0],b.dff[1]) + (b.dff[2]-1)/30;
+  var lo = Math.min(fa,dff,pd)-6, hi = Math.max(fa,dff,pd)+6;
+  function pos(v){return clamp((v-lo)/(hi-lo)*100, 4, 96)}
+  $("stand").innerHTML =
+    '<div class="stand-track"></div><div class="stand-fill" style="width:'+pos(fa)+'%"></div>'
+    + pt(pos(fa), "#84948a", "Final Action", fmtDateArr(b.fa))
+    + pt(pos(dff), "#549a72", "Dates for Filing", fmtCutoff(b.dff))
+    + pt(pos(pd), "#0b5d3b", "Your priority date", pdLabel, true);
+  var gapFA = Math.round(pd-fa), gapDFF = Math.round(pd-dff);
+  function gapText(g, name){
+    if(g<=0) return "Your priority date is already earlier than the "+name+" date";
+    var y = Math.floor(g/12), m = g%12;
+    return "Your priority date sits <strong>"+(y?y+" yr ":"")+(m?m+" mo ":"")+"</strong>past the "+name+" date";
+  }
+  $("stand-sub").innerHTML = src + gapText(gapFA,"Final Action")
+    + "; " + ((dffIsC || gapDFF<=0) ? "you are inside the Dates for Filing line, so filing (or staying filed) is open to you when USCIS uses that chart."
+                        : gapText(gapDFF,"Dates for Filing").replace("Your priority date sits","it sits") + ", so the filing door has not reached you yet.");
+}
+
+function defaults(){
+  var c = model();
+  return {
+    supply: Math.round(c.supply * SCEN[state.scen].mult/100)*100,
+    attr: c.attr,
+    addon: state.status==="pending" ? 12 : 38
+  };
+}
+
+function scenCopy(){
+  var over = country().oversub, name = country().short;
+  $("scen-sub").innerHTML = over
+    ? 'One thing matters more than everything else: how many <strong>unused visas from other countries</strong> (“spillover”) reach '+name+' each year. Tap a scenario to redraw the curve — or open the assumptions and set your own numbers.'
+    : 'One thing matters more than everything else: how large the <strong>overall employment-based visa pool</strong> is each year, and how much demand surges in your line. Tap a scenario to redraw the curve — or open the assumptions and set your own numbers.';
+  $("scen-heavy-title").textContent = over ? "Heavy spillover" : "Generous supply";
+  SCEN.heavy.label = over ? "Heavy spillover" : "Generous supply";
+  $("scen-heavy-desc").textContent = over
+    ? "Other countries use fewer visas than their share, so large numbers of unused visas flow to "+name+", year after year. The line moves much faster."
+    : "The overall pool is large — for example, unused family-sponsored numbers spill into employment-based — and demand in your line stays moderate. The front moves much faster.";
+  $("scen-base-desc").textContent = over
+    ? "A moderate amount of unused visas on top of "+name+"'s base share of about 2,800 a year in this category. This is the forecast above."
+    : "Supply near the recent pace for this line (see the assumptions for the number). This is the forecast above.";
+  $("scen-retro-desc").textContent = over
+    ? "Demand surges back, unused visas dry up, and the front of the line stalls or moves backward (“retrogression”) — exactly what the January bulletin warns may happen."
+    : "Demand surges, the pool shrinks, and the front of the line stalls or moves backward (“retrogression”) — exactly what the January bulletin warns may happen.";
+}
+
+function render(){
+  var pdValid = state.month>=1 && state.month<=12 && state.year>=2005 && state.year<=2026;
+  var err=$("pd-error"), mSel=$("pd-month"), ySel=$("pd-year");
+  if(err) err.classList.toggle("show", !pdValid);
+  if(mSel) mSel.setAttribute("aria-invalid", state.month?"false":"true");
+  if(ySel) ySel.setAttribute("aria-invalid", state.year?"false":"true");
+  scenCopy();
+  if(!pdValid){
+    $("hero-eyebrow").textContent = lineName()+" · priority date needed";
+    $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
+    $("hero-sub").innerHTML = "Your priority date is your place in line, and the forecast cannot run without it. Choose the <strong>month and year</strong> above — the exact day can stay blank if you don't know it.";
+    return;
+  }
+  var c = model(), d = defaults();
+  if(state.supply===null) state.supply = d.supply;
+  if(state.attr===null) state.attr = d.attr;
+  if(state.addon===null) state.addon = d.addon;
+
+  var q = queueAhead(state.country, state.cat, state.year, state.month, state.day);
+  var seedBase = [state.cat,state.year,state.month,state.day,state.status].join("|");
+  var sim = simulate(state.country, state.cat, q, state.supply, state.attr, state.addon,
+                     seedBase+"|"+state.supply+"|"+state.attr+"|"+state.addon);
+  var b = BULLETIN[state.country][state.cat];
+  var unavailable = b.fa==="U";
+  var alreadyCurrent = b.fa==="C" || (!unavailable &&
+    (mi(state.year,state.month) < mi(b.fa[0],b.fa[1]) ||
+    (mi(state.year,state.month)===mi(b.fa[0],b.fa[1]) && (state.day||1) < b.fa[2])));
+
+  var pdLabel = MONTHS_FULL[state.month-1]+" "+(state.day?state.day+", ":"")+state.year;
+  $("hero-eyebrow").textContent = lineName()+" · priority date "+pdLabel+" · "+
+    (state.status==="pending" ? "I-485 pending" : "I-140 approved, not filed")+" · "+
+    (state.model==="sim" ? SCEN[state.scen].label : MODELS[state.model].label+" model");
+
+  var curveWrap = document.querySelector(".curve-wrap");
+  var trend = trendCalc(), bounds = supplyBounds(sim.effective);
+  modelExplain(trend, bounds);
+  function setMarkers(l20,v20,n20,l50,v50,n50,l80,v80,n80){
+    $("mp20").textContent=l20; $("m20").textContent=v20; $("mn20").textContent=n20;
+    $("mp50").textContent=l50; $("m50").textContent=v50; $("mn50").textContent=n50;
+    $("mp80").textContent=l80; $("m80").textContent=v80; $("mn80").textContent=n80;
+  }
+  if(unavailable){
+    $("hero-answer").innerHTML = 'Unavailable <span class="pct">this month</span>';
+    $("hero-sub").innerHTML = "The January 2027 bulletin lists "+lineName()+" Final Action as <strong>Unavailable</strong> — no visa numbers are being issued in this line right now, whatever your priority date. All three models agree there is no honest date to give until numbers resume, usually with the new fiscal year in October. Check the next bulletin.";
+    setMarkers("20% chance by","—","","50% chance by","—","","80% chance by","—","");
+    curveWrap.style.display = "none";
+  } else if(alreadyCurrent){
+    $("hero-answer").innerHTML = 'Your date is <span class="pct">current now</span>';
+    var faText = b.fa==="C"
+      ? "Final Action for "+lineName()+" is <strong>Current</strong> in the January 2027 bulletin — no cutoff date at all"
+      : "Your priority date is earlier than the January 2027 Final Action date ("+fmtDateArr(b.fa)+") for "+lineName();
+    $("hero-sub").innerHTML = faText + ", so a visa number is available to you now — all three models agree, no forecast needed. " +
+      (state.status==="pending"
+        ? "Approval then depends on USCIS or consular processing, not the queue — keep your medical exam and documents current and answer any request for evidence promptly."
+        : "If you are in the U.S. and eligible, you can file Form I-485 now; otherwise your case proceeds through consular processing. Don't sit on it — dates can retrogress, and a filed case is safer than an unfiled one.");
+    setMarkers("20% chance by","Now","Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.",
+               "50% chance by","Now","The median — as likely to beat it as to miss it.",
+               "80% chance by","Now","Plan around this if you need a date you can rely on.");
+    curveWrap.style.display = "none";
+  } else if(state.model==="trend" && (!trend || trend.months===null)){
+    $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
+    $("hero-sub").innerHTML = !trend
+      ? "This line was <strong>Current</strong> in the January 2026 bulletin, so there is no verified 12-month movement rate to extend — and inventing one would be exactly the kind of fake precision this page refuses. The queue simulation above still works; switch back to it for a range."
+      : "The Final Action date for "+lineName()+" did not advance over the last 12 months, so extending its recent speed gives no date at all. That is the trend model's weakness in plain sight — the queue simulation handles this case better.";
+    setMarkers("Trend date","—","No verified rate for this line.",
+               "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.",
+               "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
+    curveWrap.style.display = "";
+    drawCurve(sim, null);
+  } else if(state.model==="trend"){
+    $("hero-answer").innerHTML = 'Trend says <span class="pct">'+fmtMI(START+trend.months)+'</span>';
+    $("hero-sub").innerHTML = "The "+lineName()+" Final Action date advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over the last 12 months ("+fmtDateArr(trend.faThen)+" in January 2026 → "+fmtDateArr(b.fa)+" in January 2027), about <strong>"+trend.rate.toFixed(2)+" months of priority dates per calendar month</strong>. Extending that speed across the "+Math.round(trend.gap)+" months between the cutoff and your priority date lands on <strong>"+fmtMI(START+trend.months)+"</strong> — the amber line on the chart. Compare it with the simulation curve: the gap between them is the optimism baked into a straight line.";
+    setMarkers("Final Action Jan 2026",fmtDateArr(trend.faThen),"Where the cutoff stood a year ago.",
+               "Trend date",fmtMI(START+trend.months),"If the last 12 months' speed simply continues.",
+               "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.");
+    curveWrap.style.display = "";
+    drawCurve(sim, {type:"trend", months:trend.months});
+  } else if(state.model==="supply"){
+    $("hero-answer").innerHTML = 'Between <span class="pct">'+fmtMI(START+bounds.earliest)+'</span> and '+fmtMI(START+bounds.latest);
+    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead of you, queue exits at "+state.attr+"%/yr. At the generous supply level ("+fmt(state.supply*SCEN.heavy.mult)+"/yr) the line clears by <strong>"+fmtMI(START+bounds.earliest)+"</strong>; at the retrogression level ("+fmt(state.supply*SCEN.retro.mult)+"/yr) not until <strong>"+fmtMI(START+bounds.latest)+"</strong> — the blue bar on the chart. Real supply jumps around inside that range, which is what the simulation curve accounts for.";
+    setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(state.supply*SCEN.heavy.mult)+" green cards a year, every year.",
+               "At base supply",fmtMI(START+bounds.mid),fmt(state.supply)+" a year, every year.",
+               "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(state.supply*SCEN.retro.mult)+" a year, every year.");
+    curveWrap.style.display = "";
+    drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
+  } else {
+    $("hero-answer").innerHTML = '<span class="pct">50% chance</span> current by '+fmtMI(START+sim.p50);
+    $("hero-sub").innerHTML = "Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead of you and the assumptions below — 3,000 simulated futures, not one guessed date. There is a <strong>20% chance by "+fmtMI(START+sim.p20)+"</strong> and an <strong>80% chance by "+fmtMI(START+sim.p80)+"</strong>.";
+    setMarkers("20% chance by",fmtMI(START+sim.p20),"Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.",
+               "50% chance by",fmtMI(START+sim.p50),"The median — as likely to beat it as to miss it.",
+               "80% chance by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
+    curveWrap.style.display = "";
+    drawCurve(sim, null);
+  }
+  var we=$("worked-example");
+  if(we) we.innerHTML = (alreadyCurrent || unavailable)
+    ? "No simulation is needed for this line right now: the January 2027 bulletin already answers the question above. The simulation matters when there is a cutoff date and a queue ahead of you — pick a category or country with a cutoff date to see it work."
+    : "A worked example, using your numbers: about <strong>"+fmt(q.filed)+" filed applications</strong> are ahead of a "+pdLabel+" priority date in "+lineName()+". If this line gets roughly <strong>"+fmt(state.supply)+" green cards a year</strong> and about "+state.attr+"% of the people ahead leave each year (queue exits), simple division gives one rough answer — but real years are not average. Some years bring a generous supply; some bring very little. So instead of one division, we replay the line <strong>3,000 times</strong> with different luck each time, and count how often your turn has come by each future date. That count is the curve on the Forecast view.";
+
+  animateNum($("st-ahead"), q.filed);
+  animateNum($("st-effective"), sim.effective);
+  $("st-supply").textContent = fmt(state.supply)+"/yr";
+  var waitY = sim.p50/12;
+  $("st-wait").textContent = unavailable ? "—" : (alreadyCurrent ? "Current" : (waitY<1 ? sim.p50+" mo" : waitY.toFixed(1)+" yrs"));
+
+  var total = drawQueue(q);
+  $("queue-sub").innerHTML = "Filed green-card applications (Form I-485) for "+country().label+" in "+CAT_LABEL[state.cat]+" with priority dates earlier than yours, grouped by year — from the <a href=\"https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667\" target=\"_blank\" rel=\"noopener\">USCIS pending-case inventory as of Nov 9, 2026</a>."
+    + (q.unfiledMonths>0 ? " Your date is past the filing cutoff, so the hatched segment is <strong>estimated</strong> unfiled demand (about "+fmt(c.unfiledMonthly)+" applications per priority-date month at the recent pace, dependents included) — the inventory cannot see those cases yet." : "");
+  $("you-text").innerHTML = unavailable
+    ? "No numbers are being issued in this line this month, wherever you stand."
+    : alreadyCurrent
+    ? "You are at the front: your date is inside the Final Action line."
+    : "About <strong>"+fmt(total)+"</strong> applications are ahead of you before duplicates and unfiled cases are accounted for — roughly <strong>"+fmt(sim.effective)+"</strong> effective demand on the visa supply.";
+
+  drawStand();
+
+  ["heavy","base","retro"].forEach(function(k){
+    var scenSupply = Math.round(c.supply*SCEN[k].mult/100)*100;
+    var s2 = simulate(state.country, state.cat, q, scenSupply, state.attr, state.addon,
+                      seedBase+"|"+scenSupply+"|"+state.attr+"|"+state.addon);
+    document.querySelector('[data-scen-date="'+k+'"]').textContent =
+      unavailable ? "—" : (alreadyCurrent ? "Now" : fmtMI(START+s2.p50));
+  });
+
+  var slS=$("sl-supply"), slA=$("sl-attr"), slD=$("sl-addon");
+  slS.min = Math.min(1500, Math.max(100, Math.floor(c.supply*0.35/100)*100));
+  slS.max = Math.max(16000, Math.ceil(c.supply*1.9/100)*100);
+  slS.value=state.supply; slA.value=state.attr; slD.value=state.addon;
+  $("out-supply").textContent = fmt(state.supply)+" / yr";
+  $("out-attr").textContent = state.attr+"% / yr";
+  $("out-addon").textContent = "+"+state.addon+"%";
+  $("hint-supply").innerHTML = country().oversub
+    ? country().short+"'s base share in "+CAT_LABEL[state.cat]+" is about 2,800 a year before unused visas from other countries are added. Base case: "+fmt(c.supply)+"/yr. Heavy spillover (many unused visas): "+fmt(c.supply*SCEN.heavy.mult)+"/yr. Retrogression (almost none): "+fmt(c.supply*SCEN.retro.mult)+"/yr. Each simulated year varies around the number you set."
+    : "This line is not capped at 2,800 the way oversubscribed countries are — it draws on the "+CAT_LABEL[state.cat]+" pool of roughly 40,000 visas a year (more when unused family numbers spill over), shared across countries. Base case for "+country().short+": "+fmt(c.supply)+"/yr. Generous supply: "+fmt(c.supply*SCEN.heavy.mult)+"/yr. Retrogression: "+fmt(c.supply*SCEN.retro.mult)+"/yr. Each simulated year varies around the number you set.";
+  $("hint-addon").innerHTML = state.status==="pending"
+    ? "People ahead of you whom the official USCIS list cannot see yet — for example, cases at U.S. consulates abroad and approved petitions whose owners have not filed Form I-485. Default +12% when your own I-485 is pending."
+    : "You are not in the official list yet, and neither are many people ahead of you. Default +38% covers that unseen group, spouses and children included (about 2.1 people per worker).";
+}
+
+/* ---------- intake wiring ---------- */
+(function init(){
+  var mSel=$("pd-month"), ySel=$("pd-year"), dSel=$("pd-day");
+  mSel.add(new Option("Month", ""));
+  MONTHS.forEach(function(m,i){ mSel.add(new Option(m, i+1)); });
+  ySel.add(new Option("Year", ""));
+  for(var y=2026;y>=2005;y--) ySel.add(new Option(String(y), y));
+  dSel.add(new Option("Day", 0));
+  for(var dd=1;dd<=31;dd++) dSel.add(new Option(String(dd), dd));
+  mSel.value=state.month; ySel.value=state.year; dSel.value=state.day;
+
+  $("country-seg").addEventListener("click", function(e){
+    var btn=e.target.closest("button[data-country]"); if(!btn) return;
+    state.country=btn.dataset.country; state.supply=null; state.attr=null; state.addon=null;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
+    render();
+  });
+  $("cat-seg").addEventListener("click", function(e){
+    var btn=e.target.closest("button[data-cat]"); if(!btn) return;
+    state.cat=btn.dataset.cat; state.supply=null; state.attr=null; state.addon=null;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
+    render();
+  });
+  $("status-toggle").addEventListener("click", function(e){
+    var btn=e.target.closest("button[data-status]"); if(!btn) return;
+    state.status=btn.dataset.status; state.addon=null;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
+    render();
+  });
+  mSel.addEventListener("change",function(){state.month=+this.value;render()});
+  ySel.addEventListener("change",function(){state.year=+this.value;render()});
+  dSel.addEventListener("change",function(){state.day=+this.value;render()});
+
+  $("model-tabs").addEventListener("click", function(e){
+    var btn=e.target.closest("button[data-model]"); if(!btn) return;
+    state.model=btn.dataset.model;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected", x===btn?"true":"false")});
+    render();
+    var cw=document.querySelector(".curve-wrap");
+    cw.classList.remove("switching"); void cw.offsetWidth; cw.classList.add("switching");
+  });
+  $("scen-grid").addEventListener("click", function(e){
+    var btn=e.target.closest("button[data-scen]"); if(!btn) return;
+    state.scen=btn.dataset.scen; state.supply=null;
+    if(state.model==="trend"){ state.model="sim";
+      document.querySelectorAll("#model-tabs button").forEach(function(x){x.setAttribute("aria-selected", x.dataset.model==="sim"?"true":"false")}); }
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
+    render();
+  });
+  $("sl-supply").addEventListener("input",function(){state.supply=+this.value;render()});
+  $("sl-attr").addEventListener("input",function(){state.attr=+this.value;render()});
+  $("sl-addon").addEventListener("input",function(){state.addon=+this.value;render()});
+
+  render();
+})();
+
+/* ---------- view navigation: Forecast / How it works / Data & sources ---------- */
+(function views(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".view-nav button[data-view]"));
+  function show(name, push){
+    if(!document.getElementById("view-"+name)) name = "forecast";
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.view===name ? "true" : "false"); });
+    ["forecast","how","data"].forEach(function(v){
+      document.getElementById("view-"+v).hidden = (v !== name);
+    });
+    if(push && location.hash !== "#"+name) history.pushState(null, "", "#"+name);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ show(t.dataset.view, true); window.scrollTo({top:0}); });
+  });
+  document.querySelectorAll("[data-view-link]").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); show(a.dataset.viewLink, true); window.scrollTo({top:0}); });
+  });
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1), false); });
+  show(location.hash.slice(1) || "forecast", false);
+})();
+</script>
+</body>
+</html>
