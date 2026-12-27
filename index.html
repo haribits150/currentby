@@ -251,7 +251,7 @@ footer strong{color:var(--muted)}
     <div class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 19c5-1 6-12 11-13 3-.6 5 1 7 1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.5" cy="7" r="2.2" fill="#fff"/></svg></div>
     <div class="wordmark">Current<span>By</span></div>
     <span class="chip">All countries · EB-1 / EB-2 / EB-3</span>
-    <span class="chip grey">Free · no account · nothing you enter leaves this page</span>
+    <span class="chip grey">Free · no account · stays on this page</span>
     <div class="spacer"></div>
     <div class="asof">Data as of Dec 26, 2026</div>
   </div>
@@ -266,7 +266,7 @@ footer strong{color:var(--muted)}
   <div class="view" id="view-forecast" role="tabpanel" aria-label="Forecast">
   <div class="disclaimer" role="note">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="#9a6a12" stroke-width="2"/><path d="M12 11v5" stroke="#9a6a12" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#9a6a12"/></svg>
-    <div><strong>Not legal advice.</strong> This is an estimate from public government data, not a promise and not a substitute for an immigration attorney. Dates can retrogress — the State Department is warning of exactly that right now.</div>
+    <div><strong>Not legal advice.</strong> An estimate from public data — not a promise. Consult an immigration attorney. Dates can move backward (retrogress); the State Dept. warns that may happen soon.</div>
   </div>
 
   <!-- INTAKE -->
@@ -297,8 +297,8 @@ footer strong{color:var(--muted)}
           <select id="pd-year" required aria-required="true" aria-label="Priority date year, required"></select>
           <select id="pd-day" class="day" aria-label="Exact day, if you know it"></select>
         </div>
-        <p class="pd-help">Your place-in-line date — usually the date your PERM labor certification or I-140 petition was filed. <strong>Month and year are required</strong>; add the exact day only if you know it.</p>
-        <p class="pd-error" id="pd-error" role="alert">Please pick your priority-date <strong>month and year</strong> — without them there is no place in line to forecast from. The exact day can stay blank.</p>
+        <p class="pd-help">Your place-in-line date — usually when PERM or I-140 was filed. <strong>Month + year required</strong>; day optional.</p>
+        <p class="pd-error" id="pd-error" role="alert">Pick your priority-date <strong>month and year</strong> — no place in line, no forecast. Day can stay blank.</p>
       </div>
     </div>
     <div class="field" style="margin-top:22px">
@@ -306,15 +306,15 @@ footer strong{color:var(--muted)}
       <div class="toggle-row" role="group" aria-labelledby="status-label" id="status-toggle">
         <button type="button" class="toggle-opt" data-status="pending" aria-pressed="true">
           <b>I have a pending I-485</b>
-          <span>Form I-485 is the green-card application itself. You're already counted in the official USCIS list of pending cases.</span>
+          <span>The green-card application itself. You're in USCIS's pending-case list.</span>
         </button>
         <button type="button" class="toggle-opt" data-status="notfiled" aria-pressed="false">
           <b>I-140 approved, not filed yet</b>
-          <span>Form I-140 is the employer's petition. You aren't in the pending-case list yet, so we add an estimate for people like you (spouses and children included).</span>
+          <span>Employer's petition approved. Not in the pending list yet, so we add an estimate (incl. spouse/children).</span>
         </button>
       </div>
     </div>
-    <p class="intake-note">Country of chargeability is usually your <strong>country of birth</strong>, not citizenship — “China” means mainland-born. “Rest of World” is every country not listed separately in the Visa Bulletin. A spouse's country of birth can sometimes be used instead (cross-chargeability) — an attorney can tell you if that helps.</p>
+    <p class="intake-note">Chargeability is usually <strong>country of birth</strong> (“China” = mainland-born). “Rest of World” = countries not listed separately. A spouse's birth country may sometimes count instead — ask an attorney.</p>
   </section>
 
   <!-- HERO ANSWER -->
@@ -328,26 +328,26 @@ footer strong{color:var(--muted)}
       <button type="button" role="tab" data-model="supply" aria-selected="false">Supply math</button>
     </div>
     <div class="model-explain" id="model-explain"></div>
-    <p class="model-agree"><strong>Why do the models agree?</strong> They all start from the same line and the same estimate of green cards per year — picking a model rearranges the assumptions, it doesn't add new information. The scenarios below — generous years vs a step backward — show the real uncertainty.</p>
+    <p class="model-agree"><strong>Why do models agree?</strong> Same queue, same cards/year estimate — model choice adds no new data. Scenarios below show the real uncertainty.</p>
     <div class="marker-row">
-      <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.</div></div>
-      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">The median — as likely to beat it as to miss it.</div></div>
-      <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this if you need a date you can rely on.</div></div>
+      <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">Good luck: more visas, more exits ahead.</div></div>
+      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Median — equally likely earlier or later.</div></div>
+      <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this date.</div></div>
     </div>
     <div class="graph-panel">
     <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 360" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg></div>
     <aside class="assump-panel" aria-label="Forecast assumptions">
       <div class="assump-head">
         <div>
-          <h3>Assumptions — drag to redraw</h3>
-          <p class="assump-intro">Move any slider and the curve and tiles above redraw instantly. <a href="#how" data-view-link="how">How the simulation works</a></p>
+          <h3>Assumptions</h3>
+          <p class="assump-intro">Drag — curve and tiles redraw instantly. <a href="#how" data-view-link="how">How it works</a></p>
         </div>
         <p class="assump-result" id="assump-result" role="status" aria-live="polite"></p>
       </div>
       <div class="slider-grid">
       <div class="slider-row">
         <div class="slider-top">
-          <label for="sl-supply">Green cards per year for this line (typical year)</label>
+          <label for="sl-supply">Green cards / year</label>
           <output id="out-supply" for="sl-supply"></output>
         </div>
         <p class="hint" id="hint-supply"></p>
@@ -358,12 +358,12 @@ footer strong{color:var(--muted)}
           <label for="sl-attr">Queue exits per year</label>
           <output id="out-attr" for="sl-attr"></output>
         </div>
-        <p class="hint">People ahead who leave without a card — denials, withdrawals, duplicates resolved, aging out. Measured floor ≈6%/yr (India EB-2/EB-3); borrowed prior elsewhere. <a href="#data" data-view-link="data">Receipts</a></p>
+        <p class="hint">Ahead of you, leave without a card. Floor ≈6%/yr measured (India EB-2/3). <a href="#data" data-view-link="data">Receipts</a></p>
         <input type="range" id="sl-attr" min="0" max="10" step="0.5">
       </div>
       <div class="slider-row">
         <div class="slider-top">
-          <label for="sl-addon">People ahead not yet in the official list</label>
+          <label for="sl-addon">Unlisted people ahead</label>
           <output id="out-addon" for="sl-addon"></output>
         </div>
         <p class="hint" id="hint-addon"></p>
@@ -373,12 +373,12 @@ footer strong{color:var(--muted)}
     </aside>
     </div>
     <div class="stats">
-      <div class="stat"><div class="sv" id="st-ahead">—</div><div class="sl">Filed I-485s ahead of you in this category<span class="tag pub">Published</span></div></div>
-      <div class="stat"><div class="sv" id="st-effective">—</div><div class="sl">Effective demand after duplicates &amp; unfiled cases<span class="tag mod">Modeled</span></div></div>
-      <div class="stat"><div class="sv" id="st-supply">—</div><div class="sl">Visas per year to this queue, median assumption<span class="tag est">Estimated</span></div></div>
+      <div class="stat"><div class="sv" id="st-ahead">—</div><div class="sl">Filed I-485s ahead<span class="tag pub">Published</span></div></div>
+      <div class="stat"><div class="sv" id="st-effective">—</div><div class="sl">Effective demand (deduped + unfiled)<span class="tag mod">Modeled</span></div></div>
+      <div class="stat"><div class="sv" id="st-supply">—</div><div class="sl">Visas/year to this queue<span class="tag est">Estimated</span></div></div>
       <div class="stat"><div class="sv" id="st-wait">—</div><div class="sl">Median wait from January 2027<span class="tag mod">Modeled</span></div></div>
     </div>
-    <p class="source-line">Sources: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS pending I-485 inventory (Nov 9, 2026)</a> · <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">January 2027 Visa Bulletin</a> — full receipts in <a href="#data" data-view-link="data">Data &amp; sources</a>.</p>
+    <p class="source-line">Sources: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS inventory (Nov 9, 2026)</a> · <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 Visa Bulletin</a> · receipts in <a href="#data" data-view-link="data">Data &amp; sources</a>.</p>
   </section>
 
   <!-- QUEUE STRIP -->
@@ -423,62 +423,62 @@ footer strong{color:var(--muted)}
   </div>
 
   <div class="view" id="view-how" role="tabpanel" aria-label="How it works" hidden>
-  <p class="lede">Think of it as a long line at a counter. Your <strong>priority date</strong> is your place-in-line date. We count the applications ahead of you in your country and category, estimate how many green cards that line gets each year, and simulate the line thousands of times — good years and bad years — so you see a <strong>range of likely dates</strong>, not one guessed date.</p>
+  <p class="lede">A long line at a counter. <strong>Priority date</strong> = place in line. We count applications ahead (your country/category), estimate cards/year, and simulate thousands of times — good and bad years — for a <strong>range</strong>, not one guessed date.</p>
 
   <!-- HOW IT WORKS, PLAIN ENGLISH -->
   <section class="card" aria-label="How this forecast works, in plain English">
-    <h2>How this forecast works — in plain English</h2>
+    <h2>How it works, plainly</h2>
     <div class="line-visual" aria-hidden="true">
-      <span class="counter">Counter<br><small style="font-weight:500;opacity:.8">green cards handed out here</small></span>
+      <span class="counter">Counter<br><small style="font-weight:500;opacity:.8">cards handed out</small></span>
       <span class="line-arrow">←</span><span class="person">●</span><span class="person">●</span><span class="person">●</span><span class="person">●</span><span class="person">●</span>
       <span style="color:var(--faint);font-size:13px;font-weight:600">… thousands of people …</span>
       <span class="person you">You</span>
     </div>
-    <p class="plain"><strong>Picture a line at a counter.</strong> Everyone in the line has a priority date — their place-in-line date. Earlier date, closer to the front. Each year the government hands out only a limited number of green cards to this line, so the front moves slowly. Some people also leave the line without a card. We call those <strong>queue exits</strong>.</p>
-    <p class="plain" id="worked-example">A worked example: about <strong>26,468 filed applications</strong> are ahead of a January 2015 priority date in EB-2 India. If this line gets roughly <strong>6,200 green cards a year</strong> and about 5% of the people ahead leave each year, simple division says “about four years” — but real years are not average. Some years bring many extra unused visas; some bring almost none. So instead of one division, we replay the line <strong>3,000 times</strong> with different luck each time, and count how often your turn has come by each future date. That count is the curve on the Forecast view.</p>
+    <p class="plain"><strong>Picture a line at a counter.</strong> Earlier priority date = closer to front. Limited cards/year, so the front moves slowly. Some leave without a card: <strong>queue exits</strong>.</p>
+    <p class="plain" id="worked-example">Example: ~<strong>26,468 filed applications</strong> ahead of Jan 2015 EB-2 India. At ~<strong>6,200 cards/year</strong> and ~5% yearly exits, division says ~4 years — but years vary. We replay the line <strong>3,000 times</strong> with different luck; how often your turn came by each date = the curve.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><b>Count the line</b><span>How many filed applications have an earlier priority date than yours? From the official USCIS list.</span></div>
-      <div class="step"><div class="n">2</div><b>Estimate cards per year</b><span>Oversubscribed countries get a small base share; unused visas from other countries can add a lot — or almost nothing.</span></div>
-      <div class="step"><div class="n">3</div><b>Simulate thousands of futures</b><span>Each run has different luck: card supply, queue exits, and people not yet in the official list.</span></div>
-      <div class="step"><div class="n">4</div><b>Show the range</b><span>“50% chance by …” means your turn came by then in half the simulated futures. Plan around the 80% date.</span></div>
+      <div class="step"><div class="n">1</div><b>Count the line</b><span>Filed applications with earlier dates than yours — official USCIS list.</span></div>
+      <div class="step"><div class="n">2</div><b>Estimate cards per year</b><span>Small base share; unused visas from others can add a lot — or almost nothing.</span></div>
+      <div class="step"><div class="n">3</div><b>Simulate thousands of futures</b><span>Different luck each run: supply, exits, unlisted people.</span></div>
+      <div class="step"><div class="n">4</div><b>Show the range</b><span>“50% by …” = your turn came by then in half the futures. Plan around 80%.</span></div>
     </div>
-    <p class="plain" style="margin-top:14px">Three terms you will see below, in plain words: <strong>Final Action</strong> = who is being served at the counter right now. <strong>Dates for Filing</strong> = who may join the paperwork line early, in months the government allows it. <strong>Current</strong> = the counter has reached your priority date, so a green card can be approved.</p>
+    <p class="plain" style="margin-top:14px"><strong>Final Action</strong> = now serving. <strong>Dates for Filing</strong> = may file paperwork early (when allowed). <strong>Current</strong> = counter reached your date; approval possible.</p>
   </section>
 
   <!-- THE THREE MODELS -->
   <section class="card" aria-label="The three forecast models">
-    <h2>Three ways to forecast — pick your lens</h2>
-    <p class="sub">The Forecast view lets you switch between these. They use the same published data; they differ in what they assume. When they disagree, that disagreement is information.</p>
+    <h2>Three models — pick your lens</h2>
+    <p class="sub">Switch on Forecast. Same published data, different assumptions. Disagreement is information.</p>
     <div class="model-grid">
       <div class="exp"><h3>Queue simulation <span class="rec-tag">Recommended</span></h3>
-        <p>Counts everyone ahead of you and simulates the line thousands of times, with different luck each time — more or fewer green cards that year, more or fewer queue exits, more or fewer people not yet in the official list. <strong>Best for:</strong> an honest range you can plan around. This is the curve and the 20% / 50% / 80% tiles.</p></div>
+        <p>Simulates everyone ahead thousands of times, varying supply, exits, and unlisted people. <strong>Best for:</strong> a plannable range — the curve and 20/50/80% tiles.</p></div>
       <div class="exp"><h3>Bulletin trend</h3>
-        <p>Extends the average speed of the Final Action date over the last <strong>five years</strong> (January 2022 → January 2027 bulletins), so the bad years — when dates stalled or moved backward — are already inside the average. Lines that were Current in January 2022 have no clean five-year rate, so for those the page says so and falls back to the last 12 months. <strong>Best for:</strong> a quick gut-check. <strong>Still a straight line: it assumes the next years behave like the average of the last five, and breaks if retrogression returns.</strong> If the cutoff barely moved, this model honestly has no date to give.</p></div>
+        <p>Extends Final Action speed over <strong>5 years</strong> (Jan 2022 → Jan 2027), bad years included. Lines Current in Jan 2022 have no clean 5-year rate; page says so, falls back to 12 months. <strong>Best for:</strong> a gut-check. <strong>Straight line: assumes future = that average; breaks if retrogression returns.</strong> Barely-moved cutoff = no date.</p></div>
       <div class="exp"><h3>Supply math</h3>
-        <p>People ahead ÷ green cards per year, no luck involved — earliest at the generous-supply level, latest at the retrogression level, queue exits at your slider rate. <strong>Best for:</strong> spreadsheet bounds. <strong>Pretends supply is steady, which it never is.</strong></p></div>
+        <p>People ahead ÷ cards/year, no luck — generous to retrogression levels, exits at slider rate. <strong>Best for:</strong> bounds. <strong>Assumes steady supply — never true.</strong></p></div>
     </div>
-    <p class="plain" style="margin-top:16px"><strong>Why do the three models usually agree?</strong> Because they are cousins, not independent witnesses: all three start from the same count of people ahead of you and the same estimate of green cards per year. Supply math is the simulation with the luck removed; the trend line's speed was itself caused by that same supply and queue. So agreement means the answer is robust to method — not that the shared supply estimate can't be wrong for all three at once. The scenario cards on the Forecast view (heavy spillover vs retrogression) spread wider than the model picker does, and that spread is the honest uncertainty.</p>
-    <p class="plain">Track record starts at launch — no model here has earned a score yet. As monthly bulletins land, each model's median error will be published in <a href="#data" data-view-link="data">Data &amp; sources</a>, so you can pick with evidence instead of vibes.</p>
+    <p class="plain" style="margin-top:16px"><strong>Why do models usually agree?</strong> Cousins, not independent witnesses: same queue count, same cards/year estimate. Supply math = simulation minus luck; trend speed was caused by that same supply/queue. Agreement = robust to method, not proof the shared estimate is right. Scenario cards spread wider — that spread is the honest uncertainty.</p>
+    <p class="plain">No track record yet. Monthly, each model's median error will publish in <a href="#data" data-view-link="data">Data &amp; sources</a> — pick with evidence.</p>
   </section>
 
   <!-- PLAIN-LANGUAGE DEFINITIONS -->
   <section aria-label="Plain-language definitions" style="margin-bottom:18px">
     <div class="exp-grid">
       <div class="exp"><h3>Priority date</h3>
-        <p>Your <strong>place-in-line date</strong> — usually the date your PERM labor certification or I-140 petition was filed. Earlier date, closer to the front of the line. It is the one input this forecast cannot run without.</p></div>
+        <p>Your <strong>place-in-line date</strong> — usually when PERM or I-140 was filed. Earlier = closer to front. The one input we can't run without.</p></div>
       <div class="exp"><h3>Final Action</h3>
-        <p>“Now serving.” Only people whose priority date is <strong>earlier</strong> than the Final Action date can actually be approved for a green card. This forecast predicts when the “now serving” line reaches you. Published monthly in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Visa Bulletin</a>.</p></div>
+        <p>“Now serving.” Only dates <strong>earlier</strong> than Final Action can be approved. We predict when it reaches you. Monthly in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Visa Bulletin</a>.</p></div>
       <div class="exp"><h3>Dates for Filing</h3>
-        <p>Runs ahead of Final Action. In months the government allows, it lets you hand in your paperwork (Form I-485) <strong>early</strong>, which can bring a work permit and travel permit while you still wait for Final Action to reach you.</p></div>
+        <p>Ahead of Final Action. When allowed, file I-485 <strong>early</strong> — possible work/travel permits while you wait.</p></div>
       <div class="exp"><h3>Spillover — unused visas</h3>
-        <p>No country may take more than 7% of the total, so oversubscribed countries like India and China start from a base share of only about <strong>2,800 green cards a year</strong> in each EB category. Visas other countries don't use are handed to the longest lines — in a generous year India can get several times its base share; in a lean year, barely more. That swing is most of the width of your curve.</p></div>
+        <p>7% per-country cap: India/China start at ~<strong>2,800 cards/year</strong> per EB category. Unused visas go to longest lines — generous year: several× base; lean year: barely more. That swing = most of your curve's width.</p></div>
       <div class="exp"><h3>Retrogression</h3>
-        <p>Sometimes the “now serving” date moves <strong>backward</strong> instead of forward, when demand surges or supply shrinks. The January 2027 bulletin moved most EB dates forward while warning they may move backward in coming months. Any forecast that never shows that outcome is not being honest with you.</p></div>
+        <p>“Now serving” sometimes moves <strong>backward</strong> (demand surge / supply shrink). Jan 2027 bulletin advanced most EB dates but warns of reversal. A forecast hiding that isn't honest.</p></div>
       <div class="exp"><h3>Queue exits</h3>
-        <p>People ahead of you who <strong>leave the line without a green card</strong> — denials, withdrawals, moving to another country, duplicate filings being resolved, children aging out. We measured a floor for this from USCIS snapshots (details in <a href="#data" data-view-link="data">Data &amp; sources</a>); every exit ahead of you moves you one place closer.</p></div>
+        <p>Ahead of you, <strong>leave without a card</strong> — denials, withdrawals, duplicates resolved, aging out. Floor measured from USCIS snapshots (<a href="#data" data-view-link="data">Data &amp; sources</a>). Each exit moves you closer.</p></div>
     </div>
     <div class="exp" style="margin-top:14px"><h3>Why a range, not one date?</h3>
-      <p>Anyone can divide “people ahead” by “cards per year” and print a month. But each input — unused visas, queue exits, people not yet in the official list — is uncertain, so the honest answer is a <strong>range with odds attached</strong>: 20% by one date, 50% by another, 80% by a third. Hope for the 20% date; plan your life around the 80% one.</p></div>
+      <p>Division prints one month; inputs (spillover, exits, unlisted people) are uncertain. Honest answer: <strong>range with odds</strong> — 20/50/80%. Hope for 20%; plan around 80%.</p></div>
   </section>
   </div>
 
@@ -486,30 +486,30 @@ footer strong{color:var(--muted)}
   <!-- RECEIPTS -->
   <section class="card" aria-label="Data sources and receipts" id="data-sources">
     <h2>Data sources</h2>
-    <p class="sub">Every published number on this page comes from one of these official sources. Click through and check us.</p>
+    <p class="sub">Every published number comes from these official sources. Check us.</p>
     <div class="sources">
       <div class="source">
         <b>USCIS — Pending I-485 inventory</b>
         <span class="when">Snapshot as of Nov 9, 2026 · posted Dec 1, 2026</span>
-        <p>What we took: how many filed green-card applications are waiting, by category, country, and priority-date month. This is the “count the line” step.</p>
+        <p>Taken: waiting filed applications by category, country, priority month — “count the line.”</p>
         <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">uscis.gov data library ↗</a>
       </div>
       <div class="source">
         <b>State Department — Visa Bulletin</b>
         <span class="when">January 2027 bulletin · released Dec 22, 2026 · effective Jan 1, 2027</span>
-        <p>What we took: the Final Action dates (who is being served now) and Dates for Filing (who may join the paperwork line) for EB-1, EB-2, and EB-3 in every chargeability area — India, China, Philippines, Mexico, and Rest of World.</p>
+        <p>Taken: Final Action + Dates for Filing, EB-1/2/3, all areas (India, China, Philippines, Mexico, Rest of World).</p>
         <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">travel.state.gov — January 2027 bulletin ↗</a>
       </div>
       <div class="source">
         <b>USCIS — Which filing chart applies</b>
         <span class="when">January 2027: Dates for Filing chart</span>
-        <p>What we took: USCIS's monthly decision on whether people may file using the earlier Dates for Filing chart. For January 2027, they may.</p>
+        <p>Taken: USCIS monthly filing-chart decision. January 2027: Dates for Filing allowed.</p>
         <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">uscis.gov filing charts ↗</a><br>
         <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/when-to-file-your-adjustment-of-status-application-for-family-sponsored-or-employment-based-132" target="_blank" rel="noopener">January 2027 filing chart ↗</a>
       </div>
     </div>
     <h2 style="margin-top:22px">Receipts, number by number</h2>
-    <p class="sub">Three kinds of numbers live on this page, and they are never blended silently:
+    <p class="sub">Three kinds, never blended silently:
       <span class="tag pub">Published</span> government figures,
       <span class="tag est">Estimated</span> derived from published data, and
       <span class="tag mod">Modeled</span> simulation output.</p>
@@ -554,7 +554,7 @@ footer strong{color:var(--muted)}
   </div>
 
   <footer>
-    <strong>Not legal advice — estimates only.</strong> Built from public U.S. government data (State Department Visa Bulletins; USCIS pending-application inventory as of Nov 9, 2026, all chargeability areas). Free, with no accounts, ads, or data collection: your inputs never leave this page. Confirm any date that matters in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an immigration attorney before acting.
+    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS inventory Nov 9, 2026, all areas). No accounts/ads/data collection; inputs stay on this page. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
   </footer>
 </div>
 
@@ -742,16 +742,16 @@ function supplyBounds(effective){
           latest:clear(state.supply*SCEN.retro.mult)};
 }
 function modelExplain(trend, bounds){
-  var el = $("model-explain"), track = ' Track record starts at launch — no model here has earned a score yet.';
+  var el = $("model-explain"), track = ' No track record yet.';
   if(state.model==="sim"){
-    el.innerHTML = "<strong>Queue simulation.</strong> Counts everyone ahead of you and simulates the line thousands of times, with different luck each time. <strong>Best for:</strong> an honest range you can plan around." + track;
+    el.innerHTML = "<strong>Queue simulation.</strong> Simulates everyone ahead, thousands of times with different luck. <strong>Best for:</strong> a plannable range." + track;
   } else if(state.model==="trend"){
     var win = trend && trend.fallback
-      ? "its movement over the last 12 months (January 2026 → January 2027 bulletins). This line was <strong>Current</strong> in January 2022 and retrogressed later, so no clean five-year rate exists for it — the 12-month window is used instead, and it is the more optimistic of the two"
-      : "its average movement over the last five years (January 2022 → January 2027 bulletins; <a href=\"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html\" target=\"_blank\" rel=\"noopener\">January 2022 bulletin</a>), so the bad years are already inside the average";
-    el.innerHTML = "<strong>Bulletin trend.</strong> Extends the speed of the Final Action date — here, " + win + ". <strong>Best for:</strong> a quick gut-check. <span class=\"weak\">Still a straight line: it assumes the coming years behave like that average, and breaks if retrogression returns.</span>" + track;
+      ? "last 12 months (Jan 2026 → Jan 2027). <strong>Current</strong> in Jan 2022, so no clean 5-year rate — this window is more optimistic"
+      : "last 5 years (Jan 2022 → Jan 2027; <a href=\"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html\" target=\"_blank\" rel=\"noopener\">Jan 2022 bulletin</a>), bad years included";
+    el.innerHTML = "<strong>Bulletin trend.</strong> Extends Final Action speed — here, " + win + ". <strong>Best for:</strong> a gut-check. <span class=\"weak\">Straight line: assumes future = that average; breaks if retrogression returns.</span>" + track;
   } else {
-    el.innerHTML = "<strong>Supply math.</strong> People ahead ÷ green cards per year, no luck involved — earliest at the generous-supply level, latest at the retrogression level, queue exits at your slider rate. <strong>Best for:</strong> spreadsheet bounds. <span class=\"weak\">Pretends supply is steady, which it never is.</span>" + track;
+    el.innerHTML = "<strong>Supply math.</strong> People ahead ÷ cards/year, no luck — generous to retrogression levels, exits at slider rate. <strong>Best for:</strong> bounds. <span class=\"weak\">Assumes steady supply — never true.</span>" + track;
   }
 }
 
@@ -857,7 +857,7 @@ function drawStand(){
     return '<div class="stand-pt" style="left:'+x+'%;background:'+color+'"></div>'
       + '<div class="stand-lab'+(above?" above":"")+'" style="left:'+x+'%"><b style="color:'+color+'">'+title+'</b><span>'+date+'</span></div>';
   }
-  var src = 'From the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">January 2027 Visa Bulletin</a>, '+lineName()+' — Final Action is who is being served now; Dates for Filing is who may join the paperwork line. ';
+  var src = '<a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 Visa Bulletin</a>, '+lineName()+' — Final Action = served now; Dates for Filing = may join paperwork line. ';
   if(b.fa==="C" || b.fa==="U"){
     var isC = b.fa==="C";
     $("stand").innerHTML =
@@ -866,8 +866,8 @@ function drawStand(){
       + pt(50, "#549a72", "Dates for Filing", fmtCutoff(b.dff))
       + pt(84, "#0b5d3b", "Your priority date", pdLabel, true);
     $("stand-sub").innerHTML = src + (isC
-      ? "<strong>Final Action is Current</strong> — there is no cutoff date, so a visa number is available regardless of priority date. What remains is processing, not queueing."
-      : "<strong>Final Action is Unavailable</strong> this month — no visa numbers are being issued in this line at all. That usually lifts when the new fiscal year starts in October; check the next bulletin.");
+      ? "<strong>Final Action is Current</strong> — no cutoff; visa available regardless of date. Only processing remains."
+      : "<strong>Unavailable</strong> — no numbers issued this month. Usually lifts in October (new fiscal year); check next bulletin.");
     return;
   }
   var fa = mi(b.fa[0],b.fa[1]) + (b.fa[2]-1)/30;
@@ -882,13 +882,13 @@ function drawStand(){
     + pt(pos(pd), "#0b5d3b", "Your priority date", pdLabel, true);
   var gapFA = Math.round(pd-fa), gapDFF = Math.round(pd-dff);
   function gapText(g, name){
-    if(g<=0) return "Your priority date is already earlier than the "+name+" date";
+    if(g<=0) return "Your date is already before the "+name+" date";
     var y = Math.floor(g/12), m = g%12;
-    return "Your priority date sits <strong>"+(y?y+" yr ":"")+(m?m+" mo ":"")+"</strong>past the "+name+" date";
+    return "Your date is <strong>"+(y?y+" yr ":"")+(m?m+" mo ":"")+"</strong>past "+name;
   }
   $("stand-sub").innerHTML = src + gapText(gapFA,"Final Action")
-    + "; " + ((dffIsC || gapDFF<=0) ? "you are inside the Dates for Filing line, so filing (or staying filed) is open to you when USCIS uses that chart."
-                        : gapText(gapDFF,"Dates for Filing").replace("Your priority date sits","it sits") + ", so the filing door has not reached you yet.");
+    + "; " + ((dffIsC || gapDFF<=0) ? "you are inside Dates for Filing — filing open when USCIS uses that chart."
+                        : gapText(gapDFF,"Dates for Filing").replace("Your date is","it is") + " — filing door hasn't reached you yet.");
 }
 
 function defaults(){
@@ -903,19 +903,19 @@ function defaults(){
 function scenCopy(){
   var over = country().oversub, name = country().short;
   $("scen-sub").innerHTML = over
-    ? 'One thing matters more than everything else: how many <strong>unused visas from other countries</strong> (“spillover”) reach '+name+' each year. Tap a scenario to redraw the curve — or set your own numbers with the sliders under the curve above.'
-    : 'One thing matters more than everything else: how large the <strong>overall employment-based visa pool</strong> is each year, and how much demand surges in your line. Tap a scenario to redraw the curve — or set your own numbers with the sliders under the curve above.';
+    ? 'Biggest swing: <strong>unused visas from other countries</strong> (“spillover”) reaching '+name+' yearly. Tap a scenario, or use the sliders above.'
+    : 'Biggest swing: <strong>overall visa pool size</strong> and demand surges. Tap a scenario, or use the sliders above.';
   $("scen-heavy-title").textContent = over ? "Heavy spillover" : "Generous supply";
   SCEN.heavy.label = over ? "Heavy spillover" : "Generous supply";
   $("scen-heavy-desc").textContent = over
-    ? "Other countries use fewer visas than their share, so large numbers of unused visas flow to "+name+", year after year. The line moves much faster."
-    : "The overall pool is large — for example, unused family-sponsored numbers spill into employment-based — and demand in your line stays moderate. The front moves much faster.";
+    ? "Other countries underuse visas; large spillover flows to "+name+" yearly. Line moves much faster."
+    : "Large pool (e.g. unused family numbers spill over), moderate demand. Front moves much faster.";
   $("scen-base-desc").textContent = over
-    ? "A moderate amount of unused visas on top of "+name+"'s base share of about 2,800 a year in this category."
-    : "Supply near the recent pace for this line (see the assumptions for the number).";
+    ? "Moderate spillover over "+name+"'s ~2,800/yr base share."
+    : "Supply near recent pace (see sliders).";
   $("scen-retro-desc").textContent = over
-    ? "Demand surges back, unused visas dry up, and the front of the line stalls or moves backward (“retrogression”) — exactly what the January bulletin warns may happen."
-    : "Demand surges, the pool shrinks, and the front of the line stalls or moves backward (“retrogression”) — exactly what the January bulletin warns may happen.";
+    ? "Demand surges, spillover dries up, front stalls or moves backward — as the Jan bulletin warns."
+    : "Demand surges, pool shrinks, front stalls or moves backward — as the Jan bulletin warns.";
 }
 
 function render(){
@@ -928,8 +928,8 @@ function render(){
   if(!pdValid){
     $("hero-eyebrow").textContent = lineName()+" · priority date needed";
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
-    var ar0=$("assump-result"); if(ar0) ar0.textContent = "Pick your priority-date month and year above, then drag these sliders to see the forecast move.";
-    $("hero-sub").innerHTML = "Your priority date is your place in line, and the forecast cannot run without it. Choose the <strong>month and year</strong> above — the exact day can stay blank if you don't know it.";
+    var ar0=$("assump-result"); if(ar0) ar0.textContent = "Pick month + year above, then drag sliders.";
+    $("hero-sub").innerHTML = "Priority date = your place in line; forecast needs it. Pick <strong>month + year</strong> above — day optional.";
     return;
   }
   var c = model(), d = defaults();
@@ -970,64 +970,64 @@ function render(){
   }
   if(unavailable){
     $("hero-answer").innerHTML = 'Unavailable <span class="pct">this month</span>';
-    $("hero-sub").innerHTML = "The January 2027 bulletin lists "+lineName()+" Final Action as <strong>Unavailable</strong> — no visa numbers are being issued in this line right now, whatever your priority date. All three models agree there is no honest date to give until numbers resume, usually with the new fiscal year in October. Check the next bulletin.";
+    $("hero-sub").innerHTML = "Jan 2027: "+lineName()+" Final Action <strong>Unavailable</strong> — no numbers issued, any date. No honest date until numbers resume (usually October). Check next bulletin.";
     setMarkers("20% chance by","—","","50% chance by","—","","80% chance by","—","");
     setCurveVisible(false);
   } else if(alreadyCurrent){
     $("hero-answer").innerHTML = 'Your date is <span class="pct">current now</span>';
     var faText = b.fa==="C"
-      ? "Final Action for "+lineName()+" is <strong>Current</strong> in the January 2027 bulletin — no cutoff date at all"
-      : "Your priority date is earlier than the January 2027 Final Action date ("+fmtDateArr(b.fa)+") for "+lineName();
-    $("hero-sub").innerHTML = faText + ", so a visa number is available to you now — all three models agree, no forecast needed. " +
+      ? "Final Action for "+lineName()+" is <strong>Current</strong> (Jan 2027) — no cutoff"
+      : "Your date precedes Jan 2027 Final Action ("+fmtDateArr(b.fa)+") for "+lineName();
+    $("hero-sub").innerHTML = faText + ", so a visa number is available now — no forecast needed. " +
       (state.status==="pending"
-        ? "Approval then depends on USCIS or consular processing, not the queue — keep your medical exam and documents current and answer any request for evidence promptly."
-        : "If you are in the U.S. and eligible, you can file Form I-485 now; otherwise your case proceeds through consular processing. Don't sit on it — dates can retrogress, and a filed case is safer than an unfiled one.");
-    setMarkers("20% chance by","Now","Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.",
-               "50% chance by","Now","The median — as likely to beat it as to miss it.",
-               "80% chance by","Now","Plan around this if you need a date you can rely on.");
+        ? "Approval = processing, not queue. Keep medical/documents current; answer RFEs promptly."
+        : "In the U.S. and eligible? File I-485 now; else consular processing. Don't wait — dates can retrogress; filed is safer.");
+    setMarkers("20% chance by","Now","Good luck: more visas, more exits ahead.",
+               "50% chance by","Now","Median — equally likely earlier or later.",
+               "80% chance by","Now","Plan around this date.");
     setCurveVisible(false);
   } else if(state.model==="trend" && (!trend || trend.months===null)){
     $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
     $("hero-sub").innerHTML = !trend
-      ? "This line was <strong>Current</strong> in both the January 2022 and January 2026 bulletins, so there is no verified movement rate to extend — and inventing one would be exactly the kind of fake precision this page refuses. The queue simulation above still works; switch back to it for a range."
-      : "The Final Action date for "+lineName()+" did not advance over the "+(trend.fallback?"last 12 months":"last five years")+", so extending its average speed gives no date at all. That is the trend model's weakness in plain sight — the queue simulation handles this case better.";
-    setMarkers("Trend date","—","No verified rate for this line.",
-               "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.",
-               "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
+      ? "Current in Jan 2022 and Jan 2026 — no verified rate to extend; inventing one = fake precision. Use simulation for a range."
+      : lineName()+" Final Action didn't advance over the "+(trend.fallback?"last 12 months":"last 5 years")+", so trend gives no date. Simulation handles this better.";
+    setMarkers("Trend date","—","No verified rate.",
+               "Simulation 50% by",fmtMI(START+sim.p50),"Recommended model, for comparison.",
+               "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this date.");
     setCurveVisible(true);
     drawCurve(sim, null);
   } else if(state.model==="trend"){
     $("hero-answer").innerHTML = 'Trend says <span class="pct">'+fmtMI(START+trend.months)+'</span>';
-    var winWords = trend.fallback ? "the last 12 months" : "the last five years";
-    $("hero-sub").innerHTML = "The "+lineName()+" Final Action date advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over "+winWords+" ("+fmtDateArr(trend.faThen)+" in "+trend.startLabel+" → "+fmtDateArr(b.fa)+" in January 2027), an average of <strong>"+trend.rate.toFixed(2)+" months of priority dates per calendar month</strong>"
-      + (trend.fallback ? ". This line was Current in January 2022, so there is no clean five-year rate for it — this shorter window is the more optimistic one" : ", bad years included")
-      + ". Extending that average speed across the "+Math.round(trend.gap)+" months between the cutoff and your priority date lands on <strong>"+fmtMI(START+trend.months)+"</strong> — the amber line on the chart. Compare it with the simulation curve: any gap between them is what a straight line cannot see.";
-    setMarkers("Final Action "+trend.startLabel.replace("January","Jan"),fmtDateArr(trend.faThen),trend.fallback?"Where the cutoff stood a year ago.":"Where the cutoff stood five years ago.",
-               "Trend date",fmtMI(START+trend.months),"If the "+(trend.fallback?"last 12 months'":"five-year average")+" speed simply continues.",
-               "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.");
+    var winWords = trend.fallback ? "last 12 months" : "last 5 years";
+    $("hero-sub").innerHTML = lineName()+" Final Action advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over "+winWords+" ("+fmtDateArr(trend.faThen)+" "+trend.startLabel+" → "+fmtDateArr(b.fa)+" Jan 2027) = <strong>"+trend.rate.toFixed(2)+" PD-months/month</strong>"
+      + (trend.fallback ? ". Current in Jan 2022 — no clean 5-year rate; this window is more optimistic" : ", bad years included")
+      + ". Extending across the "+Math.round(trend.gap)+" months to your date: <strong>"+fmtMI(START+trend.months)+"</strong> (amber line). Gap vs simulation = what a straight line misses.";
+    setMarkers("Final Action "+trend.startLabel.replace("January","Jan"),fmtDateArr(trend.faThen),"Cutoff then.",
+               "Trend date",fmtMI(START+trend.months),"If that speed continues.",
+               "Simulation 50% by",fmtMI(START+sim.p50),"Recommended model, for comparison.");
     setCurveVisible(true);
     drawCurve(sim, {type:"trend", months:trend.months});
   } else if(state.model==="supply"){
     $("hero-answer").innerHTML = 'Between <span class="pct">'+fmtMI(START+bounds.earliest)+'</span> and '+fmtMI(START+bounds.latest);
-    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead of you, queue exits at "+state.attr+"%/yr. At the generous supply level ("+fmt(state.supply*SCEN.heavy.mult)+"/yr) the line clears by <strong>"+fmtMI(START+bounds.earliest)+"</strong>; at the retrogression level ("+fmt(state.supply*SCEN.retro.mult)+"/yr) not until <strong>"+fmtMI(START+bounds.latest)+"</strong> — the blue bar on the chart. Real supply jumps around inside that range, which is what the simulation curve accounts for.";
-    setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(state.supply*SCEN.heavy.mult)+" green cards a year, every year.",
-               "At base supply",fmtMI(START+bounds.mid),fmt(state.supply)+" a year, every year.",
-               "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(state.supply*SCEN.retro.mult)+" a year, every year.");
+    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead, exits "+state.attr+"%/yr. Generous ("+fmt(state.supply*SCEN.heavy.mult)+"/yr): <strong>"+fmtMI(START+bounds.earliest)+"</strong>. Retrogression ("+fmt(state.supply*SCEN.retro.mult)+"/yr): <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue bar). Real supply jumps within — simulation accounts for that.";
+    setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(state.supply*SCEN.heavy.mult)+"/yr, every year.",
+               "At base supply",fmtMI(START+bounds.mid),fmt(state.supply)+"/yr, every year.",
+               "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(state.supply*SCEN.retro.mult)+"/yr, every year.");
     setCurveVisible(true);
     drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
   } else {
     $("hero-answer").innerHTML = '<span class="pct">50% chance</span> current by '+fmtMI(START+sim.p50);
-    $("hero-sub").innerHTML = "Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead of you and your assumptions below the curve — 3,000 simulated futures, not one guessed date. There is a <strong>20% chance by "+fmtMI(START+sim.p20)+"</strong> and an <strong>80% chance by "+fmtMI(START+sim.p80)+"</strong>.";
-    setMarkers("20% chance by",fmtMI(START+sim.p20),"Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.",
-               "50% chance by",fmtMI(START+sim.p50),"The median — as likely to beat it as to miss it.",
-               "80% chance by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
+    $("hero-sub").innerHTML = "<strong>"+fmt(q.filed)+" filed applications</strong> ahead; assumptions below curve; 3,000 simulated futures. <strong>20% by "+fmtMI(START+sim.p20)+"</strong>, <strong>80% by "+fmtMI(START+sim.p80)+"</strong>.";
+    setMarkers("20% chance by",fmtMI(START+sim.p20),"Good luck: more visas, more exits ahead.",
+               "50% chance by",fmtMI(START+sim.p50),"Median — equally likely earlier or later.",
+               "80% chance by",fmtMI(START+sim.p80),"Plan around this date.");
     setCurveVisible(true);
     drawCurve(sim, null);
   }
   var we=$("worked-example");
   if(we) we.innerHTML = (alreadyCurrent || unavailable)
-    ? "No simulation is needed for this line right now: the January 2027 bulletin already answers the question above. The simulation matters when there is a cutoff date and a queue ahead of you — pick a category or country with a cutoff date to see it work."
-    : "A worked example, using your numbers: about <strong>"+fmt(q.filed)+" filed applications</strong> are ahead of a "+pdLabel+" priority date in "+lineName()+". If this line gets roughly <strong>"+fmt(state.supply)+" green cards a year</strong> and about "+state.attr+"% of the people ahead leave each year (queue exits), simple division gives one rough answer — but real years are not average. Some years bring a generous supply; some bring very little. So instead of one division, we replay the line <strong>3,000 times</strong> with different luck each time, and count how often your turn has come by each future date. That count is the curve on the Forecast view.";
+    ? "No simulation needed — Jan 2027 bulletin already answers it. Simulation matters with a cutoff + queue; pick such a line to see it."
+    : "Your numbers: <strong>"+fmt(q.filed)+" filed applications</strong> ahead of "+pdLabel+" in "+lineName()+". At ~<strong>"+fmt(state.supply)+" cards/year</strong> and "+state.attr+"% yearly queue exits, division gives one rough answer — but years vary. So we replay the line <strong>3,000 times</strong> with different luck; how often your turn came by each date = the curve.";
 
   animateNum($("st-ahead"), q.filed);
   animateNum($("st-effective"), sim.effective);
@@ -1036,13 +1036,13 @@ function render(){
   $("st-wait").textContent = unavailable ? "—" : (alreadyCurrent ? "Current" : (waitY<1 ? sim.p50+" mo" : waitY.toFixed(1)+" yrs"));
 
   var total = drawQueue(q);
-  $("queue-sub").innerHTML = "Filed green-card applications (Form I-485) for "+country().label+" in "+CAT_LABEL[state.cat]+" with priority dates earlier than yours, grouped by year — from the <a href=\"https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667\" target=\"_blank\" rel=\"noopener\">USCIS pending-case inventory as of Nov 9, 2026</a>."
-    + (q.unfiledMonths>0 ? " Your date is past the filing cutoff, so the hatched segment is <strong>estimated</strong> unfiled demand (about "+fmt(c.unfiledMonthly)+" applications per priority-date month at the recent pace, dependents included) — the inventory cannot see those cases yet." : "");
+  $("queue-sub").innerHTML = "Filed I-485s — "+country().label+" in "+CAT_LABEL[state.cat]+", earlier dates, by year — <a href=\"https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667\" target=\"_blank\" rel=\"noopener\">USCIS inventory, Nov 9, 2026</a>."
+    + (q.unfiledMonths>0 ? " Past filing cutoff: hatched = <strong>estimated</strong> unfiled demand (~"+fmt(c.unfiledMonthly)+"/month incl. dependents), invisible to inventory." : "");
   $("you-text").innerHTML = unavailable
-    ? "No numbers are being issued in this line this month, wherever you stand."
+    ? "No numbers issued this month, wherever you stand."
     : alreadyCurrent
-    ? "You are at the front: your date is inside the Final Action line."
-    : "About <strong>"+fmt(total)+"</strong> applications are ahead of you before duplicates and unfiled cases are accounted for — roughly <strong>"+fmt(sim.effective)+"</strong> effective demand on the visa supply.";
+    ? "At the front: inside Final Action."
+    : "About <strong>"+fmt(total)+"</strong> ahead before dedup/unfiled — ~<strong>"+fmt(sim.effective)+"</strong> effective demand.";
 
   drawStand();
 
@@ -1061,16 +1061,16 @@ function render(){
   var ar = $("assump-result");
   if(ar){
     if(unavailable){
-      ar.innerHTML = "No numbers are being issued in this line this month — assumptions can't move a date that doesn't exist yet.";
+      ar.innerHTML = "No numbers issued this month — assumptions can't move a nonexistent date.";
     } else if(alreadyCurrent){
-      ar.innerHTML = "Your date is <b>current now</b> — no assumptions needed.";
+      ar.innerHTML = "<b>Current now</b> — no assumptions needed.";
     } else {
       var baseSim = simulate(state.country, state.cat, q, c.supply, c.attr, d.addon,
                              seedBase+"|"+c.supply+"|"+c.attr+"|"+d.addon);
       var delta = sim.p50 - baseSim.p50;
       var deltaText = delta===0
-        ? " <span class=\"delta\">(the default-assumptions answer)</span>"
-        : " <span class=\"delta\">("+Math.abs(delta)+" mo "+(delta<0?"earlier":"later")+" than default assumptions, "+fmtMI(START+baseSim.p50)+")</span>";
+        ? " <span class=\"delta\">(default assumptions)</span>"
+        : " <span class=\"delta\">("+Math.abs(delta)+" mo "+(delta<0?"earlier":"later")+" than default, "+fmtMI(START+baseSim.p50)+")</span>";
       ar.innerHTML = "With your assumptions: <b>50% by "+fmtMI(START+sim.p50)+"</b>"+deltaText
         +" · 20% by "+fmtMI(START+sim.p20)+" · 80% by "+fmtMI(START+sim.p80)+".";
     }
@@ -1084,11 +1084,11 @@ function render(){
   $("out-attr").textContent = state.attr+"% / yr";
   $("out-addon").textContent = "+"+state.addon+"%";
   $("hint-supply").innerHTML = country().oversub
-    ? "Base share ≈2,800/yr before spillover. Base case "+fmt(c.supply)+"/yr · heavy spillover "+fmt(c.supply*SCEN.heavy.mult)+"/yr · retrogression "+fmt(c.supply*SCEN.retro.mult)+"/yr."
-    : "Draws on the "+CAT_LABEL[state.cat]+" pool of roughly 40,000/yr, shared across countries. Base case "+fmt(c.supply)+"/yr · generous "+fmt(c.supply*SCEN.heavy.mult)+"/yr · retrogression "+fmt(c.supply*SCEN.retro.mult)+"/yr.";
+    ? "Base ≈2,800/yr + spillover. Base "+fmt(c.supply)+" · heavy "+fmt(c.supply*SCEN.heavy.mult)+" · retro "+fmt(c.supply*SCEN.retro.mult)+" /yr."
+    : "From ~40,000/yr "+CAT_LABEL[state.cat]+" pool, shared. Base "+fmt(c.supply)+" · generous "+fmt(c.supply*SCEN.heavy.mult)+" · retro "+fmt(c.supply*SCEN.retro.mult)+" /yr.";
   $("hint-addon").innerHTML = state.status==="pending"
-    ? "Cases the USCIS list can't see — consular cases, approved petitions not yet filed. Default +12% with a pending I-485."
-    : "You and many ahead of you aren't in the list yet. Default +38%, spouses and children included.";
+    ? "Consular / not-yet-filed cases USCIS can't see. Default +12%."
+    : "You + many ahead aren't listed yet. Default +38% incl. family.";
 }
 
 /* ---------- intake wiring ---------- */
