@@ -92,6 +92,8 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .model-explain{background:#fbfcfb;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .model-explain strong{color:var(--ink)}
 .model-explain .weak{color:var(--amber);font-weight:600}
+.model-agree{font-size:13.5px;line-height:1.6;color:var(--muted);margin:10px 2px 0}
+.model-agree strong{color:var(--ink)}
 @keyframes modelSwitch{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
 .curve-wrap.switching{animation:modelSwitch .35s ease}
 @media(prefers-reduced-motion:reduce){.curve-wrap.switching{animation:none}}
@@ -302,6 +304,7 @@ footer strong{color:var(--muted)}
       <button type="button" role="tab" data-model="supply" aria-selected="false">Supply math</button>
     </div>
     <div class="model-explain" id="model-explain"></div>
+    <p class="model-agree"><strong>Why do the models agree?</strong> They all start from the same line and the same estimate of green cards per year — picking a model rearranges the assumptions, it doesn't add new information. The scenarios below — generous years vs a step backward — show the real uncertainty.</p>
     <div class="marker-row">
       <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">Things go well: your line gets a generous share of visas, and more people leave the line ahead of you.</div></div>
       <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">The median — as likely to beat it as to miss it.</div></div>
@@ -417,11 +420,12 @@ footer strong{color:var(--muted)}
       <div class="exp"><h3>Queue simulation <span class="rec-tag">Recommended</span></h3>
         <p>Counts everyone ahead of you and simulates the line thousands of times, with different luck each time — more or fewer green cards that year, more or fewer queue exits, more or fewer people not yet in the official list. <strong>Best for:</strong> an honest range you can plan around. This is the curve and the 20% / 50% / 80% tiles.</p></div>
       <div class="exp"><h3>Bulletin trend</h3>
-        <p>Extends the recent speed of the Final Action date — here, its movement over the last 12 months (January 2026 → January 2027 bulletins). <strong>Best for:</strong> a quick gut-check. <strong>Simple, but breaks when dates retrogress — treat as optimistic.</strong> If the cutoff barely moved, this model honestly has no date to give.</p></div>
+        <p>Extends the average speed of the Final Action date over the last <strong>five years</strong> (January 2022 → January 2027 bulletins), so the bad years — when dates stalled or moved backward — are already inside the average. Lines that were Current in January 2022 have no clean five-year rate, so for those the page says so and falls back to the last 12 months. <strong>Best for:</strong> a quick gut-check. <strong>Still a straight line: it assumes the next years behave like the average of the last five, and breaks if retrogression returns.</strong> If the cutoff barely moved, this model honestly has no date to give.</p></div>
       <div class="exp"><h3>Supply math</h3>
         <p>People ahead ÷ green cards per year, no luck involved — earliest at the generous-supply level, latest at the retrogression level, queue exits at your slider rate. <strong>Best for:</strong> spreadsheet bounds. <strong>Pretends supply is steady, which it never is.</strong></p></div>
     </div>
-    <p class="plain" style="margin-top:16px">Track record starts at launch — no model here has earned a score yet. As monthly bulletins land, each model's median error will be published in <a href="#data" data-view-link="data">Data &amp; sources</a>, so you can pick with evidence instead of vibes.</p>
+    <p class="plain" style="margin-top:16px"><strong>Why do the three models usually agree?</strong> Because they are cousins, not independent witnesses: all three start from the same count of people ahead of you and the same estimate of green cards per year. Supply math is the simulation with the luck removed; the trend line's speed was itself caused by that same supply and queue. So agreement means the answer is robust to method — not that the shared supply estimate can't be wrong for all three at once. The scenario cards on the Forecast view (heavy spillover vs retrogression) spread wider than the model picker does, and that spread is the honest uncertainty.</p>
+    <p class="plain">Track record starts at launch — no model here has earned a score yet. As monthly bulletins land, each model's median error will be published in <a href="#data" data-view-link="data">Data &amp; sources</a>, so you can pick with evidence instead of vibes.</p>
   </section>
 
   <!-- PLAIN-LANGUAGE DEFINITIONS -->
@@ -504,8 +508,8 @@ footer strong{color:var(--muted)}
       </tr>
       <tr>
         <td><span class="rv">Bulletin trend history</span> <span class="tag pub">Published</span><br>
-          <span class="rs">The trend model uses one verified window: Final Action movement from the January 2026 bulletin to January 2027. January 2026 Final Action — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Feb 1, 2023. EB-2: Rest of World / Mexico / Philippines Apr 1, 2024, China Sep 1, 2021, India Jul 15, 2013. EB-3: Rest of World / Mexico / Philippines Apr 22, 2023, China May 1, 2021, India Nov 15, 2013. Lines that were Current in both bulletins have no trend rate, and the page says so instead of inventing one.</span></td>
-        <td><span class="rs">U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html" target="_blank" rel="noopener">Visa Bulletin for January 2026 at travel.state.gov</a>, cross-checked against law-firm reports of that bulletin. A 12-month window is short and includes the January 2027 jump — which is exactly why the trend answer is labeled optimistic.</span></td>
+          <span class="rs">The trend model uses a <strong>five-year window</strong>: Final Action movement from the January 2022 bulletin to January 2027, so retrogression years are inside the average instead of a single generous year setting the speed. January 2022 Final Action — EB-1: <strong>Current</strong> in every chargeability area. EB-2: China Jan 22, 2019, India Jul 8, 2012, Rest of World / Mexico / Philippines Current. EB-3: China Mar 22, 2018, India Jan 15, 2012, Rest of World / Mexico / Philippines Current. Only the four lines with a cutoff date at both ends (EB-2/EB-3 India and China) have a clean five-year rate. Every other line was Current in January 2022 and retrogressed later, so no honest five-year rate exists for it; those lines fall back to the January 2026 → January 2027 window (January 2026 Final Action — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Feb 1, 2023; EB-2: Rest of World / Mexico / Philippines Apr 1, 2024; EB-3: Rest of World / Mexico / Philippines Apr 22, 2023) and the Forecast view states which window it used.</span></td>
+        <td><span class="rs">U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html" target="_blank" rel="noopener">Visa Bulletin for January 2022 at travel.state.gov</a> (Bulletin No. 61, Vol. X), cross-checked Dec 26, 2026 against independent reproductions of that bulletin; fallback window from the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html" target="_blank" rel="noopener">January 2026 bulletin</a>. A five-year average still assumes the future resembles that average — which is why the trend answer keeps its straight-line warning.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Accuracy scorecard</span> <span class="tag mod">Modeled</span><br>
@@ -570,7 +574,19 @@ var MODEL = {
         EB2:{supply:30000, attr:5, overlap:0.95,  overlapSd:0.03,  unfiledMonthly:1400, horizon:[2026,8],  priorLabel:"Before 2017"},
         EB3:{supply:22000, attr:5, overlap:0.96,  overlapSd:0.025, unfiledMonthly:1300, horizon:[2024,11], priorLabel:"Before 2017"}}
 };
-/* Final Action dates, January 2026 bulletin — trend model window start. */
+/* Final Action dates, January 2022 bulletin (Bulletin No. 61, Vol. X) —
+   trend model 5-year window start. EB-1 was Current everywhere; EB-2/EB-3
+   were Current except India and China. Lines Current here have no clean
+   5-year rate and fall back to the January 2026 window below. */
+var FA_JAN22 = {
+  IN:  {EB1:"C",         EB2:[2012,7,8],  EB3:[2012,1,15]},
+  CN:  {EB1:"C",         EB2:[2019,1,22], EB3:[2018,3,22]},
+  PH:  {EB1:"C",         EB2:"C",         EB3:"C"},
+  MX:  {EB1:"C",         EB2:"C",         EB3:"C"},
+  ROW: {EB1:"C",         EB2:"C",         EB3:"C"}
+};
+/* Final Action dates, January 2026 bulletin — trend fallback window start
+   for lines that were Current in January 2022. */
 var FA_JAN26 = {
   IN:  {EB1:[2023,2,1], EB2:[2013,7,15], EB3:[2013,11,15]},
   CN:  {EB1:[2023,2,1], EB2:[2021,9,1],  EB3:[2021,5,1]},
@@ -658,16 +674,27 @@ function simulate(countryCode, cat, q, supplyMedian, attrPct, addonPct, seedKey)
 
 /* ---------- alternative models ---------- */
 function trendCalc(){
-  var b = BULLETIN[state.country][state.cat], then = FA_JAN26[state.country][state.cat];
-  if(b.fa==="C" || b.fa==="U" || then==="C" || then==="U") return null;
+  var b = BULLETIN[state.country][state.cat];
+  if(b.fa==="C" || b.fa==="U") return null;
+  var then = FA_JAN22[state.country][state.cat], windowMonths = 60,
+      startLabel = "January 2022", fallback = false;
+  if(then==="C" || then==="U"){
+    /* Current five years ago, retrogressed since: no clean 5-year rate.
+       Fall back to the verified 12-month window and say so in the UI. */
+    then = FA_JAN26[state.country][state.cat];
+    windowMonths = 12; startLabel = "January 2026"; fallback = true;
+    if(then==="C" || then==="U") return null;
+  }
   var faNow = mi(b.fa[0],b.fa[1]) + (b.fa[2]-1)/30;
   var faThen = mi(then[0],then[1]) + (then[2]-1)/30;
-  var advance = faNow - faThen;               /* PD-months gained in 12 months */
-  var rate = advance/12;                      /* PD-months per calendar month */
+  var advance = faNow - faThen;               /* PD-months gained in window */
+  var rate = advance/windowMonths;            /* PD-months per calendar month */
   var pd = mi(state.year,state.month) + ((state.day||1)-1)/30;
   var gap = pd - faNow;
-  if(rate <= 0) return {rate:rate, advance:advance, gap:gap, months:null, faThen:then};
-  return {rate:rate, advance:advance, gap:gap, months:Math.round(gap/rate), faThen:then};
+  var out = {rate:rate, advance:advance, gap:gap, faThen:then,
+             windowMonths:windowMonths, startLabel:startLabel, fallback:fallback};
+  out.months = rate > 0 ? Math.round(gap/rate) : null;
+  return out;
 }
 function supplyBounds(effective){
   /* deterministic: same queue, three supply levels, queue exits at the
@@ -686,7 +713,10 @@ function modelExplain(trend, bounds){
   if(state.model==="sim"){
     el.innerHTML = "<strong>Queue simulation.</strong> Counts everyone ahead of you and simulates the line thousands of times, with different luck each time. <strong>Best for:</strong> an honest range you can plan around." + track;
   } else if(state.model==="trend"){
-    el.innerHTML = "<strong>Bulletin trend.</strong> Extends the recent speed of the Final Action date — here, its movement over the last 12 months (January 2026 → January 2027 bulletins; <a href=\"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html\" target=\"_blank\" rel=\"noopener\">January 2026 bulletin</a>). <strong>Best for:</strong> a quick gut-check. <span class=\"weak\">Simple, but breaks when dates retrogress — treat as optimistic.</span>" + track;
+    var win = trend && trend.fallback
+      ? "its movement over the last 12 months (January 2026 → January 2027 bulletins). This line was <strong>Current</strong> in January 2022 and retrogressed later, so no clean five-year rate exists for it — the 12-month window is used instead, and it is the more optimistic of the two"
+      : "its average movement over the last five years (January 2022 → January 2027 bulletins; <a href=\"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html\" target=\"_blank\" rel=\"noopener\">January 2022 bulletin</a>), so the bad years are already inside the average";
+    el.innerHTML = "<strong>Bulletin trend.</strong> Extends the speed of the Final Action date — here, " + win + ". <strong>Best for:</strong> a quick gut-check. <span class=\"weak\">Still a straight line: it assumes the coming years behave like that average, and breaks if retrogression returns.</span>" + track;
   } else {
     el.innerHTML = "<strong>Supply math.</strong> People ahead ÷ green cards per year, no luck involved — earliest at the generous-supply level, latest at the retrogression level, queue exits at your slider rate. <strong>Best for:</strong> spreadsheet bounds. <span class=\"weak\">Pretends supply is steady, which it never is.</span>" + track;
   }
@@ -910,8 +940,8 @@ function render(){
   } else if(state.model==="trend" && (!trend || trend.months===null)){
     $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
     $("hero-sub").innerHTML = !trend
-      ? "This line was <strong>Current</strong> in the January 2026 bulletin, so there is no verified 12-month movement rate to extend — and inventing one would be exactly the kind of fake precision this page refuses. The queue simulation above still works; switch back to it for a range."
-      : "The Final Action date for "+lineName()+" did not advance over the last 12 months, so extending its recent speed gives no date at all. That is the trend model's weakness in plain sight — the queue simulation handles this case better.";
+      ? "This line was <strong>Current</strong> in both the January 2022 and January 2026 bulletins, so there is no verified movement rate to extend — and inventing one would be exactly the kind of fake precision this page refuses. The queue simulation above still works; switch back to it for a range."
+      : "The Final Action date for "+lineName()+" did not advance over the "+(trend.fallback?"last 12 months":"last five years")+", so extending its average speed gives no date at all. That is the trend model's weakness in plain sight — the queue simulation handles this case better.";
     setMarkers("Trend date","—","No verified rate for this line.",
                "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.",
                "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this if you need a date you can rely on.");
@@ -919,9 +949,12 @@ function render(){
     drawCurve(sim, null);
   } else if(state.model==="trend"){
     $("hero-answer").innerHTML = 'Trend says <span class="pct">'+fmtMI(START+trend.months)+'</span>';
-    $("hero-sub").innerHTML = "The "+lineName()+" Final Action date advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over the last 12 months ("+fmtDateArr(trend.faThen)+" in January 2026 → "+fmtDateArr(b.fa)+" in January 2027), about <strong>"+trend.rate.toFixed(2)+" months of priority dates per calendar month</strong>. Extending that speed across the "+Math.round(trend.gap)+" months between the cutoff and your priority date lands on <strong>"+fmtMI(START+trend.months)+"</strong> — the amber line on the chart. Compare it with the simulation curve: the gap between them is the optimism baked into a straight line.";
-    setMarkers("Final Action Jan 2026",fmtDateArr(trend.faThen),"Where the cutoff stood a year ago.",
-               "Trend date",fmtMI(START+trend.months),"If the last 12 months' speed simply continues.",
+    var winWords = trend.fallback ? "the last 12 months" : "the last five years";
+    $("hero-sub").innerHTML = "The "+lineName()+" Final Action date advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over "+winWords+" ("+fmtDateArr(trend.faThen)+" in "+trend.startLabel+" → "+fmtDateArr(b.fa)+" in January 2027), an average of <strong>"+trend.rate.toFixed(2)+" months of priority dates per calendar month</strong>"
+      + (trend.fallback ? ". This line was Current in January 2022, so there is no clean five-year rate for it — this shorter window is the more optimistic one" : ", bad years included")
+      + ". Extending that average speed across the "+Math.round(trend.gap)+" months between the cutoff and your priority date lands on <strong>"+fmtMI(START+trend.months)+"</strong> — the amber line on the chart. Compare it with the simulation curve: any gap between them is what a straight line cannot see.";
+    setMarkers("Final Action "+trend.startLabel.replace("January","Jan"),fmtDateArr(trend.faThen),trend.fallback?"Where the cutoff stood a year ago.":"Where the cutoff stood five years ago.",
+               "Trend date",fmtMI(START+trend.months),"If the "+(trend.fallback?"last 12 months'":"five-year average")+" speed simply continues.",
                "Simulation 50% by",fmtMI(START+sim.p50),"For comparison — the recommended model.");
     curveWrap.style.display = "";
     drawCurve(sim, {type:"trend", months:trend.months});
