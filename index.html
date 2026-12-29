@@ -317,6 +317,7 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .issued-chart svg{width:100%;height:auto;display:block}
 .issued-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin:14px 2px 0}
 .issued-legend .dash{display:inline-block;width:22px;border-top:2px dashed var(--amber);margin-right:7px;vertical-align:middle}
+.issued-legend .hatch{display:inline-block;width:16px;height:12px;border:1.5px dashed var(--amber);border-radius:3px;margin-right:7px;vertical-align:-1px;background:repeating-linear-gradient(45deg,#f3dfae 0 3px,#fbf2dd 3px 7px)}
 .issued-insight{background:var(--green-soft);border:1px solid var(--green-mid);border-radius:12px;padding:14px 18px;font-size:14.5px;line-height:1.65;margin:18px 0 0}
 .issued-insight strong{color:var(--green)}
 .issued-table{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);
@@ -326,6 +327,9 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .issued-cell .fy{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--faint)}
 .issued-cell .n{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
 .issued-cell.big .n{color:var(--green)}
+.issued-cell.est{background:var(--amber-soft)}
+.issued-cell.est .fy{color:var(--amber)}
+.issued-cell.est .n{color:var(--amber);font-size:15px}
 /* filing panel */
 .filing-card{border:1.5px solid var(--green2);background:linear-gradient(180deg,#f2f8f4,#fff 62%)}
 .filing-answer{font-size:clamp(24px,4.4vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:2px 0 8px}
@@ -681,18 +685,19 @@ footer strong{color:var(--muted)}
   <section class="card" aria-label="EB-2 India green cards issued per fiscal year">
     <h2>EB-2 India green cards issued, year by year</h2>
     <p class="scope-note"><b>India reference — fixed chart.</b> This chart always shows EB-2 India; it does not change with the country toggle above.</p>
-    <p class="sub">Visa numbers charged to India in EB-2 each <strong>fiscal year (Oct–Sep)</strong>, FY2010–FY2024 — consular issuances <strong>plus</strong> adjustments of status, spouses and children included (each person uses one number). <span class="tag pub">Published</span></p>
-    <div class="issued-chart"><svg id="issued-svg" viewBox="0 0 880 384" role="img" aria-label="Bar chart: EB-2 visa numbers charged to India by fiscal year, FY2010 to FY2024. Values are listed in the table below the chart."></svg></div>
+    <p class="sub">Visa numbers charged to India in EB-2 each <strong>fiscal year (Oct–Sep)</strong>, FY2010–FY2024 published, plus FY2025 estimated (Table V pending) — consular issuances <strong>plus</strong> adjustments of status, spouses and children included (each person uses one number). <span class="tag pub">Published</span> <span class="tag est">FY2025 Estimated</span></p>
+    <div class="issued-chart"><svg id="issued-svg" viewBox="0 0 880 384" role="img" aria-label="Bar chart: EB-2 visa numbers charged to India by fiscal year, FY2010 to FY2024 published, plus FY2025 as a hatched estimated bar of about 3,000 to 4,000 with Table V pending. Values are listed in the table below the chart."></svg></div>
     <div class="issued-legend" aria-hidden="true">
       <span><span class="dot" style="background:#0b5d3b"></span>10,000+ issued (spillover years)</span>
       <span><span class="dot" style="background:#bfe0cd"></span>Under 10,000</span>
+      <span><span class="hatch"></span>FY2025 est. ≈3,000–4,000 estimated — Table V pending (whisker = range)</span>
       <span><span class="dash"></span>≈2,800/yr statutory base share (7% per-country cap) — everything above it is spillover</span>
     </div>
-    <p class="issued-insight"><strong>Two regimes, almost no middle.</strong> In 8 of these 15 years India EB-2 got <span id="issued-floor-range">2,599–7,235</span>; in the other 7 it got <span id="issued-spill-range">17,193–59,431</span> — no year landed in between. FY2021–FY2022 alone account for <span id="issued-share">39%</span> of the 15-year total, when pandemic-era unused family visas spilled into employment categories. The two most recent published years are back near the floor (FY2023: 4,301 · FY2024: 3,916). That swing — not the queue count — is the forecast's biggest uncertainty, and why the supply slider on the Forecast view matters.</p>
+    <p class="issued-insight"><strong>Two regimes, almost no middle.</strong> In 8 of the 15 published years India EB-2 got <span id="issued-floor-range">2,599–7,235</span>; in the other 7 it got <span id="issued-spill-range">17,193–59,431</span> — no year landed in between. FY2021–FY2022 alone account for <span id="issued-share">39%</span> of the 15-year published total (<span id="issued-total">223,945</span>, FY2025 estimate excluded), when pandemic-era unused family visas spilled into employment categories. The two most recent published years are back near the floor (FY2023: 4,301 · FY2024: 3,916), and the FY2025 estimate (≈3,000–4,000) is another near-floor year. That swing — not the queue count — is the forecast's biggest uncertainty, and why the supply slider on the Forecast view matters.</p>
     <details class="issued-details"><summary>Exact numbers by fiscal year ▸</summary>
       <div class="issued-table" id="issued-table" aria-label="Exact EB-2 India numbers by fiscal year"></div>
     </details>
-    <p class="source-line"><strong>Why yearly, not monthly?</strong> The complete count — consular issuances plus adjustments of status, by category and country of chargeability — publishes only once a year, in Table V of the State Department's <em>Report of the Visa Office</em>; monthly files count only consular issuances and would badly undercount, since most EB-2 India green cards are adjustments inside the U.S. FY2025/FY2026 tables were unpublished as of December 2026, so the series ends at FY2024. Source: U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">Report of the Visa Office</a>, Table V (Part 2), India row, FY2010–FY2024 (e.g. <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2023AnnualReport/FY2023_AR_TableV_Part2.pdf" target="_blank" rel="noopener">FY2023 Table V Part 2 (PDF)</a> · <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2016AnnualReport/FY16AnnualReport-TableV-Part2.pdf" target="_blank" rel="noopener">FY2016 Table V Part 2 (PDF)</a>). Chargeability is normally country of birth.</p>
+    <p class="source-line"><strong>Why yearly, not monthly?</strong> The complete count — consular issuances plus adjustments of status, by category and country of chargeability — publishes only once a year, in Table V of the State Department's <em>Report of the Visa Office</em>; monthly files count only consular issuances and would badly undercount, since most EB-2 India green cards are adjustments inside the U.S. <strong>FY2025:</strong> the complete Table V is not published yet, so the hatched bar is an estimate — the consular-only count was just 129 (most India EB-2 is adjustment of status, not in monthly consular data); the estimate is the 7% share floor (≈3,000) plus possible Rest-of-World leftovers (to ≈4,000), and all EB-2 numbers were exhausted by September 2025. We'll replace it with the published figure when Table V releases. Source: U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">Report of the Visa Office</a>, Table V (Part 2), India row, FY2010–FY2024 (e.g. <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2023AnnualReport/FY2023_AR_TableV_Part2.pdf" target="_blank" rel="noopener">FY2023 Table V Part 2 (PDF)</a> · <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2016AnnualReport/FY16AnnualReport-TableV-Part2.pdf" target="_blank" rel="noopener">FY2016 Table V Part 2 (PDF)</a>). Chargeability is normally country of birth.</p>
   </section>
 
   <!-- RECEIPTS -->
@@ -759,8 +764,8 @@ footer strong{color:var(--muted)}
         <td><span class="rs">USCIS, Form I-140, I-360, I-526/E Approved EB Petitions Awaiting Visa Availability, FY2026 Q4 (Sep 30, 2026; released Dec 16, 2026) and Q3 (June 2026), via the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. EB-4/EB-5 petitions in the same release (223,262; all-category total 928,828) are excluded from the graph.</span></td>
       </tr>
       <tr>
-        <td><span class="rv">EB-2 India green cards issued per year</span> <span class="tag pub">Published</span><br>
-          <span class="rs">Exact years are in the chart/table above; this receipt is method only. Consular issuances + adjustments of status, dependents included — people, not workers. The ≈2,800/yr reference is the statutory base (7% × 28.6% × 140,000 = 2,803); issuance above it is spillover, and a year can undershoot when processing capacity binds. Caveats sit at the graph.</span></td>
+        <td><span class="rv">EB-2 India green cards issued per year</span> <span class="tag pub">Published</span> <span class="tag est">FY2025 Estimated</span><br>
+          <span class="rs">FY2025 estimate: FY2025 EB limit 150,037 × 28.6% EB-2 share × 7% India ≈ 3,004 floor, shown as ≈3,000–4,000 allowing Rest-of-World leftovers; Table V pending. Exact published years are in the chart/table above; this receipt is method only. Consular issuances + adjustments of status, dependents included — people, not workers. The ≈2,800/yr reference is the statutory base (7% × 28.6% × 140,000 = 2,803); issuance above it is spillover, and a year can undershoot when processing capacity binds. Caveats sit at the graph.</span></td>
         <td><span class="rs">U.S. Dept. of State, <em>Report of the Visa Office</em>, Table V (Part 2), FY2010–FY2024, via the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">visa statistics pages</a>; spot-checked Dec 28, 2026 against FY2016/FY2022/FY2023/FY2024 tables. History informs the supply scenarios; not itself a forecast input series.</span></td>
       </tr>
       <tr>
@@ -773,7 +778,7 @@ footer strong{color:var(--muted)}
   </div>
 
   <footer>
-    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS I-485 inventory Nov 9, 2026; USCIS approved-petition count Sep 2026, all areas; State Dept. Table V issuance history FY2010–FY2024). No accounts/ads/data collection; inputs stay in this page's link, never sent to a server. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
+    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS I-485 inventory Nov 9, 2026; USCIS approved-petition count Sep 2026, all areas; State Dept. Table V issuance history FY2010–FY2024 plus FY2025 estimate). No accounts/ads/data collection; inputs stay in this page's link, never sent to a server. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
   </footer>
 </div>
 
@@ -2026,13 +2031,15 @@ function render(){
   /* EB-2 India visa numbers used per fiscal year — State Dept. Report of
      the Visa Office, Table V (Part 2), India row, 2nd preference.
      Consular issuances + adjustments of status, dependents included.
-     FY2025+ Table V unpublished as of Dec 2026. This array is the single
-     source for the bars, stat tiles, insight figures, and exact table. */
+     FY2025 Table V unpublished as of Dec 2026, so FY2025 is drawn separately
+     as a hatched estimate (EST below) and excluded from every total/range.
+     DATA is the single source for the published bars, insight, and table. */
   (function issuedChart(){
     var svg = $("issued-svg"); if(!svg) return;
     var DATA = [[2010,19961],[2011,23997],[2012,19726],[2013,17193],[2014,23527],
       [2015,7235],[2016,3930],[2017,2879],[2018,4096],[2019,2908],[2020,2599],
       [2021,28246],[2022,59431],[2023,4301],[2024,3916]];
+    var EST = {year:2025, low:3000, high:4000}; /* 150,037 x 28.6% x 7% = ~3,004 floor, + possible ROW leftovers */
     var FLOOR = 2803; /* 7% x 28.6% x 140,000 statutory base share */
     var vals = DATA.map(function(d){return d[1]});
     var max = Math.max.apply(null, vals);
@@ -2061,12 +2068,12 @@ function render(){
       svg.setAttribute("viewBox","0 0 "+W+" "+H);
       var step=15000, ymax=Math.ceil(max/step)*step;
       function y(v){ return T+ph-(v/ymax)*ph; }
-      var s="";
+      var s='<defs><pattern id="issued-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbf2dd"/><line x1="0" y1="0" x2="0" y2="7" stroke="#c98a12" stroke-width="2.5"/></pattern></defs>';
       for(var t=0;t<=ymax;t+=step){
         s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+(t===0?"#c9d6cc":"#e3eae4")+'" stroke-width="1"/>';
         s+='<text x="'+(L-8)+'" y="'+(y(t)+4)+'" text-anchor="end" font-size="12" fill="#84948a" font-weight="600">'+(t===0?"0":(t/1000)+"k")+'</text>';
       }
-      var slot=pw/DATA.length, bw=Math.min(36,slot*0.66);
+      var slot=pw/(DATA.length+1), bw=Math.min(36,slot*0.66);
       DATA.forEach(function(d,i){
         var cx=L+slot*i+slot/2, top=y(d[1]);
         s+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(y(0)-top).toFixed(1)+'" rx="4" fill="'+(d[1]>=10000?"#0b5d3b":"#bfe0cd")+'"><title>FY'+d[0]+': '+fmt(d[1])+' EB-2 numbers charged to India</title></rect>';
@@ -2078,6 +2085,19 @@ function render(){
           s+='<text x="'+cx.toFixed(1)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="12" fill="#5b6b61" font-weight="600">FY'+String(d[0]).slice(2)+'</text>';
         }
       });
+      /* FY2025 estimate: hatched bar to the ~3,000 floor, whisker to ~4,000 */
+      var ecx=L+slot*DATA.length+slot/2, etop=y(EST.low), ehigh=y(EST.high), cap=bw*0.34;
+      s+='<rect x="'+(ecx-bw/2).toFixed(1)+'" y="'+etop.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(y(0)-etop).toFixed(1)+'" rx="4" fill="url(#issued-hatch)" stroke="#9a6a12" stroke-width="1.5" stroke-dasharray="4 3"><title>FY2025 est.: \u22483,000\u20134,000 EB-2 numbers charged to India (estimated \u2014 Table V pending)</title></rect>';
+      s+='<line x1="'+ecx.toFixed(1)+'" x2="'+ecx.toFixed(1)+'" y1="'+etop.toFixed(1)+'" y2="'+ehigh.toFixed(1)+'" stroke="#9a6a12" stroke-width="2"/>';
+      s+='<line x1="'+(ecx-cap).toFixed(1)+'" x2="'+(ecx+cap).toFixed(1)+'" y1="'+ehigh.toFixed(1)+'" y2="'+ehigh.toFixed(1)+'" stroke="#9a6a12" stroke-width="2"/>';
+      if(compact){
+        s+='<text x="'+ecx.toFixed(1)+'" y="'+(ehigh-6).toFixed(1)+'" transform="rotate(-90 '+ecx.toFixed(1)+' '+(ehigh-6).toFixed(1)+')" font-size="12.5" fill="#9a6a12" font-weight="700">\u22483,000\u20134,000 est.</text>';
+        s+='<text x="'+ecx.toFixed(1)+'" y="'+(H-B+16)+'" transform="rotate(-45 '+ecx.toFixed(1)+' '+(H-B+16)+')" text-anchor="end" font-size="12" fill="#9a6a12" font-weight="700">FY25 est.</text>';
+      }else{
+        s+='<text x="'+ecx.toFixed(1)+'" y="'+(ehigh-20).toFixed(1)+'" text-anchor="middle" font-size="11.5" fill="#9a6a12" font-weight="700">\u22483,000\u2013</text>';
+        s+='<text x="'+ecx.toFixed(1)+'" y="'+(ehigh-7).toFixed(1)+'" text-anchor="middle" font-size="11.5" fill="#9a6a12" font-weight="700">4,000 est.</text>';
+        s+='<text x="'+ecx.toFixed(1)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="11.5" fill="#9a6a12" font-weight="700">FY25 est.</text>';
+      }
       s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(FLOOR).toFixed(1)+'" y2="'+y(FLOOR).toFixed(1)+'" stroke="#9a6a12" stroke-width="2" stroke-dasharray="6 5"/>';
       svg.innerHTML=s;
     }
@@ -2099,7 +2119,7 @@ function render(){
     var table=$("issued-table");
     if(table) table.innerHTML=DATA.map(function(d){
       return '<div class="issued-cell'+(d[1]>=10000?" big":"")+'"><div class="fy">FY'+d[0]+'</div><div class="n">'+fmt(d[1])+'</div></div>';
-    }).join("");
+    }).join("")+'<div class="issued-cell est"><div class="fy">FY2025 \u00b7 ESTIMATED</div><div class="n">\u22483,000\u20134,000</div></div>';
   })();
 
   var lastW = window.innerWidth, resizeTimer = null;
