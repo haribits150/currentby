@@ -192,6 +192,44 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .assump-result b{color:var(--green)}
 .assump-result .delta{color:var(--muted)}
 
+/* what-if category race */
+.whatif-verdict{background:var(--green-soft);border:1px solid var(--green-mid);border-radius:14px;
+  padding:16px 18px;font-size:15px;line-height:1.65;margin-bottom:16px}
+.whatif-verdict strong{color:var(--green)}
+.whatif-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.whatif-grid{grid-template-columns:1fr}}
+.wi-card{border:1.5px solid var(--line);border-radius:16px;padding:20px;background:#fbfcfb;min-width:0}
+.wi-card.fastest{border-color:var(--green2);background:var(--green-soft)}
+.wi-card.current{border-color:#9db8a7}
+.wi-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.wi-cat{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.wi-rank{background:var(--green);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.wi-rank.grey{background:#eef1ee;color:var(--muted)}
+.wi-rel{font-size:12.5px;font-weight:600;color:var(--muted)}
+.wi-median{font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.025em;color:var(--green);margin:6px 0 2px}
+.wi-median small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.wi-range{font-size:13.5px;color:var(--muted);line-height:1.55}
+.wi-delta{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:#eef1ee;color:var(--muted)}
+.wi-delta.save{background:var(--green);color:#fff}
+.wi-delta.cost{background:var(--amber-soft);color:var(--amber)}
+.wi-track{position:relative;height:10px;border-radius:5px;background:#e6ede7;margin:18px 0 6px}
+.wi-band{position:absolute;top:0;height:10px;border-radius:5px;background:var(--green-mid);min-width:4px}
+.wi-card.fastest .wi-band{background:#7fb294}
+.wi-tick{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--green);transform:translateX(-50%)}
+.wi-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);font-weight:600}
+.wi-stats{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.wi-stats strong{color:var(--ink)}
+.wi-need{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.wi-need h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.wi-need ul{list-style:none;margin:0;padding:0}
+.wi-need li{position:relative;font-size:13.5px;line-height:1.55;color:var(--muted);padding:3px 0 3px 24px}
+.wi-need li::before{content:"✓";position:absolute;left:2px;top:3px;color:var(--green2);font-weight:800}
+.wi-need li strong{color:var(--ink)}
+.wi-note{font-size:13px;color:var(--muted);line-height:1.65;margin:16px 0 0}
+.wi-note strong{color:var(--ink)}
+
 /* receipts */
 .receipts{width:100%;border-collapse:collapse;font-size:14px}
 .receipts td{padding:13px 8px;border-top:1px solid #eef2ee;vertical-align:top;line-height:1.55}
@@ -250,6 +288,26 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .rec-tag{display:inline-block;background:var(--green-soft);color:var(--green);font-size:10px;font-weight:700;
   letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:2px}
 @media(max-width:420px){.view-nav button{font-size:13.5px;padding:11px 2px}}
+/* I-140 awaiting-visa graph */
+.i140-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 20px}
+@media(max-width:680px){.i140-stats{grid-template-columns:1fr}}
+.i140-toggle{display:flex;background:#eef2ee;border-radius:12px;padding:4px;gap:4px;max-width:420px;margin-bottom:20px}
+.i140-toggle button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 8px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+.i140-toggle button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(19,32,25,.14)}
+.i140-row{margin-bottom:20px}
+.i140-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.i140-cat{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.i140-total{font-weight:800;color:var(--green);font-size:16px}
+.i140-delta{font-size:12.5px;color:var(--muted);font-weight:600}
+.i140-track{background:#eef2ee;border-radius:10px;height:38px;overflow:hidden}
+.i140-bar{display:flex;height:100%;border-radius:10px;overflow:hidden;transition:width .5s ease}
+.i140-seg{height:100%;min-width:0;display:flex;align-items:center;text-indent:10px;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.i140-detail{font-size:13px;color:var(--muted);line-height:1.6;margin-top:7px}
+.i140-detail b{color:var(--ink)}
+.i140-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:2px 0 18px}
+.i140-note{background:var(--amber-soft);border:1px solid #f0dfb4;border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.65;color:#6d5312;margin-top:6px}
+.i140-yours{background:var(--green-soft);border:1px solid var(--green-mid);border-radius:12px;padding:13px 16px;font-size:14.5px;line-height:1.65;margin-bottom:20px}
+.i140-yours strong{color:var(--green)}
 footer{color:var(--faint);font-size:13px;line-height:1.65;padding:8px 4px 0}
 footer strong{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -261,7 +319,7 @@ footer strong{color:var(--muted)}
   <div class="top">
     <div class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 19c5-1 6-12 11-13 3-.6 5 1 7 1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.5" cy="7" r="2.2" fill="#fff"/></svg></div>
     <div class="wordmark">Current<span>By</span></div>
-    <span class="chip">All countries · EB-1 / EB-2 / EB-3</span>
+    <span class="chip">All countries · EB-1 / EB-2 / EB-3 + EB-5 what-if</span>
     <span class="chip grey">Free · no account · stays on this page</span>
     <div class="spacer"></div>
     <div class="asof">Data as of Dec 26, 2026</div>
@@ -397,12 +455,21 @@ footer strong{color:var(--muted)}
     <p class="next-bulletin"><strong>Next Visa Bulletin expected mid-January 2027</strong> — check back then; forecasts update with each bulletin.</p>
   </section>
 
+  <!-- WHAT-IF: CATEGORY RACE -->
+  <section class="card" aria-label="What if you switched category">
+    <h2>What if you switched category?</h2>
+    <p class="sub" id="whatif-sub"></p>
+    <div class="whatif-verdict" id="whatif-verdict" role="status" aria-live="polite"></div>
+    <div class="whatif-grid" id="whatif-grid"></div>
+    <p class="wi-note" id="whatif-note"></p>
+  </section>
+
   <!-- WHAT NEXT -->
   <section class="card" aria-label="What you can do with this">
     <h2>What you can do with this</h2>
     <p class="sub">General information only — not legal advice. Talk to an immigration attorney about your case.</p>
     <ul class="next-list">
-      <li><strong>Long wait?</strong> Ask whether a higher category fits — e.g. EB-1 eligibility, or moving between EB-2 and EB-3 (downgrade/upgrade) if the other line is faster.</li>
+      <li><strong>Long wait?</strong> The what-if race above prices the switch — EB-1, EB-2 ↔ EB-3, and EB-5 — against staying put. Take the fastest row you could actually qualify for to an attorney for a screen.</li>
       <li><strong>Spouse born in a different country?</strong> You may be able to use their country of birth instead (cross-chargeability) — sometimes a much shorter line. Ask an attorney.</li>
       <li><strong>Already filed?</strong> Keep your I-485, work permit (EAD), and travel permit (Advance Parole) current, and answer any USCIS requests promptly.</li>
       <li><strong>Not filed yet?</strong> When your date reaches the filing chart (Dates for Filing), filing early can unlock work/travel permits while you wait.</li>
@@ -503,6 +570,8 @@ footer strong{color:var(--muted)}
         <p>7% per-country cap: India/China start at ~<strong>2,800 cards/year</strong> per EB category. Unused visas go to longest lines — generous year: several× base; lean year: barely more. That swing = most of your curve's width.</p></div>
       <div class="exp"><h3>Retrogression</h3>
         <p>“Now serving” sometimes moves <strong>backward</strong> (demand surge / supply shrink). Jan 2027 bulletin advanced most EB dates but warns of reversal. A forecast hiding that isn't honest.</p></div>
+      <div class="exp"><h3>Switching categories (the what-if race)</h3>
+        <p>Between <strong>EB-1, EB-2, and EB-3</strong> you generally <strong>keep your priority date</strong> — the race reprices your place in each line, plus the petition work a switch needs. <strong>EB-5 is the exception:</strong> a new queue bought with at-risk capital ($937,500 rural from Jan 1, 2027), no date porting, and a modeled timeline instead of a simulation.</p></div>
       <div class="exp"><h3>Queue exits</h3>
         <p>Ahead of you, <strong>leave without a card</strong> — denials, withdrawals, duplicates resolved, aging out. Floor measured from USCIS snapshots (<a href="#data" data-view-link="data">Data &amp; sources</a>). Each exit moves you closer.</p></div>
     </div>
@@ -512,6 +581,74 @@ footer strong{color:var(--muted)}
   </div>
 
   <div class="view" id="view-data" role="tabpanel" aria-label="Data and sources" hidden>
+  <!-- I-140 AWAITING VISA GRAPH -->
+  <section class="card" aria-label="Approved I-140 petitions awaiting a visa number">
+    <h2>The invisible queue: approved I-140s still waiting</h2>
+    <p class="sub">The forecast counts <strong>filed</strong> I-485s. Behind them sits a far larger line USCIS publishes quarterly: <strong>approved I-140 petitions whose priority date isn't current yet</strong> — people who mostly can't even file. September 2026, by category and country of birth. <span class="tag pub">Published</span></p>
+    <div class="i140-stats">
+      <div class="stat"><div class="sv">705,566</div><div class="sl">Approved EB-1/EB-2/EB-3 petitions awaiting a visa number, Sep 2026</div></div>
+      <div class="stat"><div class="sv">554,901 · 78.6%</div><div class="sl">Of them, beneficiaries born in India</div></div>
+      <div class="stat"><div class="sv">426,158</div><div class="sl">India-born EB-2 alone — 92.1% of that category's waiting petitions</div></div>
+    </div>
+    <p class="i140-yours" id="i140-yours" role="status" aria-live="polite"></p>
+    <div class="i140-toggle" role="group" aria-label="Graph scale" id="i140-toggle">
+      <button type="button" data-scale="abs" aria-pressed="true">How many (absolute)</button>
+      <button type="button" data-scale="share" aria-pressed="false">Who's waiting (share)</button>
+    </div>
+    <div class="i140-legend" aria-hidden="true">
+      <span><span class="dot" style="background:#0b5d3b"></span>India</span>
+      <span><span class="dot" style="background:#2456a6"></span>China</span>
+      <span><span class="dot" style="background:#c98a12"></span>Philippines</span>
+      <span><span class="dot" style="background:#7fb294"></span>Mexico</span>
+      <span><span class="dot" style="background:#c9d6cc"></span>Rest of World</span>
+    </div>
+
+    <div class="i140-row">
+      <div class="i140-head"><span class="i140-cat">EB-2</span><span class="i140-total">462,631 waiting</span><span class="i140-delta">Jun 2026: 391,296 (+71,335 in one quarter)</span></div>
+      <div class="i140-track"><div class="i140-bar" data-abs="100%" style="width:100%" role="img" aria-label="EB-2: 462,631 approved petitions awaiting a visa. India 426,158 (92.1%), China 36,473 (7.9%), all other countries zero.">
+        <div class="i140-seg" style="flex-grow:426158;background:#0b5d3b">India 426,158</div>
+        <div class="i140-seg" style="flex-grow:36473;background:#2456a6">China</div>
+      </div></div>
+      <p class="i140-detail"><b>India 426,158</b> (92.1%) · <b>China 36,473</b> (7.9%) · everyone else <b>0</b> — EB-2 was Current for them. India alone added 69,798 of the quarter's 71,335 rise.</p>
+    </div>
+
+    <div class="i140-row">
+      <div class="i140-head"><span class="i140-cat">EB-3 · professional &amp; skilled</span><span class="i140-total">150,279 waiting</span><span class="i140-delta">Jun 2026: 147,492 (+2,787)</span></div>
+      <div class="i140-track"><div class="i140-bar" data-abs="32.5%" style="width:32.5%" role="img" aria-label="EB-3 professional and skilled: 150,279 approved petitions awaiting a visa. India 108,955, Philippines 20,731, China 10,448, Rest of World 9,407, Mexico 738.">
+        <div class="i140-seg" style="flex-grow:108955;background:#0b5d3b">India</div>
+        <div class="i140-seg" style="flex-grow:20731;background:#c98a12"></div>
+        <div class="i140-seg" style="flex-grow:10448;background:#2456a6"></div>
+        <div class="i140-seg" style="flex-grow:9407;background:#c9d6cc"></div>
+        <div class="i140-seg" style="flex-grow:738;background:#7fb294"></div>
+      </div></div>
+      <p class="i140-detail"><b>India 108,955</b> (72.5%) · <b>Philippines 20,731</b> · <b>China 10,448</b> · <b>Rest of World 9,407</b> · <b>Mexico 738</b></p>
+    </div>
+
+    <div class="i140-row">
+      <div class="i140-head"><span class="i140-cat">EB-3 · other workers</span><span class="i140-total">60,128 waiting</span><span class="i140-delta">Jun 2026: 57,743 (+2,385) · not forecast on this page</span></div>
+      <div class="i140-track"><div class="i140-bar" data-abs="13%" style="width:13%" role="img" aria-label="EB-3 other workers: 60,128 approved petitions awaiting a visa. Rest of World 45,739, Mexico 7,492, Philippines 5,705, China 964, India 228.">
+        <div class="i140-seg" style="flex-grow:45739;background:#c9d6cc"></div>
+        <div class="i140-seg" style="flex-grow:7492;background:#7fb294"></div>
+        <div class="i140-seg" style="flex-grow:5705;background:#c98a12"></div>
+        <div class="i140-seg" style="flex-grow:964;background:#2456a6"></div>
+        <div class="i140-seg" style="flex-grow:228;background:#0b5d3b"></div>
+      </div></div>
+      <p class="i140-detail"><b>Rest of World 45,739</b> (76.1%) · <b>Mexico 7,492</b> · <b>Philippines 5,705</b> · <b>China 964</b> · <b>India 228</b> — the one EB line India barely touches.</p>
+    </div>
+
+    <div class="i140-row">
+      <div class="i140-head"><span class="i140-cat">EB-1</span><span class="i140-total">32,528 waiting</span><span class="i140-delta">Jun 2026: 31,962 (+566)</span></div>
+      <div class="i140-track"><div class="i140-bar" data-abs="7%" style="width:7%" role="img" aria-label="EB-1: 32,528 approved petitions awaiting a visa. India 19,560 (60.1%), China 12,968 (39.9%), all other countries zero.">
+        <div class="i140-seg" style="flex-grow:19560;background:#0b5d3b"></div>
+        <div class="i140-seg" style="flex-grow:12968;background:#2456a6"></div>
+      </div></div>
+      <p class="i140-detail"><b>India 19,560</b> (60.1%) · <b>China 12,968</b> (39.9%) · everyone else <b>0</b>. Smallest bar, fastest line — that's the what-if race in one picture.</p>
+    </div>
+
+    <div class="i140-note"><strong>Read this before quoting the bars.</strong> These are <strong>petitions, not people</strong>: one person with an EB-2, an EB-3 downgrade, and an NIW is three petitions, and USCIS states its data do not identify or exclude multiple petitions for the same person — so duplicates can't be flagged or removed from public data. Running the other way, <strong>spouses and children are excluded</strong> (primary beneficiaries only), so people waiting outnumber petitions. There's <strong>no priority-date breakdown</strong>, so this graph sizes each line but can't place you in it — that's what the filed-I-485 inventory and the forecast are for. Counts are taken against the September 2026 bulletin, when EB-2 India was <strong>Unavailable</strong> — every approved EB-2 India petition counted that month, which inflates the June→September jump. EB-4/EB-5 petitions (223,262 more, on Forms I-360/I-526) bring USCIS's all-category total to 928,828; they're excluded here because this page forecasts EB-1/EB-2/EB-3.</div>
+    <p class="source-line">Source: USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Form I-140, I-360, I-526/E Approved EB Petitions Awaiting Visa Availability</a>, as of September 2026 (FY2026 Q4, released Dec 16, 2026); June 2026 comparison from the FY2026 Q3 release. Country = beneficiary's country of birth.</p>
+  </section>
+
   <!-- RECEIPTS -->
   <section class="card" aria-label="Data sources and receipts" id="data-sources">
     <h2>Data sources</h2>
@@ -574,6 +711,21 @@ footer strong{color:var(--muted)}
         <td><span class="rs">U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html" target="_blank" rel="noopener">Visa Bulletin for January 2022 at travel.state.gov</a> (Bulletin No. 61, Vol. X), cross-checked Dec 26, 2026 against independent reproductions of that bulletin; fallback window from the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html" target="_blank" rel="noopener">January 2026 bulletin</a>. A five-year average still assumes the future resembles that average — which is why the trend answer keeps its straight-line warning.</span></td>
       </tr>
       <tr>
+        <td><span class="rv">What-if category race</span> <span class="tag mod">Modeled</span><br>
+          <span class="rs">EB-1/EB-2/EB-3 rows rerun the queue simulation at base supply for each line with your priority date retained — generally allowed across those categories under 8 CFR 204.5(e) when the earlier I-140 was approved and not revoked for fraud/material misrepresentation. Petition time for a switch (modeled: ~3 months for an EB-2→EB-3 downgrade I-140 on the same PERM, ~6 months to prepare/file an EB-1 I-140, ~18 months where a new PERM is usually needed) counts only when it outlasts the queue, since it can run while you wait. EB-1 rows do not add future EB-2/EB-3 converters carrying earlier priority dates, so EB-1 is optimistic where the queue, not eligibility, is the constraint. Category requirements summarized from 8 CFR 204.5 (EB-1A 3-of-10 plus final merits; EB-1B 2-of-6 with a qualifying offer; EB-1C multinational manager/executive; EB-2 advanced degree/exceptional ability/NIW; EB-3 skilled/professional).</span></td>
+        <td><span class="rs">Same USCIS inventory and bulletin as the headline forecast; requirement summaries are general information — an attorney screens eligibility. A switch never guarantees approval, and keeping the existing petition alive is the usual hedge.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">EB-5 rural set-aside row</span> <span class="tag est">Estimated</span><br>
+          <span class="rs">Not simulated — this page holds no EB-5 queue count. January 2027 bulletin: all EB-5 set-asides (rural 20%, high-unemployment 10%, infrastructure 2%) are <strong>Current for every country</strong> on both charts; unreserved Final Action is May 1, 2024 (India) and Jun 1, 2017 (China), Current elsewhere. Minimum investment for petitions filed <strong>on/after Jan 1, 2027: $937,500</strong> in a targeted employment area (rural/high-unemployment) or infrastructure project, <strong>$1,250,000</strong> standard — up from $800,000/$1,050,000 for petitions filed by Dec 31, 2026; amounts hold through Dec 31, 2031. The row's band (20% ≈ Sep 2028, median ≈ Sep 2029, 80% ≈ Mar 2031, from Jan 2027) models project/source-of-funds prep, the I-526E petition (rural priority processing; USCIS FY2026 completed-case median ≈11–14 months vs 80% of cases within ≈35.5 months on its processing-times tool, Nov 2026), and the adjustment tail, assuming the rural set-aside stays Current. Conditional residence runs 2 years, then I-829 removes conditions. Regional-center program authorized through Sep 30, 2027.</span></td>
+        <td><span class="rs">U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">January 2027 Visa Bulletin</a> (EB-5 rows cross-checked Dec 28, 2026); <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/about-the-eb-5-visa-classification" target="_blank" rel="noopener">USCIS, About the EB-5 Visa Classification</a> (Jan 1, 2027 amounts, DHS Federal Register notice FR Doc. 2026-26241, Dec 28, 2026); processing-time figures via <a href="https://www.eb5status.com/en/articles/eb5-processing-times-2026-i526e-i829-i485" target="_blank" rel="noopener">EB5Status summary of USCIS processing data</a>. Capital is at risk and return is not guaranteed — not investment advice.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Approved I-140 petitions awaiting a visa</span> <span class="tag pub">Published</span><br>
+          <span class="rs">September 2026 — EB-1: India 19,560 · China 12,968 · all others 0 (total 32,528). EB-2: India 426,158 · China 36,473 · all others 0 (total 462,631). EB-3 professional/skilled: India 108,955 · Philippines 20,731 · China 10,448 · Rest of World 9,407 · Mexico 738 (total 150,279). EB-3 other workers: Rest of World 45,739 · Mexico 7,492 · Philippines 5,705 · China 964 · India 228 (total 60,128). EB-1/2/3 subtotal 705,566, of which India 554,901 (78.6%). June 2026 comparison totals — EB-1 31,962 · EB-2 391,296 · EB-3 professional/skilled 147,492 · EB-3 other workers 57,743. Primary beneficiaries only; dependents excluded; one person may hold multiple approved petitions and USCIS does not identify or exclude duplicates; no priority-date breakdown is published. Counted against the September 2026 Final Action chart, when EB-2 India was Unavailable.</span></td>
+        <td><span class="rs">USCIS, Form I-140, I-360, I-526/E Approved EB Petitions Awaiting Visa Availability, FY2026 Q4 (as of Sep 30, 2026, released Dec 16, 2026) and FY2026 Q3 (June 2026), via the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. EB-4/EB-5 petitions in the same release (223,262) bring the all-category total to 928,828 and are excluded from the graph. This count sizes each line; it does not feed the simulation, which runs on the filed-I-485 inventory.</span></td>
+      </tr>
+      <tr>
         <td><span class="rv">Accuracy scorecard</span> <span class="tag mod">Modeled</span><br>
           <span class="rs">Starts at launch — honestly empty today. Every monthly forecast from each of the three models is archived with its inputs; as bulletins land, we will publish per-model median error in months and whether actual dates fall inside the simulation's 20–80% band about 60% of the time. No backtest is claimed until there is one.</span></td>
         <td><span class="rs">First scorecard entries mature with the February 2027 bulletin. If the band is wrong, the page will say so.</span></td>
@@ -583,7 +735,7 @@ footer strong{color:var(--muted)}
   </div>
 
   <footer>
-    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS inventory Nov 9, 2026, all areas). No accounts/ads/data collection; inputs stay on this page. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
+    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS I-485 inventory Nov 9, 2026; USCIS approved-petition count Sep 2026, all areas). No accounts/ads/data collection; inputs stay on this page. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
   </footer>
 </div>
 
@@ -953,7 +1105,227 @@ function scenCopy(){
     : "Demand surges, pool shrinks, front stalls or moves backward — as the Jan bulletin warns.";
 }
 
+/* ---------- what-if: category race ----------
+   Same country + priority date in EB-1/EB-2/EB-3 (priority date generally
+   retained across those categories, 8 CFR 204.5(e)), each simulated at base
+   assumptions so the comparison is apples-to-apples; the sliders above apply
+   only to the headline forecast. Switching also takes petition time, but it
+   can run while you wait, so the usable date is max(queue date, petition
+   lag) — the lag only binds when the other queue is already past your date.
+   EB-5 is a different queue: no priority-date porting, a new date on filing,
+   and no inventory data here to simulate, so its timeline is a modeled range
+   (prep + I-526E + adjustment tail, set-aside staying Current), labeled as
+   such wherever it appears. */
+var EB5 = {p20:20, p50:32, p80:50}; /* months from Jan 2027 to conditional residence, modeled */
+var whatIfCache = {}, whatIfSummary = "";
+function switchLag(target){
+  if(target===state.cat) return 0;
+  if(target==="EB1") return 6;                 /* evidence prep + I-140 (premium available) */
+  if(target==="EB3" && state.cat==="EB2") return 3;  /* downgrade: new I-140 on same PERM */
+  return 18;                                   /* usually a new PERM + I-140 */
+}
+function fmtDur(months){
+  months = Math.round(months);
+  if(months<12) return months+" mo";
+  var y = Math.floor(months/12), m = months%12;
+  return y+" yr"+(m?" "+m+" mo":"");
+}
+function needList(cat){
+  var pending = state.status==="pending";
+  if(cat==="EB5") return [
+    "<strong>$937,500 at risk</strong> in a rural project (petitions filed on/after Jan 1, 2027; $1,250,000 standard — $800,000 applied only to petitions filed by Dec 31, 2026). Amounts hold through Dec 31, 2031. Plus admin/legal fees on top.",
+    "<strong>Lawful source + path of funds</strong>, documented end to end — the most common EB-5 failure point.",
+    "A <strong>qualifying project</strong> that creates 10 full-time U.S. jobs (regional-center I-956F approved or approvable), then your <strong>I-526E</strong>. Rural petitions get priority processing; no premium processing.",
+    "In the U.S. in lawful status? <strong>Concurrent I-485</strong> while the set-aside is Current, with EAD/Advance Parole while it pends.",
+    "<strong>Conditional residence for 2 years</strong>, then I-829 to remove conditions. Capital return is <strong>not guaranteed</strong> and typically illiquid for years — independent immigration + securities diligence, not a sales deck.",
+    "Set-asides are <strong>Current for every country</strong> in Jan 2027 but can retrogress as demand builds; the regional-center program is authorized through <strong>Sep 30, 2027</strong> — reauthorization risk is real."
+  ];
+  if(cat===state.cat) return [
+    "<strong>No new petition</strong> — this is the line you're already in.",
+    pending
+      ? "Keep the <strong>pending I-485</strong> alive: EAD/Advance Parole renewals, medicals, prompt RFE replies, address updates."
+      : "File the <strong>I-485 when your date reaches the chart USCIS accepts</strong> that month (Dates for Filing in Jan 2027) to unlock EAD/Advance Parole while you wait.",
+    "A <strong>bona fide job offer</strong> still standing when the date is current (or a qualifying same/similar move after 180 days pending).",
+    "Recheck each <strong>monthly bulletin</strong> — this line can retrogress, as the Jan 2027 bulletin warns."
+  ];
+  if(cat==="EB1") return [
+    "Qualify under <strong>one</strong> door — <strong>EB-1A</strong> extraordinary ability (major award, or 3 of 10 criteria <em>plus</em> final-merits acclaim; self-petition, no job offer/PERM), <strong>EB-1B</strong> outstanding professor/researcher (2 of 6 criteria, 3+ yrs, tenure/permanent research offer), or <strong>EB-1C</strong> multinational manager/executive (1 yr managerial/executive abroad in the last 3, related U.S. employer).",
+    "A <strong>new I-140</strong> proving it — premium processing 15 business days (EB-1A/B) or 45 (EB-1C). Evidence prep is the long pole; ~6 months modeled here.",
+    "<strong>Priority date generally retained</strong> from your approved I-140 (8 CFR 204.5(e)), then " + (pending ? "<strong>interfile</strong> the pending I-485 onto the EB-1 basis" : "file the I-485") + " once a number is available.",
+    "<strong>Attorney screen first</strong> — most EB-2/EB-3 holders don't qualify, and a denied EB-1 doesn't hurt the line you're in, but it costs a year of hope. EB-1 dates here also don't add future EB-2/3 converters carrying earlier dates, so treat them as optimistic."
+  ];
+  if(cat==="EB2") return [
+    "An <strong>advanced-degree job</strong> (master's, or bachelor's + 5 progressive years) or exceptional ability — or an <strong>NIW</strong> self-petition, which waives PERM and the job offer if the endeavor clears its test.",
+    state.cat==="EB3"
+      ? "Usually a <strong>new PERM</strong> written to require the advanced degree (an EB-3 PERM rarely does), then a new I-140 — ~18 months modeled, running while you wait."
+      : "An employer <strong>PERM + new I-140</strong> (NIW excepted) — ~18 months modeled, running while you wait.",
+    "<strong>Priority date generally retained</strong> from your approved I-140 (8 CFR 204.5(e)), then " + (pending ? "<strong>interfile</strong> the pending I-485" : "file the I-485") + " when a number is available. Keep the old petition alive as a fallback."
+  ];
+  /* EB3 target */
+  return [
+    "A <strong>skilled/professional job</strong> (bachelor's, or 2+ years' training/experience) with an employer sponsor.",
+    state.cat==="EB2"
+      ? "Usually <strong>no new PERM</strong> — a second <strong>EB-3 I-140 on the same labor certification</strong> (the downgrade), premium processing available; ~3 months modeled. Both I-140s can stand; use whichever line arrives first."
+      : "An employer <strong>PERM + new I-140</strong> — ~18 months modeled, running while you wait.",
+    "<strong>Priority date generally retained</strong> (8 CFR 204.5(e)), then " + (pending ? "<strong>interfile</strong> the pending I-485 onto the EB-3 basis" : "file the I-485") + " when a number is available.",
+    "Downgrading only wins while EB-3 stays ahead — if the lines cross back, the EB-2 petition you kept is the hedge."
+  ];
+}
+function computeWhatIf(){
+  var key = [state.country,state.cat,state.year,state.month,state.status].join("|");
+  if(whatIfCache[key]) return whatIfCache[key];
+  var addon = state.status==="pending" ? 12 : 38;
+  var rows = ["EB1","EB2","EB3"].map(function(cat){
+    var c = MODEL[state.country][cat];
+    var q = queueAhead(state.country, cat, state.year, state.month);
+    var sim = simulate(state.country, cat, q, c.supply, c.attr, addon,
+      [cat,state.year,state.month,0,state.status].join("|")+"|"+c.supply+"|"+c.attr+"|"+addon);
+    var b = BULLETIN[state.country][cat];
+    var pdMI = mi(state.year,state.month);
+    var current = b.fa==="C" || (b.fa!=="U" && pdMI < mi(b.fa[0],b.fa[1]));
+    var lag = switchLag(cat);
+    function adj(m){ return Math.max(current?0:m, lag); }
+    return {cat:cat, label:CAT_LABEL[cat], current:current, unavailable:b.fa==="U",
+      fa:b.fa, filed:q.filed, effective:sim.effective, lag:lag,
+      p20:adj(sim.p20), p50:adj(sim.p50), p80:adj(sim.p80), queueP50:current?0:sim.p50};
+  });
+  rows.push({cat:"EB5", label:"EB-5 · rural set-aside", current:false, unavailable:false,
+    fa:"C", filed:null, effective:null, lag:0,
+    p20:EB5.p20, p50:EB5.p50, p80:EB5.p80, queueP50:EB5.p50});
+  var ranked = rows.slice().sort(function(a,b){ return a.p50-b.p50 || a.p80-b.p80; });
+  ranked.forEach(function(r,i){ r.rank = i+1; });
+  var out = {rows:rows, ranked:ranked};
+  whatIfCache[key] = out;
+  return out;
+}
+function renderWhatIf(){
+  var sub = $("whatif-sub"), verdict = $("whatif-verdict"),
+      grid = $("whatif-grid"), note = $("whatif-note");
+  if(!grid) return;
+  var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
+  var curLabel = CAT_LABEL[state.cat];
+  sub.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date, priced in every line for <strong>"
+    + country().label + "</strong> — EB-1/EB-2/EB-3 generally let you <strong>keep that date</strong> when you switch; "
+    + "<strong>EB-5 does not</strong> (new queue, new date, capital instead). Base assumptions for every line, so it's "
+    + "apples-to-apples; the sliders above move only the headline forecast. Median = 50% chance by that date.";
+  var data = computeWhatIf(), rows = data.rows, ranked = data.ranked;
+  var cur = rows.filter(function(r){ return r.cat===state.cat; })[0];
+  var fastest = ranked[0];
+  var fastestNoCapital = ranked.filter(function(r){ return r.cat!=="EB5"; })[0];
+  var maxScale = Math.max(24, Math.max.apply(null, rows.map(function(r){ return r.p80; })));
+  function dateOrNow(m){ return m===0 ? "Current now" : fmtMI(START+m); }
+  function deltaOf(r){ return cur.p50 - r.p50; }
+
+  /* verdict */
+  var v = "";
+  if(fastest.cat===state.cat){
+    v = "<strong>Staying in "+curLabel+" is already your fastest line</strong> — median <strong>"
+      + dateOrNow(cur.p50) + "</strong>.";
+    var next = ranked[1];
+    if(next) v += " Next best is "+next.label+" at "+dateOrNow(next.p50)
+      + " ("+fmtDur(Math.abs(deltaOf(next)))+" later) — a switch buys nothing on speed.";
+  } else {
+    v = "<strong>Fastest: "+fastest.label+"</strong> — median <strong>"+dateOrNow(fastest.p50)+"</strong>, saving <strong>~"
+      + fmtDur(deltaOf(fastest))+"</strong> vs staying in "+curLabel+" ("+dateOrNow(cur.p50)+")"
+      + (fastest.cat==="EB5" ? ", if you put $937,500 at risk and the rural set-aside stays Current."
+         : fastest.cat==="EB1" ? ", if you can actually qualify — that screen is the whole ballgame."
+         : ", via a new petition that keeps your priority date.");
+    if(fastestNoCapital.cat!==fastest.cat){
+      v += " Fastest <strong>without capital</strong>: "+fastestNoCapital.label+" at "+dateOrNow(fastestNoCapital.p50)
+        + (fastestNoCapital.cat===state.cat ? " — i.e. staying put." : " (saves ~"+fmtDur(deltaOf(fastestNoCapital))+").");
+    }
+    var bestSwitch = ranked.filter(function(r){ return r.cat!=="EB5" && r.cat!==state.cat; })[0];
+    if(bestSwitch && deltaOf(bestSwitch)>0 && deltaOf(bestSwitch)<=3 && fastest.cat==="EB5"){
+      v += " The best petition switch ("+bestSwitch.label+") gains only ~"+fmtDur(deltaOf(bestSwitch))
+        + " — inside the noise; not worth it on speed alone.";
+    }
+  }
+  verdict.innerHTML = v;
+  whatIfSummary = "What-if: fastest is "+fastest.label+" (median "+dateOrNow(fastest.p50)+") vs staying in "
+    + curLabel+" ("+dateOrNow(cur.p50)+").";
+
+  grid.innerHTML = rows.map(function(r){
+    var isCur = r.cat===state.cat, isFast = r.rank===1;
+    var rel = isCur ? "You are here"
+      : r.cat==="EB5" ? "New queue · no priority-date porting"
+      : "Switch · priority date retained";
+    var delta = deltaOf(r);
+    var deltaHtml = isCur
+      ? '<span class="wi-delta">Your current line — the baseline</span>'
+      : delta>0 ? '<span class="wi-delta save">Saves ~'+fmtDur(delta)+' vs staying</span>'
+      : delta<0 ? '<span class="wi-delta cost">~'+fmtDur(-delta)+' slower than staying</span>'
+      : '<span class="wi-delta">Same median as staying</span>';
+    var bandL = clamp(r.p20/maxScale*100, 0, 100), bandR = clamp(r.p80/maxScale*100, 0, 100);
+    var tick = clamp(r.p50/maxScale*100, 0, 100);
+    var stats;
+    if(r.cat==="EB5"){
+      stats = "Rural set-aside (20% of EB-5 visas) is <strong>Current for every country</strong> in Jan 2027, with priority "
+        + "processing. Timeline is a <strong>modeled range</strong> — prep + I-526E + adjustment — not a queue simulation; "
+        + "it assumes the set-aside stays Current. Unreserved EB-5 is a different, backlogged line and isn't shown.";
+    } else if(r.unavailable){
+      stats = "Final Action <strong>Unavailable</strong> this month — no numbers issued.";
+    } else {
+      stats = "Final Action today: <strong>"+fmtCutoff(r.fa)+"</strong> · <strong>"+fmt(r.filed)
+        + " filed ahead</strong> of your date (~"+fmt(r.effective)+" effective demand)"
+        + (r.current && !isCur && r.lag>0
+            ? " · the queue is already past your date — the date above is petition prep/approval time, starting now"
+            : r.lag>0 ? " · ~"+fmtDur(r.lag)+" of petition work runs in parallel with the wait" : "")
+        + ".";
+    }
+    return '<article class="wi-card'+(isFast?" fastest":"")+(isCur?" current":"")+'">'
+      + '<div class="wi-head"><span class="wi-cat">'+r.label+'</span>'
+      + '<span class="wi-rank'+(isFast?"":" grey")+'">#'+r.rank+(isFast?" · Fastest":"")+'</span>'
+      + '<span class="wi-rel">'+rel+'</span></div>'
+      + '<div class="wi-median"><small>Median (50%) current by</small>'+dateOrNow(r.p50)+'</div>'
+      + '<div class="wi-range">20% by '+dateOrNow(r.p20)+' · 80% by '+dateOrNow(r.p80)+'</div>'
+      + deltaHtml
+      + '<div class="wi-track" aria-hidden="true"><div class="wi-band" style="left:'+bandL+'%;width:'+Math.max(1.5,bandR-bandL)+'%"></div>'
+      + '<div class="wi-tick" style="left:'+tick+'%"></div></div>'
+      + '<div class="wi-scale"><span>Jan 2027</span><span>band = 20–80%</span><span>'+fmtMI(START+maxScale)+'</span></div>'
+      + '<p class="wi-stats">'+stats+'</p>'
+      + '<div class="wi-need"><h3>What you\'d need</h3><ul>'
+      + needList(r.cat).filter(Boolean).map(function(li){ return "<li>"+li+"</li>"; }).join("")
+      + '</ul></div></article>';
+  }).join("");
+
+  note.innerHTML = "<strong>How to read this:</strong> EB-1/EB-2/EB-3 medians come from the same queue simulation as the headline, "
+    + "at base supply for each line; switching time is counted only when it outlasts the queue itself, since petition work can "
+    + "run while you wait. <strong>EB-5 is not simulated</strong> — no public queue count exists here for it, so its band is a modeled "
+    + "range from published processing times (receipts in <a href=\"#data\" data-view-link=\"data\">Data &amp; sources</a>) and "
+    + "assumes the rural set-aside stays Current. Qualifying, capital risk, and retrogression decide the real answer — "
+    + "this is general information, not legal or investment advice.";
+  /* the note's view-link is rendered after the nav wiring ran; bind it here */
+  var link = note.querySelector("[data-view-link]");
+  if(link) link.addEventListener("click", function(e){
+    e.preventDefault();
+    document.querySelector('.view-nav button[data-view="data"]').click();
+  });
+}
+
+/* Approved I-140 petitions awaiting visa availability, USCIS Sep 2026
+   (EB-3 = professional/skilled). Petitions, not people; duplicates not
+   identified by USCIS; dependents excluded. See Data & sources graph. */
+var I140_WAIT = {
+  IN:{EB1:19560, EB2:426158, EB3:108955},
+  CN:{EB1:12968, EB2:36473,  EB3:10448},
+  PH:{EB1:0,     EB2:0,      EB3:20731},
+  MX:{EB1:0,     EB2:0,      EB3:738},
+  ROW:{EB1:0,    EB2:0,      EB3:9407}
+};
+var I140_TOTAL = {EB1:32528, EB2:462631, EB3:150279};
+function renderI140Note(){
+  var el = $("i140-yours"); if(!el) return;
+  var n = I140_WAIT[state.country][state.cat], total = I140_TOTAL[state.cat];
+  if(n===0){
+    el.innerHTML = "Your line — <strong>"+lineName()+"</strong>: <strong>0 approved petitions</strong> were awaiting a visa in Sep 2026, because the category was Current for "+country().short+" then. No invisible queue behind you in this count.";
+  } else {
+    var share = (n/total*100).toFixed(1).replace(/\.0$/,"");
+    el.innerHTML = "Your line — <strong>"+lineName()+"</strong>: <strong>"+fmt(n)+" approved petitions</strong> awaiting a visa number in Sep 2026 — "+share+"% of all "+CAT_LABEL[state.cat]+" petitions waiting, before spouses and children, and counting duplicates USCIS can't flag. The filed I-485s in the forecast are the front slice of this line.";
+  }
+}
+
 function render(){
+  renderI140Note();
   var pdValid = state.month>=1 && state.month<=12 && state.year>=2005 && state.year<=2026;
   var err=$("pd-error"), mSel=$("pd-month"), ySel=$("pd-year");
   if(err) err.classList.toggle("show", !pdValid);
@@ -965,6 +1337,11 @@ function render(){
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
     var ar0=$("assump-result"); if(ar0) ar0.textContent = "Pick month + year above, then drag sliders.";
     $("hero-sub").innerHTML = "Priority date = your place in line; forecast needs it. Pick <strong>month + year</strong> above.";
+    $("whatif-sub").textContent = "Pick your priority-date month + year above and every line gets priced against your current one.";
+    $("whatif-verdict").textContent = "No priority date, no race.";
+    $("whatif-grid").innerHTML = "";
+    $("whatif-note").textContent = "";
+    whatIfSummary = "";
     return;
   }
   var c = model(), d = defaults();
@@ -1128,6 +1505,8 @@ function render(){
   $("hint-addon").innerHTML = state.status==="pending"
     ? "Consular / not-yet-filed cases USCIS can't see. Default +12%."
     : "You + many ahead aren't listed yet. Default +38% incl. family.";
+
+  renderWhatIf();
 }
 
 /* ---------- intake wiring ---------- */
@@ -1197,6 +1576,16 @@ function render(){
 
   /* The curve is drawn at the panel's pixel width; redraw it (debounced)
      when a resize or rotation changes that width materially. */
+  /* I-140 graph scale toggle: absolute widths vs 100% share bars */
+  var i140Toggle = $("i140-toggle");
+  if(i140Toggle) i140Toggle.addEventListener("click", function(e){
+    var btn=e.target.closest("button[data-scale]"); if(!btn) return;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
+    document.querySelectorAll(".i140-bar").forEach(function(bar){
+      bar.style.width = btn.dataset.scale==="share" ? "100%" : bar.dataset.abs;
+    });
+  });
+
   var lastW = window.innerWidth, resizeTimer = null;
   window.addEventListener("resize", function(){
     if(Math.abs(window.innerWidth - lastW) < 40) return;
@@ -1215,6 +1604,7 @@ function render(){
     var pd=MONTHS[state.month-1]+" "+state.year;
     var text="My green card forecast — "+lineName()+", priority date "+pd+"\n"
       +(lastResult?lastResult.text:"")+"\n"
+      +(whatIfSummary?whatIfSummary+"\n":"")
       +"Estimate from public data, not legal advice. Check yours: https://haribits150.github.io/currentby/";
     function copied(){ status.textContent="Copied — paste it anywhere (WhatsApp-friendly)."; }
     if(navigator.share){
