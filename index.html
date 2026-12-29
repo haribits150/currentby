@@ -50,6 +50,10 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
 .card h2{font-size:19px;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
 .card .sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 18px}
+.scope-note{background:#eef1ee;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+  font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 14px}
+.scope-note b{color:var(--ink)}
+.scope-note.wi-scope{margin:12px 0 0;background:#fff}
 
 /* intake */
 .intake-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
@@ -599,6 +603,7 @@ footer strong{color:var(--muted)}
   <!-- I-140 AWAITING VISA GRAPH -->
   <section class="card" aria-label="Approved I-140 petitions awaiting a visa number">
     <h2>The invisible queue: approved I-140s still waiting</h2>
+    <p class="scope-note"><b>All countries — fixed chart.</b> The bars and totals don’t change when you switch country above; only the green “Your line” callout below follows your selected country and category.</p>
     <p class="sub">The forecast counts <strong>filed</strong> I-485s. Behind them sits a far larger line USCIS publishes quarterly: <strong>approved I-140 petitions whose priority date isn't current yet</strong> — people who mostly can't even file. September 2026, by category and country of birth. <span class="tag pub">Published</span></p>
     <div class="i140-stats">
       <div class="stat"><div class="sv">705,566</div><div class="sl">Approved EB-1/EB-2/EB-3 petitions awaiting a visa number, Sep 2026</div></div>
@@ -667,6 +672,7 @@ footer strong{color:var(--muted)}
   <!-- EB-2 INDIA ISSUED PER YEAR -->
   <section class="card" aria-label="EB-2 India green cards issued per fiscal year">
     <h2>EB-2 India green cards issued, year by year</h2>
+    <p class="scope-note"><b>India reference — fixed chart.</b> This chart always shows EB-2 India; it does not change with the country toggle above.</p>
     <p class="sub">Visa numbers actually charged to India in EB-2 each <strong>fiscal year (Oct–Sep)</strong>, FY2010–FY2024 — immigrant visas issued at consulates <strong>plus</strong> adjustments of status approved inside the U.S., spouses and children included (each person uses one number). <span class="tag pub">Published</span></p>
     <div class="i140-stats">
       <div class="stat"><div class="sv" id="issued-latest">3,916</div><div class="sl">FY2024 — latest published year</div></div>
@@ -1300,7 +1306,7 @@ function renderWhatIf(){
     var tick = clamp(r.p50/maxScale*100, 0, 100);
     var stats;
     if(r.cat==="EB5"){
-      stats = "Rural set-aside (20% of EB-5 visas) is <strong>Current for every country</strong> in Jan 2027, with priority "
+      stats = "Rural set-aside is 20% of EB-5 visas, with priority "
         + "processing. Timeline is a <strong>modeled range</strong> — prep + I-526E + adjustment — not a queue simulation; "
         + "it assumes the set-aside stays Current. Unreserved EB-5 is a different, backlogged line and isn't shown.";
     } else if(r.unavailable){
@@ -1320,6 +1326,9 @@ function renderWhatIf(){
       + '<div class="wi-median"><small>Median (50%) current by</small>'+dateOrNow(r.p50)+'</div>'
       + '<div class="wi-range">20% by '+dateOrNow(r.p20)+' · 80% by '+dateOrNow(r.p80)+'</div>'
       + deltaHtml
+      + (r.cat==="EB5"
+          ? '<p class="scope-note wi-scope"><b>Same timeline for every country.</b> The rural set-aside is Current for all countries, so this row doesn’t change when you switch country above.</p>'
+          : '')
       + '<div class="wi-track" aria-hidden="true"><div class="wi-band" style="left:'+bandL+'%;width:'+Math.max(1.5,bandR-bandL)+'%"></div>'
       + '<div class="wi-tick" style="left:'+tick+'%"></div></div>'
       + '<div class="wi-scale"><span>Jan 2027</span><span>band = 20–80%</span><span>'+fmtMI(START+maxScale)+'</span></div>'
