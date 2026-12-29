@@ -366,6 +366,16 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .niw-panel strong{color:var(--ink)}
 .status-warn{display:none;background:var(--amber-soft);border:1px solid #f0dfb4;color:#6d5312;border-radius:10px;padding:11px 14px;font-size:13.5px;line-height:1.55;margin-top:12px}
 .status-warn.show{display:block}
+.status-help{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 12px;max-width:68ch}
+.status-help strong{color:var(--ink)}
+.toggle-opt:disabled{opacity:.55;cursor:not-allowed;background:#f4f6f4}
+.toggle-opt:disabled b{color:var(--muted)}
+/* .field label sets display:block with higher specificity, so scope these */
+.field label.exception-row{display:none;align-items:flex-start;gap:11px;margin-top:12px;border:1.5px dashed #9db8a7;border-radius:14px;padding:14px 16px;cursor:pointer;background:#fbfcfb;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink)}
+.field label.exception-row.show{display:flex}
+.exception-row input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--green2);cursor:pointer}
+.exception-row b{display:block;font-size:15px;margin-bottom:3px}
+.exception-row span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
 footer{color:var(--faint);font-size:13px;line-height:1.65;padding:8px 4px 0}
 footer strong{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -428,20 +438,26 @@ footer strong{color:var(--muted)}
       </div>
     </div>
     <div class="field" style="margin-top:22px">
-      <span class="flabel" id="status-label">4 · Where are you in the process?</span>
+      <span class="flabel" id="status-label">4 · I-485 filing status — follows your date</span>
+      <p class="status-help" id="status-help">You can file the I-485 only when your priority date is <strong>earlier than the cutoff USCIS accepts that month</strong> — for January 2027 that's the <strong>Dates for Filing</strong> chart (Chart B), not only when the chart says “Current.” So this step is set from steps 1–3 above; it's only a real choice once your date is inside the filing chart.</p>
       <div class="toggle-row" role="group" aria-labelledby="status-label" id="status-toggle">
         <button type="button" class="toggle-opt" data-status="pending" aria-pressed="true">
-          <b>I have a pending I-485</b>
-          <span>The green-card application itself. You're in USCIS's pending-case list.</span>
+          <b id="status-pending-title">I have a pending I-485</b>
+          <span id="status-pending-sub">The green-card application itself. You're in USCIS's pending-case list.</span>
         </button>
         <button type="button" class="toggle-opt" data-status="notfiled" aria-pressed="false">
-          <b>I-140 approved, I-485 not filed</b>
-          <span>Petition approved — an employer's, or your own EB-1A / NIW self-petition. You're not in the pending list yet.</span>
+          <b id="status-notfiled-title">I-140 approved, I-485 not filed</b>
+          <span id="status-notfiled-sub">Petition approved — an employer's, or your own EB-1A / NIW self-petition. You're not in the pending list yet.</span>
         </button>
       </div>
-      <p class="status-warn" id="status-warn" role="alert"></p>
+      <label class="exception-row" id="exception-row" for="exception-check">
+        <input type="checkbox" id="exception-check" aria-label="I filed in an earlier window or under another petition">
+        <span><b>I filed in an earlier window or under another petition</b>
+        <span>The one exception: you got an I-485 in when the chart stood further ahead (or on a different petition), then dates retrogressed behind you. Tick this and we'll treat your I-485 as pending.</span></span>
+      </label>
+      <p class="status-warn" id="status-warn" role="status" aria-live="polite"></p>
     </div>
-    <p class="intake-note"><strong>Country of birth</strong> is what counts (chargeability) — “China” = mainland-born. “Rest of World” = countries not listed separately. Your four inputs are encoded in this page's link (nothing is sent to a server), so a bookmark or shared link reopens on your forecast.</p>
+    <p class="intake-note"><strong>Country of birth</strong> is what counts (chargeability) — “China” = mainland-born. “Rest of World” = countries not listed separately. Your inputs are encoded in this page's link (nothing is sent to a server), so a bookmark or shared link reopens on your forecast — filing status is only included when it's a real choice (your date inside the filing chart, or the earlier-window exception).</p>
   </section>
 
   <!-- HERO ANSWER -->
@@ -540,7 +556,7 @@ footer strong{color:var(--muted)}
       <li><strong>Long wait?</strong> The what-if race above prices the switch — EB-1, EB-2 ↔ EB-3, and EB-5 — against staying put. Take the fastest row you could actually qualify for to an attorney for a screen.</li>
       <li><strong>Spouse born in a different country?</strong> You may be able to use their country of birth instead (cross-chargeability) — sometimes a much shorter line. Ask an attorney.</li>
       <li><strong>Already filed?</strong> Keep your I-485, work permit (EAD), and travel permit (Advance Parole) current, and answer any USCIS requests promptly.</li>
-      <li><strong>Not filed yet?</strong> When your date reaches the filing chart (Dates for Filing), filing early can unlock work/travel permits while you wait.</li>
+      <li><strong>Not filed yet?</strong> You can't file until your priority date is earlier than the cutoff USCIS accepts that month (Dates for Filing in January 2027) — it doesn't have to say “Current.” Once you're inside that chart, filing early can unlock work/travel permits while you wait.</li>
       <li><strong>Recheck monthly.</strong> Each Visa Bulletin can move dates forward or backward — revisit after the next one drops.</li>
     </ul>
   </section>
@@ -606,7 +622,7 @@ footer strong{color:var(--muted)}
       <div class="step"><div class="n">3</div><b>Simulate thousands of futures</b><span>Different luck each run: supply, exits, unlisted people.</span></div>
       <div class="step"><div class="n">4</div><b>Show the range</b><span>“50% by …” = your turn came by then in half the futures. Plan around 80%.</span></div>
     </div>
-    <p class="plain" style="margin-top:14px"><strong>Final Action</strong> = now serving. <strong>Dates for Filing</strong> = may file paperwork early (when allowed). <strong>Current</strong> = counter reached your date; approval possible.</p>
+    <p class="plain" style="margin-top:14px"><strong>Final Action</strong> = now serving. <strong>Dates for Filing</strong> = may file paperwork early, when USCIS accepts that chart. <strong>Current</strong> = no cutoff at all. The filing rule, plainly: you may file the I-485 when your priority date is <strong>earlier than the accepted cutoff</strong> — “Current” is just the special case where everyone is earlier. That's why step 4 on the Forecast view isn't a free choice: if your date hasn't reached the filing chart, “pending I-485” isn't possible in this line yet (unless you filed in an earlier window, then dates moved back — the exception checkbox covers that).</p>
   </section>
 
   <!-- THE THREE MODELS -->
@@ -633,7 +649,7 @@ footer strong{color:var(--muted)}
       <div class="exp"><h3>Final Action</h3>
         <p>“Now serving.” Only dates <strong>earlier</strong> than Final Action can be approved. We predict when it reaches you. Monthly in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Visa Bulletin</a>.</p></div>
       <div class="exp"><h3>Dates for Filing</h3>
-        <p>Ahead of Final Action. When allowed, file I-485 <strong>early</strong> — possible work/travel permits while you wait.</p></div>
+        <p>Ahead of Final Action. When USCIS accepts this chart (it does for January 2027), you may file the I-485 <strong>early</strong> if your priority date is <strong>earlier than this cutoff</strong> — it need not say “Current” — unlocking possible work/travel permits while you wait. If your date is on/after the cutoff, you cannot file in this line yet, which is why the intake sets your status for you there.</p></div>
       <div class="exp"><h3>Spillover — unused visas</h3>
         <p>7% per-country cap: India/China start at ~<strong>2,800 cards/year</strong> per EB category. Unused visas go to longest lines — generous year: several× base; lean year: barely more. That swing = most of your curve's width.</p></div>
       <div class="exp"><h3>Retrogression</h3>
@@ -782,6 +798,11 @@ footer strong{color:var(--muted)}
         <td><span class="rs">Method stated on the panel itself; inputs are the January 2027 bulletin, the USCIS filing-chart decision, and the same inventory/supply model as the headline forecast — no separate filing-date data exists to fit against, so treat the window as rougher than the headline.</span></td>
       </tr>
       <tr>
+        <td><span class="rv">Filing-status logic (step 4)</span> <span class="tag pub">Published</span><br>
+          <span class="rs">Derived, not a free choice. You may file an I-485 only when your priority date is <strong>earlier than the applicable cutoff</strong> — Dates for Filing when USCIS designates Chart B (January 2027: yes, for employment-based filings), otherwise Final Action. “Current” is not required; earlier than the date is enough. Intake knows month + year only, so a priority month equal to the cutoff month is treated as “your exact day decides” and the filed/not-filed choice is kept. If your date is past the filing cutoff, status is auto-set to not filed and the pending option is disabled — with one explicit exception, “I filed in an earlier window or under another petition,” for people who filed when dates stood further ahead and then retrogressed. Inside the filing chart the choice is kept because it still matters: EAD/Advance Parole, the I-485 processing tail after your date becomes current, and whether you're already counted in USCIS's filed inventory. Your own status never changes the queue or demand ahead of you — the unfiled-demand estimate is driven by your priority date's position against the inventory horizon, not by this toggle. Shared links only encode status when it is meaningful (inside the filing chart, or the exception); a link claiming “pending” for a date that can't have filed, with no exception flag, is corrected to not filed on open and the page says why.</span></td>
+        <td><span class="rs">Cutoffs from the January 2027 Visa Bulletin above; which chart USCIS accepts from its <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">filing-charts page</a>. Eligibility here reads the charts only — status, admissibility, and a bona fide job offer also matter; confirm with an attorney.</span></td>
+      </tr>
+      <tr>
         <td><span class="rv">Pending I-485 inventory</span> <span class="tag pub">Published</span><br>
           <span class="rs">Queue counts by country, category, and priority-date month. Pending totals — India: EB-1 22,293 · EB-2 27,544 · EB-3 15,357. China: 7,787 · 7,776 · 6,667. Philippines: 499 · 866 · 1,531. Mexico: 2,139 · 2,210 · 3,136. Rest of World: 31,374 · 46,805 · 26,104. Cells USCIS suppresses (1–9 cases, shown as “D”) are counted at the midpoint, 5 — that part is <span class="tag est">Estimated</span>; it is negligible for India/China/Rest of World but a larger share of the small Mexico and Philippines queues.</span></td>
         <td><span class="rs">USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Pending Applications for Employment-Based Preference Categories</a>, as of Nov 9, 2026 (posted Dec 1, 2026). Adjustment-of-status cases only — consular and not-yet-filed cases are not in this file.</span></td>
@@ -921,7 +942,7 @@ var START = 2027*12 + 0; /* Jan 2027, month index */
 
 var lastResult = null;
 var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, status:"pending", scen:"base",
-             supply:null, attr:null, addon:null};
+             supply:null, attr:null, addon:null, exception:false, statusCoerced:false};
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id)}
@@ -933,11 +954,67 @@ function fmtCutoff(v){return v==="C" ? "Current" : (v==="U" ? "Unavailable" : fm
 function model(){return MODEL[state.country][state.cat]}
 function country(){return COUNTRIES[state.country]}
 function lineName(){return CAT_LABEL[state.cat]+" "+country().short}
+/* Filing eligibility, derived from the inputs — not a free choice.
+   An I-485 may be filed only when the priority date is EARLIER than the
+   applicable cutoff: Dates for Filing when USCIS designates Chart B
+   (January 2027: yes), otherwise Final Action. "Current" is not required.
+   Intake is month + year, so a PD in the cutoff month itself is
+   "borderline" (the exact day decides) and keeps the filed/not-filed
+   choice. Zones: current (earlier than Final Action) / eligible (earlier
+   than the filing cutoff) / borderline / cannot (past the filing cutoff). */
+var USCIS_CHART = "dff"; /* Jan 2027: USCIS accepts Dates for Filing */
+function filingInfo(){
+  var b = BULLETIN[state.country][state.cat];
+  var pdMI = mi(state.year,state.month);
+  var faMI = (b.fa==="C"||b.fa==="U") ? null : mi(b.fa[0],b.fa[1]);
+  var dffMI = (b.dff==="C"||b.dff==="U") ? null : mi(b.dff[0],b.dff[1]);
+  var cutoff = USCIS_CHART==="dff" ? b.dff : b.fa;
+  var cutoffMI = USCIS_CHART==="dff" ? dffMI : faMI;
+  var faCurrent = b.fa==="C" || (faMI!==null && pdMI<faMI);
+  var zone;
+  if(cutoff==="U" && !faCurrent) zone = "cannot";
+  else if(faCurrent) zone = "current";
+  else if(cutoff==="C" || (cutoffMI!==null && pdMI<cutoffMI)) zone = "eligible";
+  else if(cutoffMI!==null && pdMI===cutoffMI) zone = "borderline";
+  else zone = "cannot";
+  return {b:b, pdMI:pdMI, faMI:faMI, dffMI:dffMI, cutoff:cutoff, cutoffMI:cutoffMI,
+          faCurrent:faCurrent, zone:zone, canChoose:zone!=="cannot"};
+}
+/* Coerce status to what the charts allow. Past the filing cutoff the only
+   way to be pending is the earlier-window exception; inside the chart the
+   exception is meaningless and is cleared. Status never feeds the queue
+   math — seeds and demand exclude it — it only drives copy, the EAD/AP
+   and processing-tail messaging, and filed-vs-unfiled presentation. */
+function deriveStatus(){
+  var f = filingInfo();
+  if(f.zone==="cannot"){
+    if(state.exception){ state.status="pending"; state.statusCoerced=false; }
+    else if(state.status==="pending"){ state.status="notfiled"; state.statusCoerced=true; }
+  } else {
+    state.exception = false;
+    state.statusCoerced = false;
+  }
+  return f;
+}
+function statusLabel(){
+  var f = filingInfo();
+  if(state.status==="pending")
+    return (state.exception && f.zone==="cannot")
+      ? "I-485 pending (filed in an earlier window)" : "I-485 pending";
+  return f.zone==="cannot" ? "I-485 not filed yet" : "I-140 approved, not filed";
+}
 /* Inputs live in the URL query string so share links and bookmarks land on
-   the sender's forecast. Client-side only — nothing is sent anywhere. */
+   the sender's forecast. Client-side only — nothing is sent anywhere.
+   Status is encoded only when meaningful: inside the filing chart, or the
+   earlier-window exception (s=pending&x=1). Past the cutoff with no
+   exception there is nothing to encode — not-filed is derived. */
 function paramString(){
   var mm = state.month<10 ? "0"+state.month : ""+state.month;
-  return "c="+state.country+"&cat="+state.cat+"&pd="+state.year+"-"+mm+"&s="+state.status;
+  var base = "c="+state.country+"&cat="+state.cat+"&pd="+state.year+"-"+mm;
+  var f = filingInfo();
+  if(f.zone==="cannot")
+    return (state.exception && state.status==="pending") ? base+"&s=pending&x=1" : base;
+  return base+"&s="+state.status;
 }
 function syncUrl(){
   try{ history.replaceState(null, "", "?"+paramString()+(location.hash||"")); }catch(e){}
@@ -957,6 +1034,12 @@ function parseUrlParams(){
     var s = (p.get("s")||p.get("status")||"").toLowerCase();
     if(s==="pending"||s==="filed") state.status="pending";
     if(s==="notfiled"||s==="not-filed"||s==="unfiled") state.status="notfiled";
+    var x = (p.get("x")||p.get("ex")||p.get("exception")||p.get("earlier")||"").toLowerCase();
+    if(x==="1"||x==="true"||x==="yes") state.exception = true;
+    /* A link claiming "pending" for a date past the filing cutoff, with no
+       exception flag, is corrected here; render() shows the explanation
+       and the rewritten URL/share text carry the coerced status. */
+    deriveStatus();
   }catch(e){}
 }
 /* seeded RNG so the same inputs always give the same forecast */
@@ -1308,7 +1391,7 @@ function needList(cat){
   ];
 }
 function computeWhatIf(){
-  var key = [state.country,state.cat,state.year,state.month,state.status].join("|");
+  var key = [state.country,state.cat,state.year,state.month,state.status,state.exception?1:0].join("|");
   if(whatIfCache[key]) return whatIfCache[key];
   var addon = 12; /* status-independent, same as the headline default */
   var rows = ["EB1","EB2","EB3"].map(function(cat){
@@ -1538,16 +1621,71 @@ function pdGapText(n){
   n = Math.round(n);
   return n+" priority-date month"+(n===1?"":"s")+(n>=12 ? " ("+fmtDur(n)+")" : "");
 }
-function renderStatusWarn(){
-  var el = $("status-warn"); if(!el) return;
-  var b = BULLETIN[state.country][state.cat];
-  var pdMI = mi(state.year,state.month);
-  var show = state.status==="pending" && b.dff!=="C" && b.dff!=="U"
-    && pdMI > mi(b.dff[0],b.dff[1]);
-  el.classList.toggle("show", !!show);
-  if(show) el.innerHTML = "<strong>Check your inputs:</strong> you selected a pending I-485, but your "
-    + MONTHS_FULL[state.month-1]+" "+state.year+" priority date is past the January 2027 Dates for Filing cutoff for "
-    + lineName()+" ("+fmtDateArr(b.dff)+"). Filing then would be unusual — possible if you filed in an earlier window when the chart stood further ahead, but more often it means the country, category, priority date, or status above needs fixing.";
+/* Step 4 UI, driven by the derived zone. Past the filing cutoff the
+   pending option is disabled and the reason is stated in plain terms,
+   with the earlier-window exception as the only way back to pending.
+   Inside the chart both options stay live, framed by what the choice
+   actually changes (EAD/AP, processing tail, filed inventory). */
+function renderStatusUI(f){
+  f = f || filingInfo();
+  var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
+  var cutoffLabel = f.cutoff==="C" ? "Current" : fmtCutoff(f.cutoff);
+  var pendBtn = document.querySelector('#status-toggle button[data-status="pending"]');
+  var notBtn = document.querySelector('#status-toggle button[data-status="notfiled"]');
+  var help = $("status-help"), note = $("status-warn");
+  var exRow = $("exception-row"), exCheck = $("exception-check");
+  if(pendBtn){
+    pendBtn.disabled = f.zone==="cannot" && !state.exception;
+    pendBtn.setAttribute("aria-pressed", state.status==="pending" ? "true" : "false");
+    pendBtn.setAttribute("aria-disabled", pendBtn.disabled ? "true" : "false");
+  }
+  if(notBtn) notBtn.setAttribute("aria-pressed", state.status==="notfiled" ? "true" : "false");
+  if(exRow) exRow.classList.toggle("show", f.zone==="cannot");
+  if(exCheck) exCheck.checked = !!state.exception;
+  var pT=$("status-pending-title"), pS=$("status-pending-sub"),
+      nT=$("status-notfiled-title"), nS=$("status-notfiled-sub");
+  if(f.zone==="cannot"){
+    if(help) help.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date hasn't reached the January 2027 filing chart for "
+      + lineName()+" (Dates for Filing: <strong>"+cutoffLabel+"</strong>), so this step is set for you — see below.";
+    if(pT) pT.textContent = "I have a pending I-485";
+    if(pS) pS.textContent = state.exception
+      ? "Pending via the earlier-window exception below — you're in USCIS's pending-case list."
+      : "Not available yet: your date hasn't reached the filing chart, so you can't have filed in this line yet.";
+    if(nT) nT.textContent = "I-485 not filed yet";
+    if(nS) nS.textContent = "This is you for now. Filing opens when your priority date is earlier than the cutoff USCIS accepts — the panel below estimates that window.";
+    if(note){
+      note.classList.add("show");
+      note.innerHTML = state.exception
+        ? "<strong>Earlier-window exception on:</strong> your I-485 is treated as pending even though your date is past today's filing chart — the chart retrogressed behind a case you already filed. EAD/Advance Parole renewals still apply; approval waits for Final Action. The queue ahead of you is unchanged either way."
+        : "<strong>Why “pending” is off:</strong> you can file an I-485 only when your priority date is earlier than the cutoff USCIS accepts that month (January 2027: Dates for Filing, <strong>"
+          + cutoffLabel+"</strong> for "+lineName()+"). Yours is "+pdLabel+", so you can't have filed in this line yet"
+          + (state.statusCoerced ? " — status was set to <strong>not filed</strong> for you" : "")
+          + ". It doesn't need to say “Current”; earlier than the cutoff is enough. The only exception is below.";
+    }
+  } else if(f.zone==="current"){
+    if(help) help.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date is already earlier than Final Action for "
+      + lineName()+" — you're <strong>current</strong>. So this is now a real choice: <strong>file now vs already pending</strong>, with approval imminent either way once USCIS processes the case.";
+    if(pT) pT.textContent = "I have a pending I-485";
+    if(pS) pS.textContent = "Already filed and current — approval is processing (adjudication, medicals, RFEs), not queue. Keep EAD/Advance Parole current until it lands.";
+    if(nT) nT.textContent = "Current, but I-485 not filed yet";
+    if(nS) nS.textContent = "File now: a visa number is available today. Approval then trails filing by I-485 processing (modeled ~8 months, roughly 6–12) — and dates can retrogress, so a filed case is safer.";
+    if(note){ note.classList.remove("show"); note.innerHTML=""; }
+  } else {
+    var borderline = f.zone==="borderline";
+    if(help) help.innerHTML = borderline
+      ? "Your priority month is the Dates for Filing month for "+lineName()+" (<strong>"+cutoffLabel+"</strong>), so your <strong>exact day decides</strong> whether you could have filed — this page only knows month + year, so both options stay open. Pick the one that's true."
+      : "Your <strong>"+pdLabel+"</strong> priority date is earlier than the January 2027 Dates for Filing cutoff for "
+        + lineName()+" (<strong>"+cutoffLabel+"</strong>), and USCIS is using that chart — so filing is open and this choice is real. It doesn't move the queue ahead of you; it changes EAD/Advance Parole, the processing tail, and whether you're already in USCIS's filed inventory.";
+    if(pT) pT.textContent = "I have a pending I-485";
+    if(pS) pS.textContent = "Already filed: you're in USCIS's pending-case list, can apply for/renew EAD and Advance Parole, and approval can follow within months once Final Action reaches you.";
+    if(nT) nT.textContent = borderline
+      ? "I-485 not filed yet — filing depends on my exact day"
+      : "Eligible to file, I-485 not filed yet";
+    if(nS) nS.textContent = borderline
+      ? "If your exact priority date is earlier than "+cutoffLabel+", you can file now; if it's on/after that day, you wait for the chart to advance past it. Either way, filing when open unlocks EAD/Advance Parole applications."
+      : "You can file now (confirm status/admissibility with an attorney). Filing unlocks EAD/Advance Parole applications; waiting adds I-485 processing time after your date becomes current.";
+    if(note){ note.classList.remove("show"); note.innerHTML=""; }
+  }
 }
 function renderWaterfall(q, sim){
   var el = $("waterfall"); if(!el) return;
@@ -1586,14 +1724,13 @@ function renderWaterfall(q, sim){
 }
 function renderFiling(sim){
   var el = $("filing-panel"); if(!el) return;
-  var b = BULLETIN[state.country][state.cat], c = model();
-  var pdMI = mi(state.year,state.month);
+  var f = filingInfo(), b = f.b;
+  var pdMI = f.pdMI;
   var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
-  var faMI = (b.fa==="C"||b.fa==="U") ? null : mi(b.fa[0],b.fa[1]);
-  var dffMI = (b.dff==="C"||b.dff==="U") ? null : mi(b.dff[0],b.dff[1]);
-  var faCurrent = b.fa==="C" || (faMI!==null && pdMI<faMI);
-  var eligible = b.dff==="C" || faCurrent || (dffMI!==null && pdMI<dffMI);
-  var borderline = !eligible && dffMI!==null && pdMI===dffMI;
+  var faMI = f.faMI, dffMI = f.dffMI;
+  var faCurrent = f.faCurrent;
+  var eligible = f.zone==="eligible" || f.zone==="current";
+  var borderline = f.zone==="borderline";
   var grid = '<div class="filing-grid">'
     + '<div class="stat"><div class="sv">'+MONTHS[state.month-1]+" "+state.year+'</div><div class="sl">Your priority date</div></div>'
     + '<div class="stat"><div class="sv">'+fmtCutoff(b.dff)+'</div><div class="sl">Dates for Filing, '+lineName()+' (Jan 2027)</div></div>'
@@ -1609,9 +1746,15 @@ function renderFiling(sim){
         + country().short+" sit at "+fmtDateArr(b.dff)+".";
   }
   if(state.status==="pending"){
+    var earlierWindow = state.exception && f.zone==="cannot";
     el.innerHTML = '<p class="filing-answer">You\'ve <span class="pct">already filed</span> — this door is behind you.</p>'
-      + '<p class="filing-body">Your I-485 is pending, so the filing chart no longer gates you; what remains is Final Action reaching '
-      + pdLabel+(faCurrent ? " — and it already has, so approval is processing, not queue."
+      + '<p class="filing-body">'
+      + (earlierWindow
+          ? 'You filed in an earlier window (or under another petition), so your I-485 stays pending even though your '+pdLabel
+            + ' priority date is now past the January 2027 Dates for Filing cutoff for '+lineName()+' ('+fmtDateArr(b.dff)
+            + ') — the chart retrogressed behind you, it doesn\'t un-file your case. What remains is Final Action reaching your date'
+          : 'Your I-485 is pending, so the filing chart no longer gates you; what remains is Final Action reaching '+pdLabel)
+      + (faCurrent ? " — and it already has, so approval is imminent: processing (adjudication, medicals, RFEs), not queue."
         : faMI!==null ? ", still <strong>"+pdGapText(pdMI-faMI)+"</strong> past the January 2027 Final Action date ("+fmtDateArr(b.fa)+")."
         : ".")
       + ' Keep EAD/Advance Parole renewals, medicals, and address updates current while you wait.</p>' + grid;
@@ -1619,9 +1762,12 @@ function renderFiling(sim){
   }
   if(eligible){
     el.innerHTML = '<p class="filing-answer">Yes — <span class="pct">you can file now</span>.</p>'
-      + '<p class="filing-body">Your '+pdLabel+' priority date is inside the January 2027 '
-      + (faCurrent ? "Final Action date" : "Dates for Filing cutoff ("+fmtDateArr(b.dff)+")")
-      + ' for '+lineName()+', and USCIS is accepting the Dates for Filing chart this month. Filing promptly matters: it lets you apply for a <strong>work permit (EAD) and travel permit (Advance Parole)</strong> while the I-485 pends, and a filed case is safer if dates retrogress. Confirm eligibility (status, admissibility, job offer) with an attorney — this panel only reads the charts.</p>' + grid;
+      + '<p class="filing-body">Your '+pdLabel+' priority date is '
+      + (faCurrent
+          ? 'already earlier than Final Action for '+lineName()+' — you are <strong>current</strong>, a visa number is available today, and approval is imminent once a filed case is processed (modeled ~8 months, roughly 6–12, of I-485 processing). This is <strong>file now vs already pending</strong>, not a queue wait.'
+          : 'earlier than the January 2027 Dates for Filing cutoff ('+fmtDateArr(b.dff)+') for '+lineName()
+            + ', and USCIS is accepting the Dates for Filing chart this month. It doesn\'t need to say “Current” — earlier than the cutoff is enough. Filing promptly matters: it lets you apply for a <strong>work permit (EAD) and travel permit (Advance Parole)</strong> while the I-485 pends, approval can follow within months once Final Action reaches you instead of trailing a late filing, and a filed case is safer if dates retrogress.')
+      + ' Confirm eligibility (status, admissibility, job offer) with an attorney — this panel only reads the charts.</p>' + grid;
     return;
   }
   if(borderline){
@@ -1651,7 +1797,8 @@ function renderFiling(sim){
     + '<p class="filing-body">January 2027 Dates for Filing for '+lineName()+' is <strong>'+fmtDateArr(b.dff)
     + '</strong>; your priority date is '+pdLabel+', and Final Action ('+fmtDateArr(b.fa)+') is '
     + pdGapText(pdMI-faMI)+' behind you. USCIS <strong>is</strong> using the Dates for Filing chart this month — the chart just hasn\'t reached you. '
-    + 'When it does, filing unlocks applications for a <strong>work permit (EAD) and travel permit (Advance Parole)</strong> while the I-485 pends — for many people that, not the green card itself, is the nearest life-changing milestone.'
+    + 'That\'s why step 4 above is set to <strong>not filed</strong>: until your date is earlier than the accepted cutoff, there is no I-485 to have pending in this line (the earlier-window exception aside). '
+    + 'When the chart reaches you, filing unlocks applications for a <strong>work permit (EAD) and travel permit (Advance Parole)</strong> while the I-485 pends — for many people that, not the green card itself, is the nearest life-changing milestone.'
     + switchNote + '</p>' + grid + windowHtml;
 }
 function renderModelAgree(trend, sim, alreadyCurrent, unavailable){
@@ -1678,6 +1825,7 @@ function render(){
   if(mSel) mSel.setAttribute("aria-invalid", state.month?"false":"true");
   if(ySel) ySel.setAttribute("aria-invalid", state.year?"false":"true");
   scenCopy();
+  if(pdValid) renderStatusUI(deriveStatus());
   if(!pdValid){
     $("hero-eyebrow").textContent = lineName()+" · priority date needed";
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
@@ -1691,6 +1839,7 @@ function render(){
     $("waterfall").innerHTML = "";
     $("niw-panel").innerHTML = "";
     var sw0=$("status-warn"); if(sw0) sw0.classList.remove("show");
+    var ex0=$("exception-row"); if(ex0) ex0.classList.remove("show");
     whatIfSummary = "";
     return;
   }
@@ -1720,7 +1869,7 @@ function render(){
   var scenSupplyNow = Math.round(c.supply*SCEN[state.scen].mult/100)*100;
   var isCustom = state.supply !== scenSupplyNow;
   $("hero-eyebrow").textContent = lineName()+" · priority date "+pdLabel+" · "+
-    (state.status==="pending" ? "I-485 pending" : "I-140 approved, not filed")+" · "+
+    statusLabel()+" · "+
     (state.model==="sim" ? (isCustom ? "Custom assumptions" : SCEN[state.scen].label) : MODELS[state.model].label+" model");
 
   var curveWrap = document.querySelector(".curve-wrap");
@@ -1753,8 +1902,8 @@ function render(){
       : "Your date precedes Jan 2027 Final Action ("+fmtDateArr(b.fa)+") for "+lineName();
     $("hero-sub").innerHTML = faText + ", so a visa number is available now — no forecast needed. " +
       (state.status==="pending"
-        ? "Approval = processing, not queue. Keep medical/documents current; answer RFEs promptly."
-        : "In the U.S. and eligible? File I-485 now; else consular processing. Don't wait — dates can retrogress; filed is safer.");
+        ? "Already pending and current — approval is imminent: processing, not queue. Keep medical/documents and EAD/Advance Parole current; answer RFEs promptly."
+        : "File now vs already pending: in the U.S. and eligible? File the I-485 now (approval then trails by processing, modeled ~8 months); else consular processing. Don't wait — dates can retrogress; a filed case is safer.");
     setMarkers("20% chance by","Now","Good luck: more visas, more exits ahead.",
                "50% chance by","Now","Coin flip — as likely earlier as later. This is the headline number.",
                "80% chance by","Now","Plan around this date.");
@@ -1827,7 +1976,6 @@ function render(){
     : "About <strong>"+fmt(total)+"</strong> ahead before dedup/unfiled — ~<strong>"+fmt(sim.effective)+"</strong> effective demand.";
 
   drawStand();
-  renderStatusWarn();
   renderWaterfall(q, sim);
   renderFiling(sim);
   syncUrl();
@@ -1891,8 +2039,7 @@ function render(){
     x.setAttribute("aria-pressed", x.dataset.country===state.country?"true":"false"); });
   document.querySelectorAll("#cat-seg button").forEach(function(x){
     x.setAttribute("aria-pressed", x.dataset.cat===state.cat?"true":"false"); });
-  document.querySelectorAll("#status-toggle button").forEach(function(x){
-    x.setAttribute("aria-pressed", x.dataset.status===state.status?"true":"false"); });
+  renderStatusUI(deriveStatus());
 
   $("country-seg").addEventListener("click", function(e){
     var btn=e.target.closest("button[data-country]"); if(!btn) return;
@@ -1907,9 +2054,17 @@ function render(){
     render();
   });
   $("status-toggle").addEventListener("click", function(e){
-    var btn=e.target.closest("button[data-status]"); if(!btn) return;
+    var btn=e.target.closest("button[data-status]"); if(!btn || btn.disabled) return;
     state.status=btn.dataset.status; /* addon intentionally kept: status must not move the median */
-    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
+    if(state.status==="notfiled") state.exception=false;
+    state.statusCoerced=false;
+    render(); /* renderStatusUI re-derives and repaints the toggle */
+  });
+  var exCheck=$("exception-check");
+  if(exCheck) exCheck.addEventListener("change", function(){
+    state.exception = !!this.checked;
+    state.status = state.exception ? "pending" : "notfiled";
+    state.statusCoerced = false;
     render();
   });
   mSel.addEventListener("change",function(){state.month=+this.value;render()});
@@ -2057,7 +2212,21 @@ function render(){
   if(!btn) return;
   btn.addEventListener("click", function(){
     var pd=MONTHS[state.month-1]+" "+state.year;
+    deriveStatus(); /* share text always carries the chart-legal status */
+    var f=filingInfo();
+    var statusLine = state.status==="pending"
+      ? (state.exception && f.zone==="cannot"
+          ? "I-485 pending (filed in an earlier window; chart has since retrogressed behind my date)"
+          : "I-485 pending")
+      : f.zone==="cannot"
+        ? "I-485 not filed yet — my date hasn't reached the Jan 2027 filing chart ("+fmtCutoff(f.cutoff)+" for "+lineName()+"), so I can't file in this line yet"
+        : f.zone==="current"
+          ? "Current now, I-485 not filed yet"
+          : f.zone==="borderline"
+            ? "I-485 not filed yet — my priority month is the filing-chart month ("+fmtCutoff(f.cutoff)+"), so my exact day decides whether I can file now"
+            : "Eligible to file (inside the Jan 2027 filing chart), I-485 not filed yet";
     var text="My green card forecast — "+lineName()+", priority date "+pd+"\n"
+      +statusLine+"\n"
       +(lastResult?lastResult.text:"")+"\n"
       +(whatIfSummary?whatIfSummary+"\n":"")
       +"Estimate from public data, not legal advice. This link opens on my forecast — change the inputs to check yours: https://haribits150.github.io/currentby/?"+paramString();
