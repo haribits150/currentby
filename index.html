@@ -148,15 +148,6 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .stand-lab span{color:var(--muted)}
 @media(max-width:560px){.stand-lab{font-size:11px}.stand-lab b{font-size:12px}}
 
-/* scenario preset chips above the supply slider */
-.scen-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.scen-chip{flex:1 1 160px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .18s;font-size:14px}
-.scen-chip:hover{border-color:var(--green-mid)}
-.scen-chip[aria-pressed="true"]{border-color:var(--green2);background:var(--green-soft)}
-.scen-chip .sc-title{font-weight:700}
-.scen-chip .sc-date{color:var(--muted);margin-left:8px;white-space:nowrap}
-.scen-chip .sc-date b{color:var(--green)}
-.scen-desc{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0 0}
 .queue-details{margin-top:16px;border-top:1px solid #eef2ee;padding-top:10px}
 .queue-details summary,.wi-need summary,.issued-details summary,.i140-details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--green);padding:6px 0;min-height:40px}
 .queue-sub{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0 12px}
@@ -169,39 +160,11 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .i140-details .i140-row{margin:10px 0 0}
 .issued-details{margin-top:18px}
 .issued-details .issued-table{margin-top:10px}
-/* graph full-width, sliders in a three-column row directly beneath it */
+/* probability curve, full width under the markers */
 .graph-panel{margin-top:24px}
 .graph-panel .curve-wrap{margin-top:0;background:#fbfcfb;border:1px solid var(--line);
   border-radius:16px;padding:22px 22px 10px}
 @media(max-width:600px){.graph-panel .curve-wrap{padding:16px 12px 6px}}
-.assump-panel{background:#fbfcfb;border:1px solid var(--line);border-radius:16px;
-  padding:24px 26px 12px;margin-top:16px}
-@media(max-width:600px){.assump-panel{padding:20px 18px 8px}}
-.assump-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.15fr);
-  gap:14px 32px;align-items:center}
-@media(max-width:760px){.assump-head{grid-template-columns:1fr}}
-.assump-panel h3{margin:0 0 5px;font-size:16.5px;letter-spacing:-.01em}
-.assump-intro{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0;max-width:38ch}
-.assump-result{background:var(--green-soft);border:1px solid var(--green-mid);
-  border-radius:12px;padding:14px 18px;margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
-.slider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:14px}
-@media(max-width:820px){.slider-grid{grid-template-columns:1fr}}
-.slider-row{display:flex;flex-direction:column;padding:20px 0 12px;border-top:1px solid #e6ede7}
-.slider-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.slider-row label{font-size:14.5px;font-weight:600;line-height:1.4}
-.slider-row output{font-weight:800;font-size:17px;color:var(--green);text-align:right;white-space:nowrap;letter-spacing:-.01em}
-.slider-row .hint{flex:1;font-size:13px;color:var(--muted);line-height:1.6;margin:7px 0 0}
-.slider-row input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;
-  margin:8px 0 0;background:transparent;cursor:pointer;accent-color:var(--green2)}
-.slider-row input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#dce8de}
-.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-  width:26px;height:26px;border-radius:50%;background:var(--green2);border:3px solid #fff;
-  box-shadow:0 1px 5px rgba(19,32,25,.3);margin-top:-10px}
-.slider-row input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#dce8de}
-.slider-row input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
-  background:var(--green2);border:3px solid #fff;box-shadow:0 1px 5px rgba(19,32,25,.3)}
-.assump-result b{color:var(--green)}
-.assump-result .delta{color:var(--muted)}
 
 /* what-if category race */
 .whatif-verdict{background:var(--green-soft);border:1px solid var(--green-mid);border-radius:14px;
@@ -483,48 +446,6 @@ footer strong{color:var(--muted)}
     </div>
     <div class="graph-panel">
     <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 360" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg></div>
-    <aside class="assump-panel" aria-label="Forecast assumptions">
-      <div class="assump-head">
-        <div>
-          <h3>Your own assumptions</h3>
-          <p class="assump-intro">Optional exploration — defaults above are the answer. Drag and the curve redraws instantly. <a href="#how" data-view-link="how">How it works</a></p>
-        </div>
-        <p class="assump-result" id="assump-result" role="status" aria-live="polite"></p>
-      </div>
-      <p class="lever-label" style="margin-top:18px">Supply scenario <span>— presets for the supply slider. The 20/50/80 band is luck within one supply regime; these chips switch the regime itself.</span></p>
-      <div class="scen-chips" id="scen-chips" role="group" aria-label="Supply scenario presets">
-        <button type="button" class="scen-chip" data-scen="heavy" aria-pressed="false"><span class="sc-title" id="scen-heavy-title">Heavy spillover</span><span class="sc-date">50% by <b data-scen-date="heavy">—</b></span></button>
-        <button type="button" class="scen-chip" data-scen="base" aria-pressed="true"><span class="sc-title">Base case</span><span class="sc-date">50% by <b data-scen-date="base">—</b></span></button>
-        <button type="button" class="scen-chip" data-scen="retro" aria-pressed="false"><span class="sc-title">Retrogression</span><span class="sc-date">50% by <b data-scen-date="retro">—</b></span></button>
-      </div>
-      <p class="scen-desc" id="scen-desc"></p>
-      <div class="slider-grid">
-      <div class="slider-row">
-        <div class="slider-top">
-          <label for="sl-supply">Green cards / year</label>
-          <output id="out-supply" for="sl-supply"></output>
-        </div>
-        <p class="hint" id="hint-supply"></p>
-        <input type="range" id="sl-supply" min="1500" max="16000" step="100">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top">
-          <label for="sl-attr">Queue exits per year</label>
-          <output id="out-attr" for="sl-attr"></output>
-        </div>
-        <p class="hint">Ahead of you, leave without a card. Floor ≈6%/yr measured (India EB-2/3). <a href="#data" data-view-link="data">Receipts</a></p>
-        <input type="range" id="sl-attr" min="0" max="10" step="0.5">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top">
-          <label for="sl-addon">Unlisted people ahead</label>
-          <output id="out-addon" for="sl-addon"></output>
-        </div>
-        <p class="hint" id="hint-addon"></p>
-        <input type="range" id="sl-addon" min="0" max="80" step="2">
-      </div>
-      </div>
-    </aside>
     </div>
     <div class="waterfall" id="waterfall" aria-label="How the demand ahead of you is built"></div>
     <p class="source-line"><a href="#data" data-view-link="data">Sources &amp; receipts →</a></p>
@@ -592,7 +513,7 @@ footer strong{color:var(--muted)}
       <div class="exp"><h3>Supply math</h3>
         <p>People ahead ÷ cards/year, no luck. <strong>Best for:</strong> bounds. <strong>Assumes steady supply — never true.</strong></p></div>
     </div>
-    <p class="plain" style="margin-top:16px"><strong>Why do models usually agree?</strong> Cousins, not independent witnesses: same queue count, same cards/year estimate. Supply math = simulation minus luck; trend speed was caused by that same supply/queue. Agreement = robust to method, not proof the shared estimate is right. The scenario chips spread wider — that spread is the honest uncertainty.</p>
+    <p class="plain" style="margin-top:16px"><strong>Why do models usually agree?</strong> Cousins, not independent witnesses: same queue count, same cards/year estimate. Supply math = simulation minus luck; trend speed was caused by that same supply/queue. Agreement = robust to method, not proof the shared estimate is right. The honest uncertainty is the 20–80% band, which samples that shared supply estimate with wide year-to-year swings.</p>
   </section>
 
   <!-- PLAIN-LANGUAGE DEFINITIONS -->
@@ -693,7 +614,7 @@ footer strong{color:var(--muted)}
       <span><span class="hatch"></span>FY2025 est. ≈3,000–4,000 estimated — Table V pending (whisker = range)</span>
       <span><span class="dash"></span>≈2,800/yr statutory base share (7% per-country cap) — everything above it is spillover</span>
     </div>
-    <p class="issued-insight"><strong>Two regimes, almost no middle.</strong> In 8 of the 15 published years India EB-2 got <span id="issued-floor-range">2,599–7,235</span>; in the other 7 it got <span id="issued-spill-range">17,193–59,431</span> — no year landed in between. FY2021–FY2022 alone account for <span id="issued-share">39%</span> of the 15-year published total (<span id="issued-total">223,945</span>, FY2025 estimate excluded), when pandemic-era unused family visas spilled into employment categories. The two most recent published years are back near the floor (FY2023: 4,301 · FY2024: 3,916), and the FY2025 estimate (≈3,000–4,000) is another near-floor year. That swing — not the queue count — is the forecast's biggest uncertainty, and why the supply slider on the Forecast view matters.</p>
+    <p class="issued-insight"><strong>Two regimes, almost no middle.</strong> In 8 of the 15 published years India EB-2 got <span id="issued-floor-range">2,599–7,235</span>; in the other 7 it got <span id="issued-spill-range">17,193–59,431</span> — no year landed in between. FY2021–FY2022 alone account for <span id="issued-share">39%</span> of the 15-year published total (<span id="issued-total">223,945</span>, FY2025 estimate excluded), when pandemic-era unused family visas spilled into employment categories. The two most recent published years are back near the floor (FY2023: 4,301 · FY2024: 3,916), and the FY2025 estimate (≈3,000–4,000) is another near-floor year. That swing — not the queue count — is the forecast's biggest uncertainty, and why the forecast samples supply with wide swings instead of assuming one steady number.</p>
     <details class="issued-details"><summary>Exact numbers by fiscal year ▸</summary>
       <div class="issued-table" id="issued-table" aria-label="Exact EB-2 India numbers by fiscal year"></div>
     </details>
@@ -735,12 +656,12 @@ footer strong{color:var(--muted)}
       </tr>
       <tr>
         <td><span class="rv">Visa supply &amp; spillover</span> <span class="tag est">Estimated</span><br>
-          <span class="rs">Each of EB-1/EB-2/EB-3 gets 28.6% of ~140,000 employment-based visas a year (~40,000 per category, more when unused family numbers spill over); the 7% per-country cap leaves oversubscribed India/China a small base share, dependent on spillover (see the spillover definition in How it works). Other lines are modeled from their share of the pool relative to their queues. Your line's modeled median is on the slider; supply is the biggest uncertainty, hence the curve.</span></td>
+          <span class="rs">Each of EB-1/EB-2/EB-3 gets 28.6% of ~140,000 employment-based visas a year (~40,000 per category, more when unused family numbers spill over); the 7% per-country cap leaves oversubscribed India/China a small base share, dependent on spillover (see the spillover definition in How it works). Other lines are modeled from their share of the pool relative to their queues. Your line's modeled median supply, queue-exit rate, and unlisted addon are stated as static assumptions in the demand waterfall on the Forecast view; supply is the biggest uncertainty, hence the curve.</span></td>
         <td><span class="rs">INA §§201–203 allocation structure; USCIS summarizes the ~140,000/year employment-based total on its <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers" target="_blank" rel="noopener">Permanent Workers page</a>. The real number varies by year, so the simulation samples it instead of assuming it stays constant.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Demand bridge: unfiled rate, unlisted addon, dedup</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">The waterfall reconciles exactly: filed + unfiled + addon − dedup = effective demand. <strong>Unfiled rate:</strong> past the inventory horizon (Jan 2015 for EB-2/EB-3 India, Jun 2024 for EB-1 India), demand extrapolates at a per-month rate near the filed pace of the last fully observed priority-date year, dependents included — India: EB-1 ≈950/month, EB-2 ≈1,650/month, EB-3 ≈1,150/month (other lines show in their waterfall). An extrapolation, not a count: no public file breaks the unfiled pool down by priority month. <strong>Unlisted addon, +12% of filed:</strong> consular-processing cases (inventory is adjustment-only), eligible-but-unfiled, late filers — <em>not</em> dependents (filed family is already counted), and identical whether or not you have filed. <strong>Dedup:</strong> EB-2/EB-3 double-sitting removed via overlap factor (EB-2 India 0.86, EB-3 India 0.91, EB-1 0.985). All three are <strong>sampled with noise</strong> every run; the addon is yours on the slider.</span></td>
+          <span class="rs">The waterfall reconciles exactly: filed + unfiled + addon − dedup = effective demand. <strong>Unfiled rate:</strong> past the inventory horizon (Jan 2015 for EB-2/EB-3 India, Jun 2024 for EB-1 India), demand extrapolates at a per-month rate near the filed pace of the last fully observed priority-date year, dependents included — India: EB-1 ≈950/month, EB-2 ≈1,650/month, EB-3 ≈1,150/month (other lines show in their waterfall). An extrapolation, not a count: no public file breaks the unfiled pool down by priority month. <strong>Unlisted addon, +12% of filed:</strong> consular-processing cases (inventory is adjustment-only), eligible-but-unfiled, late filers — <em>not</em> dependents (filed family is already counted), and identical whether or not you have filed. <strong>Dedup:</strong> EB-2/EB-3 double-sitting removed via overlap factor (EB-2 India 0.86, EB-3 India 0.91, EB-1 0.985). All three are <strong>sampled with noise</strong> every run around those fixed central values.</span></td>
         <td><span class="rs">No public file counts these directly — hence Modeled labels and separate waterfall lines. Past the filing horizon most demand is this modeled part and the hero flags it (“mostly estimated — rougher forecast”).</span></td>
       </tr>
       <tr>
@@ -766,7 +687,7 @@ footer strong{color:var(--muted)}
       <tr>
         <td><span class="rv">EB-2 India green cards issued per year</span> <span class="tag pub">Published</span> <span class="tag est">FY2025 Estimated</span><br>
           <span class="rs">FY2025 estimate: FY2025 EB limit 150,037 × 28.6% EB-2 share × 7% India ≈ 3,004 floor, shown as ≈3,000–4,000 allowing Rest-of-World leftovers; Table V pending. Exact published years are in the chart/table above; this receipt is method only. Consular issuances + adjustments of status, dependents included — people, not workers. The ≈2,800/yr reference is the statutory base (7% × 28.6% × 140,000 = 2,803); issuance above it is spillover, and a year can undershoot when processing capacity binds. Caveats sit at the graph.</span></td>
-        <td><span class="rs">U.S. Dept. of State, <em>Report of the Visa Office</em>, Table V (Part 2), FY2010–FY2024, via the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">visa statistics pages</a>; spot-checked Dec 28, 2026 against FY2016/FY2022/FY2023/FY2024 tables. History informs the supply scenarios; not itself a forecast input series.</span></td>
+        <td><span class="rs">U.S. Dept. of State, <em>Report of the Visa Office</em>, Table V (Part 2), FY2010–FY2024, via the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">visa statistics pages</a>; spot-checked Dec 28, 2026 against FY2016/FY2022/FY2023/FY2024 tables. History informs the modeled supply level and its sampled swings; not itself a forecast input series.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Accuracy scorecard</span> <span class="tag mod">Modeled</span><br>
@@ -856,14 +777,16 @@ var MODELS = {
   trend:{label:"Bulletin trend"},
   supply:{label:"Supply math"}
 };
-var SCEN = {heavy:{mult:1.55,label:"Heavy spillover"}, base:{mult:1,label:"Base case"}, retro:{mult:0.58,label:"Retrogression"}};
+/* Supply-math bounds only: generous / retrogression supply levels as
+   multiples of the line's modeled median supply. Not user-selectable. */
+var SUPPLY_BOUNDS = {generous:1.55, retro:0.58};
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var START = 2027*12 + 0; /* Jan 2027, month index */
 
 var lastResult = null;
-var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, status:"pending", scen:"base",
-             supply:null, attr:null, addon:null, exception:false, statusCoerced:false};
+var state = {country:"IN", cat:"EB2", model:"sim", month:1, year:2015, status:"pending",
+             exception:false, statusCoerced:false};
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id)}
@@ -1050,15 +973,16 @@ function trendCalc(){
 }
 function supplyBounds(effective){
   /* deterministic: same queue, three supply levels, queue exits at the
-     slider rate, no luck. Returns months from Jan 2027. */
+     modeled rate, no luck. Returns months from Jan 2027. */
+  var d = defaults();
   function clear(supply){
-    var q = effective, m = 0, attr = state.attr/100;
+    var q = effective, m = 0, attr = d.attr/100;
     while(q > 0 && m < 600){ q = q*(1-attr/12) - supply/12; m++; }
     return m;
   }
-  return {earliest:clear(state.supply*SCEN.heavy.mult),
-          mid:clear(state.supply),
-          latest:clear(state.supply*SCEN.retro.mult)};
+  return {earliest:clear(d.supply*SUPPLY_BOUNDS.generous),
+          mid:clear(d.supply),
+          latest:clear(d.supply*SUPPLY_BOUNDS.retro)};
 }
 function modelExplain(trend, bounds){
   var el = $("model-explain");
@@ -1198,10 +1122,13 @@ function drawStand(){
   $("stand-sub").innerHTML = src;
 }
 
+/* Baked-in assumptions for the selected line — the forecast always runs
+   on these modeled central values (sampled with noise inside simulate).
+   There are no user-adjustable assumption controls. */
 function defaults(){
   var c = model();
   return {
-    supply: Math.round(c.supply * SCEN[state.scen].mult/100)*100,
+    supply: c.supply,
     attr: c.attr,
     /* Same addon filed or not: the unlisted people ahead of you don't
        change because you filed. Your own household is one case, not 26%. */
@@ -1209,32 +1136,10 @@ function defaults(){
   };
 }
 
-function scenCopy(){
-  var over = country().oversub, name = country().short;
-  $("scen-heavy-title").textContent = over ? "Heavy spillover" : "Generous supply";
-  SCEN.heavy.label = over ? "Heavy spillover" : "Generous supply";
-  var c = model();
-  var custom = state.supply!==null &&
-    state.supply !== Math.round(c.supply*SCEN[state.scen].mult/100)*100;
-  var desc;
-  if(custom) desc = "Custom supply — tap a chip to return to a preset regime.";
-  else if(state.scen==="heavy") desc = over
-    ? "Heavy spillover: other countries underuse visas; large spillover flows to "+name+" yearly. Line moves much faster."
-    : "Generous supply: large pool (e.g. unused family numbers spill over), moderate demand. Front moves much faster.";
-  else if(state.scen==="retro") desc = over
-    ? "Retrogression: demand surges, spillover dries up, front stalls or moves backward — as the Jan bulletin warns."
-    : "Retrogression: demand surges, pool shrinks, front stalls or moves backward — as the Jan bulletin warns.";
-  else desc = over
-    ? "Base case: moderate spillover over "+name+"'s base share — the headline answer."
-    : "Base case: supply near recent pace — the headline answer.";
-  $("scen-desc").textContent = desc;
-}
-
 /* ---------- what-if: category race ----------
    Same country + priority date in EB-1/EB-2/EB-3 (priority date generally
    retained across those categories, 8 CFR 204.5(e)), each simulated at base
-   assumptions so the comparison is apples-to-apples; the sliders above apply
-   only to the headline forecast. Switching also takes petition time, but it
+   assumptions so the comparison is apples-to-apples with the headline. Switching also takes petition time, but it
    can run while you wait, so the usable date is max(queue date, petition
    lag) — the lag only binds when the other queue is already past your date.
    EB-5 is a different queue: no priority-date porting, a new date on filing,
@@ -1368,7 +1273,7 @@ function renderWhatIf(){
   sub.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date, priced in every line for <strong>"
     + country().label + "</strong> — EB-1/EB-2/EB-3 generally let you <strong>keep that date</strong> when you switch; "
     + "<strong>EB-5 does not</strong> (new queue, new date, capital instead). Base assumptions for every line, so it's "
-    + "apples-to-apples; the sliders above move only the headline forecast. Median = 50% chance by that date. "
+    + "apples-to-apples. Median = 50% chance by that date. "
     + "EB-1/EB-2/EB-3 medians are <strong>priority date current</strong> — approval trails by I-485 processing, modeled <strong>~8 months (roughly 6–12)</strong> if you file when current, less if already pending; each card gives its median approval date. The EB-5 median is <strong>conditional residence</strong> itself.";
   var data = computeWhatIf(), rows = data.rows, ranked = data.ranked;
   var cur = rows.filter(function(r){ return r.cat===state.cat; })[0];
@@ -1593,7 +1498,7 @@ function renderStatusUI(f){
 }
 function renderWaterfall(q, sim){
   var el = $("waterfall"); if(!el) return;
-  var c = model(), br = sim.bridge;
+  var c = model(), d = defaults(), br = sim.bridge;
   var horizonLabel = MONTHS[c.horizon[1]-1]+" "+c.horizon[0];
   var estShare = br.subtotal>0 ? Math.round(100*(br.unfiled+br.addonAmt)/br.subtotal) : 0;
   function row(lab, why, num, cls){
@@ -1618,7 +1523,7 @@ function renderWaterfall(q, sim){
           "Removes double-counting: many people sit in both the EB-2 and EB-3 queues after a downgrade or upgrade (overlap factor "+br.overlap+" for this line).",
           "−"+fmt(br.dedup))
     + row("<strong>Effective demand ahead of you</strong>",
-          "What the simulation actually clears, at "+fmt(state.supply)+" visas/year with "+state.attr+"%/year queue exits.",
+          "What the simulation actually clears, at "+fmt(d.supply)+" visas/year with "+d.attr+"%/year queue exits and +"+d.addon+"% unlisted demand — this line's modeled assumptions, sampled with noise each run.",
           fmt(sim.effective), "total")
     + '<details class="queue-details"><summary>See the queue by year ▸</summary>'
     + '<p class="queue-sub" id="queue-sub"></p>'
@@ -1694,8 +1599,9 @@ function renderFiling(sim){
   var lead = (dffMI + (b.dff[2]-1)/30) - (faMI + (b.fa[2]-1)/30);
   var targetMI = pdMI - Math.round(lead);
   var tq = queueAhead(state.country, state.cat, Math.floor(targetMI/12), targetMI%12+1);
-  var fsim = simulate(state.country, state.cat, tq, state.supply, state.attr, state.addon,
-    [state.cat,state.year,state.month,0,"pending"].join("|")+"|filing|"+state.supply+"|"+state.attr+"|"+state.addon);
+  var d = defaults();
+  var fsim = simulate(state.country, state.cat, tq, d.supply, d.attr, d.addon,
+    [state.cat,state.year,state.month,0,"pending"].join("|")+"|filing|"+d.supply+"|"+d.attr+"|"+d.addon);
   var windowHtml = '<p class="filing-window"><strong>Estimated filing window: '
     + fmtMI(START+fsim.p20)+" – "+fmtMI(START+fsim.p80)+'</strong> (median '+fmtMI(START+fsim.p50)
     + ') <span class="tag est">Estimated</span><br>Method: Dates for Filing currently leads Final Action by about '
@@ -1740,12 +1646,10 @@ function render(){
   if(err) err.classList.toggle("show", !pdValid);
   if(mSel) mSel.setAttribute("aria-invalid", state.month?"false":"true");
   if(ySel) ySel.setAttribute("aria-invalid", state.year?"false":"true");
-  scenCopy();
   if(pdValid) renderStatusUI(deriveStatus());
   if(!pdValid){
     $("hero-eyebrow").textContent = lineName()+" · priority date needed";
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
-    var ar0=$("assump-result"); if(ar0) ar0.textContent = "Pick month + year above, then drag sliders.";
     $("hero-sub").innerHTML = "Priority date = your place in line; forecast needs it. Pick <strong>month + year</strong> above.";
     $("whatif-sub").textContent = "Pick your priority-date month + year above and every line gets priced against your current one.";
     $("whatif-verdict").textContent = "No priority date, no race.";
@@ -1760,17 +1664,14 @@ function render(){
     return;
   }
   var c = model(), d = defaults();
-  if(state.supply===null) state.supply = d.supply;
-  if(state.attr===null) state.attr = d.attr;
-  if(state.addon===null) state.addon = d.addon;
 
   var q = queueAhead(state.country, state.cat, state.year, state.month);
   /* Seed deliberately excludes filing status: toggling filed/not-filed must
      not move the median — same queue, same draws. "pending" constant keeps
      the long-standing default-persona numbers unchanged. */
   var seedBase = [state.cat,state.year,state.month,0,"pending"].join("|");
-  var sim = simulate(state.country, state.cat, q, state.supply, state.attr, state.addon,
-                     seedBase+"|"+state.supply+"|"+state.attr+"|"+state.addon);
+  var sim = simulate(state.country, state.cat, q, d.supply, d.attr, d.addon,
+                     seedBase+"|"+d.supply+"|"+d.attr+"|"+d.addon);
   var b = BULLETIN[state.country][state.cat];
   var unavailable = b.fa==="U";
   var pdMI = mi(state.year,state.month);
@@ -1779,14 +1680,9 @@ function render(){
     ? " Your priority month matches the Final Action month — your exact day decides whether you're already current; check the bulletin." : "";
 
   var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
-  /* A supply level that matches no scenario card is a custom assumption:
-     say so in the eyebrow and un-press the scenario cards, so moving the
-     slider visibly changes state instead of leaving "Base case" lit. */
-  var scenSupplyNow = Math.round(c.supply*SCEN[state.scen].mult/100)*100;
-  var isCustom = state.supply !== scenSupplyNow;
   $("hero-eyebrow").textContent = lineName()+" · priority date "+pdLabel+" · "+
-    statusLabel()+" · "+
-    (state.model==="sim" ? (isCustom ? "Custom assumptions" : SCEN[state.scen].label) : MODELS[state.model].label+" model");
+    statusLabel()+
+    (state.model==="sim" ? "" : " · "+MODELS[state.model].label+" model");
 
   var curveWrap = document.querySelector(".curve-wrap");
   function setCurveVisible(v){
@@ -1847,10 +1743,10 @@ function render(){
     drawCurve(sim, {type:"trend", months:trend.months});
   } else if(state.model==="supply"){
     $("hero-answer").innerHTML = 'Between <span class="pct">'+fmtMI(START+bounds.earliest)+'</span> and '+fmtMI(START+bounds.latest);
-    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead, exits "+state.attr+"%/yr. Generous ("+fmt(state.supply*SCEN.heavy.mult)+"/yr): <strong>"+fmtMI(START+bounds.earliest)+"</strong>. Retrogression ("+fmt(state.supply*SCEN.retro.mult)+"/yr): <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue bar). Real supply jumps within — simulation accounts for that." + cutoffNote + converterNote;
-    setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(state.supply*SCEN.heavy.mult)+"/yr, every year.",
-               "At base supply",fmtMI(START+bounds.mid),fmt(state.supply)+"/yr, every year.",
-               "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(state.supply*SCEN.retro.mult)+"/yr, every year.");
+    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead, exits "+d.attr+"%/yr. Generous ("+fmt(d.supply*SUPPLY_BOUNDS.generous)+"/yr): <strong>"+fmtMI(START+bounds.earliest)+"</strong>. Retrogression ("+fmt(d.supply*SUPPLY_BOUNDS.retro)+"/yr): <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue bar). Real supply jumps within — simulation accounts for that." + cutoffNote + converterNote;
+    setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(d.supply*SUPPLY_BOUNDS.generous)+"/yr, every year.",
+               "At base supply",fmtMI(START+bounds.mid),fmt(d.supply)+"/yr, every year.",
+               "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(d.supply*SUPPLY_BOUNDS.retro)+"/yr, every year.");
     setCurveVisible(true);
     drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
   } else {
@@ -1876,7 +1772,7 @@ function render(){
   var we=$("worked-example");
   if(we) we.innerHTML = (alreadyCurrent || unavailable)
     ? "No simulation needed — Jan 2027 bulletin already answers it. Simulation matters with a cutoff + queue; pick such a line to see it."
-    : "Your numbers: <strong>"+fmt(q.filed)+" filed applications</strong> ahead of "+pdLabel+" in "+lineName()+". At ~<strong>"+fmt(state.supply)+" cards/year</strong> and "+state.attr+"% yearly queue exits, division gives one rough answer — but years vary. So we replay the line <strong>3,000 times</strong> with different luck; how often your turn came by each date = the curve.";
+    : "Your numbers: <strong>"+fmt(q.filed)+" filed applications</strong> ahead of "+pdLabel+" in "+lineName()+". At ~<strong>"+fmt(d.supply)+" cards/year</strong> and "+d.attr+"% yearly queue exits, division gives one rough answer — but years vary. So we replay the line <strong>3,000 times</strong> with different luck; how often your turn came by each date = the curve.";
 
   renderWaterfall(q, sim);
   drawQueue(q);
@@ -1890,48 +1786,6 @@ function render(){
   renderFiling(sim);
   drawStand();
   syncUrl();
-
-  ["heavy","base","retro"].forEach(function(k){
-    var scenSupply = Math.round(c.supply*SCEN[k].mult/100)*100;
-    var s2 = simulate(state.country, state.cat, q, scenSupply, state.attr, state.addon,
-                      seedBase+"|"+scenSupply+"|"+state.attr+"|"+state.addon);
-    document.querySelector('[data-scen-date="'+k+'"]').textContent =
-      unavailable ? "—" : (alreadyCurrent ? "Now" : fmtMI(START+s2.p50));
-    var card = document.querySelector('button[data-scen="'+k+'"]');
-    if(card) card.setAttribute("aria-pressed", (k===state.scen && !isCustom) ? "true" : "false");
-  });
-
-  /* Live readout inside the assumptions panel: the effect of the sliders,
-     visible right where the hand is, with the shift vs default assumptions. */
-  var ar = $("assump-result");
-  if(ar){
-    if(unavailable){
-      ar.innerHTML = "No numbers issued this month — assumptions can't move a nonexistent date.";
-    } else if(alreadyCurrent){
-      ar.innerHTML = "<b>Current now</b> — no assumptions needed.";
-    } else {
-      var baseSim = simulate(state.country, state.cat, q, c.supply, c.attr, d.addon,
-                             seedBase+"|"+c.supply+"|"+c.attr+"|"+d.addon);
-      var delta = sim.p50 - baseSim.p50;
-      var deltaText = delta===0
-        ? " <span class=\"delta\">(default assumptions)</span>"
-        : " <span class=\"delta\">("+Math.abs(delta)+" mo "+(delta<0?"earlier":"later")+" than default, "+fmtMI(START+baseSim.p50)+")</span>";
-      ar.innerHTML = "With your assumptions: <b>50% by "+fmtMI(START+sim.p50)+"</b>"+deltaText
-        +" · 20% by "+fmtMI(START+sim.p20)+" · 80% by "+fmtMI(START+sim.p80)+".";
-    }
-  }
-
-  var slS=$("sl-supply"), slA=$("sl-attr"), slD=$("sl-addon");
-  slS.min = Math.min(1500, Math.max(100, Math.floor(c.supply*0.35/100)*100));
-  slS.max = Math.max(16000, Math.ceil(c.supply*1.9/100)*100);
-  slS.value=state.supply; slA.value=state.attr; slD.value=state.addon;
-  $("out-supply").textContent = fmt(state.supply)+" / yr";
-  $("out-attr").textContent = state.attr+"% / yr";
-  $("out-addon").textContent = "+"+state.addon+"%";
-  $("hint-supply").innerHTML = country().oversub
-    ? "Base share + spillover. Base "+fmt(c.supply)+" · heavy "+fmt(c.supply*SCEN.heavy.mult)+" · retro "+fmt(c.supply*SCEN.retro.mult)+" /yr."
-    : "From ~40,000/yr "+CAT_LABEL[state.cat]+" pool, shared. Base "+fmt(c.supply)+" · generous "+fmt(c.supply*SCEN.heavy.mult)+" · retro "+fmt(c.supply*SCEN.retro.mult)+" /yr.";
-  $("hint-addon").innerHTML = "Consular + eligible-but-unfiled people ahead USCIS can't see — <strong>same +12% default whether you've filed or not</strong>; the queue ahead doesn't change because you joined it. Not a dependents add-on: filed family is already counted.";
 
   renderWhatIf();
 }
@@ -1954,19 +1808,19 @@ function render(){
 
   $("country-seg").addEventListener("click", function(e){
     var btn=e.target.closest("button[data-country]"); if(!btn) return;
-    state.country=btn.dataset.country; state.supply=null; state.attr=null; state.addon=null;
+    state.country=btn.dataset.country;
     this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
     render();
   });
   $("cat-seg").addEventListener("click", function(e){
     var btn=e.target.closest("button[data-cat]"); if(!btn) return;
-    state.cat=btn.dataset.cat; state.supply=null; state.attr=null; state.addon=null;
+    state.cat=btn.dataset.cat;
     this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
     render();
   });
   $("status-toggle").addEventListener("click", function(e){
     var btn=e.target.closest("button[data-status]"); if(!btn || btn.disabled) return;
-    state.status=btn.dataset.status; /* addon intentionally kept: status must not move the median */
+    state.status=btn.dataset.status; /* status must not move the median */
     if(state.status==="notfiled") state.exception=false;
     state.statusCoerced=false;
     render(); /* renderStatusUI re-derives and repaints the toggle */
@@ -1989,33 +1843,6 @@ function render(){
     var cw=document.querySelector(".curve-wrap");
     cw.classList.remove("switching"); void cw.offsetWidth; cw.classList.add("switching");
   });
-  $("scen-chips").addEventListener("click", function(e){
-    var btn=e.target.closest("button[data-scen]"); if(!btn) return;
-    state.scen=btn.dataset.scen; state.supply=null;
-    if(state.model==="trend"){ state.model="sim";
-      document.querySelectorAll("#model-tabs button").forEach(function(x){x.setAttribute("aria-selected", x.dataset.model==="sim"?"true":"false")}); }
-    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed", x===btn?"true":"false")});
-    render();
-  });
-  /* Assumption sliders: update the value label synchronously, coalesce the
-     5-simulation redraw to one per animation frame so dragging stays smooth,
-     and switch off the trend model — it ignores these assumptions, which
-     made the sliders look dead. (Same rule the scenario cards already use.) */
-  var renderQueued = false;
-  function queueRender(){
-    if(renderQueued) return;
-    renderQueued = true;
-    requestAnimationFrame(function(){ renderQueued = false; render(); });
-  }
-  function sliderMoved(){
-    if(state.model==="trend"){ state.model="sim";
-      document.querySelectorAll("#model-tabs button").forEach(function(x){x.setAttribute("aria-selected", x.dataset.model==="sim"?"true":"false")}); }
-    queueRender();
-  }
-  $("sl-supply").addEventListener("input",function(){state.supply=+this.value;$("out-supply").textContent=fmt(state.supply)+" / yr";sliderMoved()});
-  $("sl-attr").addEventListener("input",function(){state.attr=+this.value;$("out-attr").textContent=state.attr+"% / yr";sliderMoved()});
-  $("sl-addon").addEventListener("input",function(){state.addon=+this.value;$("out-addon").textContent="+"+state.addon+"%";sliderMoved()});
-
   /* The curve is drawn at the panel's pixel width; redraw it (debounced)
      when a resize or rotation changes that width materially. */
   /* I-140 graph scale toggle: absolute widths vs 100% share bars */
