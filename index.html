@@ -342,6 +342,35 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .exception-row input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--green2);cursor:pointer}
 .exception-row b{display:block;font-size:15px;margin-bottom:3px}
 .exception-row span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+/* forecast archive / queue anatomy / spillover tracker */
+.honesty-box{background:var(--blue-soft);border:1px solid #c3d4ef;border-radius:12px;
+  padding:14px 18px;font-size:14.5px;line-height:1.65;margin:0 0 14px}
+.honesty-box strong{color:var(--blue)}
+.card-note{font-size:13.5px;color:var(--muted);line-height:1.65;margin:12px 0 0}
+.card-note strong{color:var(--ink)}
+.archive-details{margin-top:6px}
+.archive-details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--green);padding:6px 0;min-height:40px}
+.data-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+.data-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:580px}
+.data-table th{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
+  text-align:right;padding:10px;white-space:nowrap;background:#fbfcfb}
+.data-table th:first-child{text-align:left}
+.data-table td{padding:8px 10px;border-top:1px solid #eef2ee;text-align:right;white-space:nowrap;vertical-align:top}
+.data-table td:first-child{text-align:left}
+.data-table td.line-cell{font-weight:700;background:#fbfcfb;border-right:1px solid #eef2ee}
+.data-table td.current-cell{text-align:center;font-weight:700;color:var(--green);background:var(--green-soft)}
+.data-table tr.total td{font-weight:800;border-top:2px solid var(--green-mid);background:#fbfcfb}
+.delta-up{color:var(--amber);font-weight:700}
+.delta-down{color:var(--green2);font-weight:700}
+.findings{margin:16px 0 0;padding-left:20px}
+.findings li{font-size:14.5px;line-height:1.65;color:var(--muted);margin-bottom:10px}
+.findings li strong{color:var(--ink)}
+.spill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+@media(max-width:680px){.spill-grid{grid-template-columns:1fr}}
+.spill-tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfcfb;min-width:0}
+.spill-tile .sv{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.spill-tile .sl{font-size:13px;color:var(--muted);line-height:1.55;margin-top:5px}
+.spill-tile .sl strong{color:var(--ink)}
 footer{color:var(--faint);font-size:13px;line-height:1.65;padding:8px 4px 0}
 footer strong{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -621,6 +650,92 @@ footer strong{color:var(--muted)}
     <p class="source-line"><strong>Why yearly, not monthly?</strong> The complete count — consular issuances plus adjustments of status, by category and country of chargeability — publishes only once a year, in Table V of the State Department's <em>Report of the Visa Office</em>; monthly files count only consular issuances and would badly undercount, since most EB-2 India green cards are adjustments inside the U.S. <strong>FY2025:</strong> the complete Table V is not published yet, so the hatched bar is an estimate — the consular-only count was just 129 (most India EB-2 is adjustment of status, not in monthly consular data); the estimate is the 7% share floor (≈3,000) plus possible Rest-of-World leftovers (to ≈4,000), and all EB-2 numbers were exhausted by September 2025. We'll replace it with the published figure when Table V releases. Source: U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">Report of the Visa Office</a>, Table V (Part 2), India row, FY2010–FY2024 (e.g. <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2023AnnualReport/FY2023_AR_TableV_Part2.pdf" target="_blank" rel="noopener">FY2023 Table V Part 2 (PDF)</a> · <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2016AnnualReport/FY16AnnualReport-TableV-Part2.pdf" target="_blank" rel="noopener">FY2016 Table V Part 2 (PDF)</a>). Chargeability is normally country of birth.</p>
   </section>
 
+  <!-- FORECAST ARCHIVE & ACCURACY -->
+  <section class="card" aria-label="Forecast archive and accuracy">
+    <h2>Forecast archive &amp; accuracy <span class="tag mod">Modeled</span></h2>
+    <p class="sub">Every month we freeze that month's forecasts for all 15 lines at a fixed set of priority dates, and never edit them afterwards. As later Visa Bulletins publish, we score the frozen forecasts against what actually happened — so accuracy is checkable instead of claimed.</p>
+    <div class="honesty-box"><strong>Snapshots frozen: 1</strong> (Dec 2026, January 2027 bulletin). <strong>Bulletins scored so far: 0</strong> — the first scoring lands with the February 2027 bulletin. <strong>No backtest is claimed:</strong> forecasts before Dec 2026 were not frozen, so they don't count.</div>
+    <p class="card-note"><strong>How scoring works:</strong> each month we record where Final Action actually stands vs the frozen 20/50/80 dates for each grid point; once a grid priority date becomes current, we record the median error in months.</p>
+    <details class="archive-details">
+      <summary>Frozen Dec 2026 snapshot — all 15 lines ▸</summary>
+      <div class="data-scroll">
+        <table class="data-table" aria-label="Frozen December 2026 forecast snapshot, all 15 lines">
+          <thead><tr><th scope="col">Line</th><th scope="col">Priority date</th><th scope="col">Filed ahead</th><th scope="col">20%</th><th scope="col">50%</th><th scope="col">80%</th></tr></thead>
+          <tbody id="archive-tbody"></tbody>
+        </table>
+      </div>
+      <p class="card-note">Queue-simulation model, 3,000 seeded runs, USCIS inventory Nov 9, 2026, per-line modeled supply/exits and +12% unlisted demand. The same snapshot is stored as a JSON file in the site repo: <a href="archive/forecast-snapshot-2026-12.json">archive/forecast-snapshot-2026-12.json</a>.</p>
+    </details>
+  </section>
+
+  <!-- QUEUE ANATOMY -->
+  <section class="card" aria-label="Queue anatomy, September to November 2026">
+    <h2>Queue anatomy: what changed Sep → Nov 2026 <span class="tag pub">Published</span> <span class="tag est">D cells Estimated</span></h2>
+    <p class="sub">We diff USCIS's monthly pending-I-485 inventory releases (Sep 3, Oct 5, Nov 9, 2026) cohort by cohort: growth in a cohort = new filings/interfiles landing; shrinkage = approvals and other exits.</p>
+    <div class="data-scroll">
+      <table class="data-table" aria-label="Pending I-485 inventory by line, September 3, October 5 and November 9, 2026">
+        <thead><tr><th scope="col">Line</th><th scope="col">Sep 3</th><th scope="col">Oct 5</th><th scope="col">Nov 9</th><th scope="col">Sep→Oct</th><th scope="col">Oct→Nov</th></tr></thead>
+        <tbody>
+          <tr><td>EB-1 India</td><td>19,085</td><td>19,165</td><td>22,293</td><td class="delta-up">+80</td><td class="delta-up">+3,128</td></tr>
+          <tr><td>EB-2 India</td><td>27,790</td><td>27,508</td><td>27,544</td><td class="delta-down">−282</td><td class="delta-up">+36</td></tr>
+          <tr><td>EB-3 India</td><td>15,818</td><td>15,485</td><td>15,357</td><td class="delta-down">−333</td><td class="delta-down">−128</td></tr>
+          <tr><td>EB-1 China</td><td>6,463</td><td>6,307</td><td>7,787</td><td class="delta-down">−156</td><td class="delta-up">+1,480</td></tr>
+          <tr><td>EB-2 China</td><td>4,274</td><td>4,364</td><td>7,776</td><td class="delta-up">+90</td><td class="delta-up">+3,412</td></tr>
+          <tr><td>EB-3 China</td><td>3,543</td><td>3,111</td><td>6,667</td><td class="delta-down">−432</td><td class="delta-up">+3,556</td></tr>
+          <tr><td>EB-1 Philippines</td><td>520</td><td>525</td><td>499</td><td class="delta-up">+5</td><td class="delta-down">−26</td></tr>
+          <tr><td>EB-2 Philippines</td><td>721</td><td>849</td><td>866</td><td class="delta-up">+128</td><td class="delta-up">+17</td></tr>
+          <tr><td>EB-3 Philippines</td><td>1,588</td><td>1,485</td><td>1,531</td><td class="delta-down">−103</td><td class="delta-up">+46</td></tr>
+          <tr><td>EB-1 Mexico</td><td>2,067</td><td>2,169</td><td>2,139</td><td class="delta-up">+102</td><td class="delta-down">−30</td></tr>
+          <tr><td>EB-2 Mexico</td><td>1,877</td><td>2,229</td><td>2,210</td><td class="delta-up">+352</td><td class="delta-down">−19</td></tr>
+          <tr><td>EB-3 Mexico</td><td>3,554</td><td>3,387</td><td>3,136</td><td class="delta-down">−167</td><td class="delta-down">−251</td></tr>
+          <tr><td>EB-1 Rest of World</td><td>30,756</td><td>32,248</td><td>31,374</td><td class="delta-up">+1,492</td><td class="delta-down">−874</td></tr>
+          <tr><td>EB-2 Rest of World</td><td>43,790</td><td>48,430</td><td>46,805</td><td class="delta-up">+4,640</td><td class="delta-down">−1,625</td></tr>
+          <tr><td>EB-3 Rest of World</td><td>30,311</td><td>28,036</td><td>26,104</td><td class="delta-down">−2,275</td><td class="delta-down">−1,932</td></tr>
+          <tr class="total"><td>All 15 lines</td><td>192,157</td><td>195,298</td><td>202,088</td><td class="delta-up">+3,141</td><td class="delta-up">+6,790</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="findings">
+      <li><strong>Filing-chart wave:</strong> when the new fiscal year's Dates for Filing opened in October, whole cohorts appeared that were previously zero — China EB-2 priority-year 2022 went 0 → 66 → 3,535; China EB-3 2022–2024 added ~4,900; India EB-1 priority-year 2024 went 0 → 41 → 2,853. These people were always in line; October is when they became countable.</li>
+      <li><strong>Old India cohorts are draining, slowly:</strong> India EB-2+EB-3 with priority dates before 2015 shrank by 616 (Sep→Oct) and 184 (Oct→Nov), even though the 2014 cohort itself grew by 408 in Oct→Nov as late filers/interfiles landed — approvals at the front (2013 cohort: −602 in Oct→Nov) outran inflow behind them.</li>
+      <li><strong>Rest-of-World EB-2 peaked and turned:</strong> 43,790 → 48,430 → 46,805. The 2025 cohort is still growing (+1,826 in Oct→Nov) but 2024-cohort approvals (−2,053) now dominate — the ROW stock that eats FY2027 spillover is real but no longer ballooning.</li>
+      <li><strong>ROW EB-3 is draining fast</strong> (−2,275, then −1,932), led by its 2023 cohort (−1,729, then −1,232): approvals, not exits we can identify.</li>
+    </ol>
+    <p class="card-note"><strong>Caveats:</strong> counts are pending I-485 applications (dependents included), Available + Awaiting Availability summed; suppressed “D” cells (1–9 cases) counted at midpoint 5, so small deltas are noise; a cohort growing is consistent with new filings or category transfers (interfiles) but the inventory cannot tell them apart; consular and not-yet-filed demand is not in these files.</p>
+  </section>
+
+  <!-- SPILLOVER TRACKER -->
+  <section class="card" aria-label="Spillover tracker, fiscal year 2027">
+    <h2>Spillover tracker: FY2027 <span class="tag est">Estimated</span> <span class="tag mod">Modeled</span></h2>
+    <p class="sub">How many extra visas India might get this fiscal year (Oct 2026–Sep 2027) beyond its small base share, and what we watch. Refreshed when USCIS/State publish new usage data; last updated Dec 2026.</p>
+    <div class="spill-grid">
+      <div class="spill-tile"><div class="sv">~75,000 <span class="tag est">Estimated</span></div>
+        <div class="sl">FY2026 family visas unused, spilling into FY2027 employment (range 75,000–105,000).</div></div>
+      <div class="spill-tile"><div class="sv">~215,000–245,000 <span class="tag est">Estimated</span></div>
+        <div class="sl">FY2027 employment-based limit, vs the 140,000 statutory floor. Official limit not yet published.</div></div>
+      <div class="spill-tile"><div class="sv">~4,300–4,900 <span class="tag mod">Modeled</span></div>
+        <div class="sl">India base share per EB category at that limit (7% of the 28.6% category share), vs ~2,800 at the floor.</div></div>
+      <div class="spill-tile"><div class="sv">~6,500 <span class="tag mod">Modeled</span></div>
+        <div class="sl">EB-2 India FY2027 total estimate (range 4,300–9,000) — base share plus modest Rest-of-World/EB-1 leftovers. FY2026 EB-2 India was an estimated ~9,300, and leftovers shrink when ROW demand is high.</div></div>
+      <div class="spill-tile"><div class="sv">46,805 <span class="tag pub">Published</span></div>
+        <div class="sl">ROW EB-2 pending stock Nov 9, 2026 — the demand competing for leftovers (see Queue anatomy above).</div></div>
+      <div class="spill-tile"><div class="sv">255,699 vs 110,982 <span class="tag pub">Published</span></div>
+        <div class="sl">EB I-485 receipts, FY2026 vs FY2025 — the filing wave behind the ROW stock.</div></div>
+    </div>
+    <div class="data-scroll">
+      <table class="data-table" aria-label="India base share versus modeled supply by category">
+        <thead><tr><th scope="col">Category</th><th scope="col">Base share at FY2027 limit est.</th><th scope="col">Model's median supply/yr assumption</th></tr></thead>
+        <tbody>
+          <tr><td>EB-1 India</td><td>~4,300–4,900</td><td>7,500</td></tr>
+          <tr><td>EB-2 India</td><td>~4,300–4,900</td><td>6,200</td></tr>
+          <tr><td>EB-3 India</td><td>~4,300–4,900</td><td>5,200</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="card-note">Model supply above base share = expected spillover averaged over years, which is exactly the uncertainty the forecast curve samples.</p>
+    <p class="card-note"><strong>Watch list:</strong> official FY2027 limit when State publishes it; quarterly USCIS approvals pace (using ~215,000 numbers needs faster adjudication than FY2026); ROW pending stock in each new inventory.</p>
+  </section>
+
   <!-- RECEIPTS -->
   <section class="card" aria-label="Data sources and receipts" id="data-sources">
     <h2>Receipts, number by number</h2>
@@ -690,6 +805,21 @@ footer strong{color:var(--muted)}
         <td><span class="rs">U.S. Dept. of State, <em>Report of the Visa Office</em>, Table V (Part 2), FY2010–FY2024, via the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">visa statistics pages</a>; spot-checked Dec 28, 2026 against FY2016/FY2022/FY2023/FY2024 tables. History informs the modeled supply level and its sampled swings; not itself a forecast input series.</span></td>
       </tr>
       <tr>
+        <td><span class="rv">Forecast archive</span> <span class="tag mod">Modeled</span><br>
+          <span class="rs">Frozen monthly snapshots, first Dec 2026, scored against later bulletins. No backtest claimed.</span></td>
+        <td><span class="rs">Snapshot table and scoring method in Forecast archive &amp; accuracy above; same snapshot stored as <a href="archive/forecast-snapshot-2026-12.json">archive/forecast-snapshot-2026-12.json</a> in the site repo.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Queue anatomy</span> <span class="tag pub">Published</span><br>
+          <span class="rs">USCIS inventory releases Sep 3 / Oct 5 / Nov 9, 2026 diffed cohort by cohort; suppressed “D” cells counted at midpoint 5.</span></td>
+        <td><span class="rs">USCIS pending-I-485 inventory releases, Sep–Nov 2026, via the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. Caveats sit at the table above.</span></td>
+      </tr>
+      <tr>
+        <td><span class="rv">Spillover tracker</span> <span class="tag est">Estimated</span> <span class="tag mod">Modeled</span><br>
+          <span class="rs">FY2027 limit (~215,000–245,000) and EB-2 India total (~6,500) are estimates until State publishes the official limit and usage.</span></td>
+        <td><span class="rs">Arithmetic on the INA §§201–203 allocation structure and published USCIS inventory/receipts counts; refreshed when USCIS/State publish new usage data.</span></td>
+      </tr>
+      <tr>
         <td><span class="rv">Accuracy scorecard</span> <span class="tag mod">Modeled</span><br>
           <span class="rs">No track record yet — honestly empty at launch. Monthly forecasts from all three models are archived with inputs; per-model median error and the 20–80% band hit rate (≈60% expected) publish as bulletins land. No backtest is claimed until there is one.</span></td>
         <td><span class="rs">First entries mature with the February 2027 bulletin. If the band is wrong, the page will say so.</span></td>
@@ -699,7 +829,7 @@ footer strong{color:var(--muted)}
   </div>
 
   <footer>
-    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS I-485 inventory Nov 9, 2026; USCIS approved-petition count Sep 2026, all areas; State Dept. Table V issuance history FY2010–FY2024 plus FY2025 estimate). No accounts/ads/data collection; inputs stay in this page's link, never sent to a server. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
+    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS I-485 inventory releases Sep–Nov 2026; USCIS approved-petition count Sep 2026, all areas; frozen forecast archive (first snapshot Dec 2026); State Dept. Table V issuance history FY2010–FY2024 plus FY2025 estimate). No accounts/ads/data collection; inputs stay in this page's link, never sent to a server. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
   </footer>
 </div>
 
@@ -1996,6 +2126,110 @@ function render(){
       document.body.removeChild(ta);
     }
   });
+})();
+
+/* ---------- forecast archive: frozen Dec 2026 snapshot (never edited) ----------
+   January 2027 bulletin. Queue-simulation model, 3,000 seeded runs, USCIS
+   inventory Nov 9, 2026, per-line modeled supply/exits, +12% unlisted
+   demand. Same snapshot stored as archive/forecast-snapshot-2026-12.json
+   in the site repo. */
+var FORECAST_ARCHIVE = {
+  snapshot:"2026-12", frozen:"Dec 2026", bulletin:"January 2027",
+  model:{name:"Queue simulation", runs:3000, seeded:true,
+         inventory:"USCIS pending I-485 inventory, Nov 9, 2026",
+         unlistedDemandPct:12},
+  lines:[
+    {line:"EB-1 India", code:"IN-EB1", supplyPerYear:7500, exitsPct:3, rows:[
+      {pd:"Jan 2023", current:true},
+      {pd:"Jan 2024", filedAhead:19440, p20:"Jan 2029", p50:"Oct 2029", p80:"Oct 2030"},
+      {pd:"Jan 2025", filedAhead:22293, p20:"Nov 2029", p50:"Dec 2030", p80:"May 2032"},
+      {pd:"Jan 2026", filedAhead:22293, p20:"Oct 2030", p50:"Mar 2032", p80:"Mar 2034"}]},
+    {line:"EB-2 India", code:"IN-EB2", supplyPerYear:6200, exitsPct:5, rows:[
+      {pd:"Jan 2015", filedAhead:26468, p20:"Sep 2029", p50:"Sep 2030", p80:"Jan 2032"},
+      {pd:"Jan 2016", filedAhead:27544, p20:"Jul 2031", p50:"Dec 2032", p80:"Jan 2035"},
+      {pd:"Jan 2017", filedAhead:27544, p20:"Dec 2032", p50:"Jan 2035", p80:"Jul 2037"},
+      {pd:"Jan 2019", filedAhead:27544, p20:"Jul 2035", p50:"Apr 2038", p80:"Nov 2041"},
+      {pd:"Jan 2021", filedAhead:27544, p20:"Oct 2037", p50:"Apr 2041", p80:"Oct 2045"},
+      {pd:"Jan 2023", filedAhead:27544, p20:"Oct 2039", p50:"Jul 2043", p80:"Jul 2048"}]},
+    {line:"EB-3 India", code:"IN-EB3", supplyPerYear:5200, exitsPct:5, rows:[
+      {pd:"Jan 2015", filedAhead:15188, p20:"Jan 2029", p50:"Oct 2029", p80:"Nov 2030"},
+      {pd:"Jan 2016", filedAhead:15357, p20:"Aug 2030", p50:"Nov 2031", p80:"Aug 2033"},
+      {pd:"Jan 2017", filedAhead:15357, p20:"Nov 2031", p50:"Aug 2033", p80:"Jan 2036"},
+      {pd:"Jan 2019", filedAhead:15357, p20:"Apr 2034", p50:"Aug 2036", p80:"Nov 2039"},
+      {pd:"Jan 2021", filedAhead:15357, p20:"Apr 2036", p50:"Jun 2039", p80:"Jun 2043"},
+      {pd:"Jan 2023", filedAhead:15357, p20:"Feb 2038", p50:"Oct 2041", p80:"Aug 2046"}]},
+    {line:"EB-1 China", code:"CN-EB1", supplyPerYear:4200, exitsPct:3, rows:[
+      {pd:"Jan 2023", current:true},
+      {pd:"Jan 2024", filedAhead:6551, p20:"Apr 2028", p50:"Oct 2028", p80:"May 2029"},
+      {pd:"Jan 2025", filedAhead:7787, p20:"Sep 2028", p50:"May 2029", p80:"Apr 2030"},
+      {pd:"Jan 2026", filedAhead:7787, p20:"Mar 2029", p50:"Jan 2030", p80:"Feb 2031"}]},
+    {line:"EB-2 China", code:"CN-EB2", supplyPerYear:3800, exitsPct:5, rows:[
+      {pd:"Jan 2022", current:true},
+      {pd:"Jan 2023", filedAhead:7776, p20:"Jul 2028", p50:"Feb 2029", p80:"Oct 2029"},
+      {pd:"Jan 2024", filedAhead:7776, p20:"Mar 2029", p50:"Dec 2029", p80:"Jan 2031"},
+      {pd:"Jan 2025", filedAhead:7776, p20:"Oct 2029", p50:"Nov 2030", p80:"Mar 2032"},
+      {pd:"Jan 2026", filedAhead:7776, p20:"Jun 2030", p50:"Sep 2031", p80:"May 2033"}]},
+    {line:"EB-3 China", code:"CN-EB3", supplyPerYear:3600, exitsPct:5, rows:[
+      {pd:"Jan 2023", current:true},
+      {pd:"Jan 2024", filedAhead:6180, p20:"May 2028", p50:"Oct 2028", p80:"Jul 2029"},
+      {pd:"Jan 2025", filedAhead:6667, p20:"Oct 2028", p50:"Aug 2029", p80:"Jun 2030"},
+      {pd:"Jan 2026", filedAhead:6667, p20:"Jun 2029", p50:"May 2030", p80:"Aug 2031"}]},
+    {line:"EB-1 Philippines", code:"PH-EB1", supplyPerYear:900, exitsPct:3, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", current:true},
+      {pd:"Jan 2026", current:true}]},
+    {line:"EB-2 Philippines", code:"PH-EB2", supplyPerYear:1500, exitsPct:5, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", current:true},
+      {pd:"Jan 2026", filedAhead:677, p20:"Jun 2027", p50:"Jul 2027", p80:"Oct 2027"}]},
+    {line:"EB-3 Philippines", code:"PH-EB3", supplyPerYear:1800, exitsPct:5, rows:[
+      {pd:"Jan 2024", filedAhead:1531, p20:"Sep 2027", p50:"Dec 2027", p80:"May 2028"},
+      {pd:"Jan 2025", filedAhead:1531, p20:"Aug 2028", p50:"Apr 2029", p80:"Mar 2030"},
+      {pd:"Jan 2026", filedAhead:1531, p20:"Jul 2029", p50:"Jul 2030", p80:"Nov 2031"}]},
+    {line:"EB-1 Mexico", code:"MX-EB1", supplyPerYear:1600, exitsPct:3, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", current:true},
+      {pd:"Jan 2026", current:true}]},
+    {line:"EB-2 Mexico", code:"MX-EB2", supplyPerYear:1800, exitsPct:5, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", current:true},
+      {pd:"Jan 2026", filedAhead:1821, p20:"Oct 2027", p50:"Feb 2028", p80:"Jul 2028"}]},
+    {line:"EB-3 Mexico", code:"MX-EB3", supplyPerYear:2200, exitsPct:5, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", filedAhead:3056, p20:"Mar 2028", p50:"Aug 2028", p80:"Apr 2029"},
+      {pd:"Jan 2026", filedAhead:3108, p20:"Oct 2028", p50:"Jun 2029", p80:"May 2030"}]},
+    {line:"EB-1 Rest of World", code:"ROW-EB1", supplyPerYear:24000, exitsPct:3, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", current:true},
+      {pd:"Jan 2026", current:true}]},
+    {line:"EB-2 Rest of World", code:"ROW-EB2", supplyPerYear:30000, exitsPct:5, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", current:true},
+      {pd:"Jan 2026", filedAhead:37892, p20:"Dec 2027", p50:"May 2028", p80:"Nov 2028"}]},
+    {line:"EB-3 Rest of World", code:"ROW-EB3", supplyPerYear:22000, exitsPct:5, rows:[
+      {pd:"Jan 2024", current:true},
+      {pd:"Jan 2025", filedAhead:24568, p20:"Dec 2027", p50:"May 2028", p80:"Oct 2028"},
+      {pd:"Jan 2026", filedAhead:25638, p20:"Jun 2028", p50:"Jan 2029", p80:"Oct 2029"}]}
+  ]
+};
+(function renderArchive(){
+  var tbody = $("archive-tbody");
+  if(!tbody) return;
+  var html = "";
+  FORECAST_ARCHIVE.lines.forEach(function(L){
+    L.rows.forEach(function(r, i){
+      html += "<tr>";
+      if(i === 0) html += '<td class="line-cell" rowspan="'+L.rows.length+'">'+L.line+"</td>";
+      html += "<td>"+r.pd+"</td>";
+      if(r.current){
+        html += '<td>—</td><td class="current-cell" colspan="3">Current</td>';
+      } else {
+        html += "<td>"+fmt(r.filedAhead)+"</td><td>"+r.p20+"</td><td><strong>"+r.p50+"</strong></td><td>"+r.p80+"</td>";
+      }
+      html += "</tr>";
+    });
+  });
+  tbody.innerHTML = html;
 })();
 
 /* ---------- view navigation: Forecast / How it works / Data & sources ---------- */
