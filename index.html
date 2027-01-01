@@ -474,9 +474,9 @@ footer strong{color:var(--muted)}
     <div class="model-explain" id="model-explain"></div>
     <p class="model-agree" id="model-agree"></p>
     <div class="marker-row">
-      <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">More visas, more exits.</div></div>
-      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Coin flip — the headline.</div></div>
-      <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this.</div></div>
+      <div class="marker"><div class="mp" id="mp20">20% current by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">More visas, more exits.</div></div>
+      <div class="marker mid"><div class="mp" id="mp50">50% current by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Coin flip — the headline.</div></div>
+      <div class="marker"><div class="mp" id="mp80">80% current by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this.</div></div>
     </div>
     <div class="graph-panel">
     <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 360" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg><p class="curve-receipt">3,000 simulations, run in your browser.</p></div>
@@ -657,7 +657,7 @@ footer strong{color:var(--muted)}
   <!-- FORECAST ARCHIVE & ACCURACY -->
   <section class="card" aria-label="Forecast archive and accuracy">
     <h2>Forecast archive &amp; accuracy <span class="tag mod">Modeled</span></h2>
-    <p class="sub">Monthly forecasts (15 lines, fixed dates) frozen, never edited, scored against later bulletins — accuracy checkable, not claimed.</p>
+    <p class="sub">Monthly date-current forecasts (15 lines, fixed dates) frozen, never edited, scored against later bulletins — accuracy checkable, not claimed.</p>
     <div class="honesty-box"><strong>Frozen: 1</strong> (Dec 2026). <strong>Scored: 0</strong> — first with Feb 2027 bulletin. <strong>No backtest claimed</strong> (nothing frozen before Dec 2026).</div>
     <p class="card-note"><strong>Scoring:</strong> monthly Final Action vs frozen 20/50/80; median error (months) once a date turns current.</p>
     <details class="archive-details">
@@ -789,12 +789,12 @@ footer strong{color:var(--muted)}
       </tr>
       <tr>
         <td><span class="rv">What-if category race</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">Simulation rerun, date retained (<strong>8 CFR 204.5(e)</strong>, if prior I-140 approved, not fraud-revoked). Endpoints labeled (EB-1/2/3 current; EB-5 conditional residence). Lag ~3 mo downgrade / ~6 EB-1 / ~18 new PERM, counts only if it outlasts queue; collapsed EB-1 band widened. <strong>Converter optimism:</strong> future converters not added. NIW = same queue.</span></td>
+          <span class="rs">Simulation rerun, date retained (<strong>8 CFR 204.5(e)</strong>, if prior I-140 approved, not fraud-revoked). Endpoints: EB-1/2/3 stop at date-current (post-current approval/card not modeled); EB-5 conditional residence. Lag ~3 mo downgrade / ~6 EB-1 / ~18 new PERM, counts only if it outlasts queue; collapsed EB-1 band widened. <strong>Converter optimism:</strong> future converters not added. NIW = same queue.</span></td>
         <td><span class="rs">Headline inventory/bulletin. General info — attorney screens; keep old petition as hedge.</span></td>
       </tr>
       <tr>
         <td><span class="rv">EB-5 rural set-aside row</span> <span class="tag est">Estimated</span><br>
-          <span class="rs">Not simulated. Jan 2027 set-asides (rural 20% / high-unemployment 10% / infrastructure 2%) <strong>Current, all countries</strong>; unreserved May 1, 2024 (India), Jun 1, 2017 (China). Filed <strong>on/after Jan 1, 2027: $937,500</strong> TEA/infrastructure, <strong>$1,250,000</strong> standard (was $800k/$1.05M; holds to Dec 31, 2031). Band Sep 2028 / Sep 2029 / Mar 2031 = prep + I-526E (median ≈11–14 mo) + tail, set-aside staying Current. Conditional 2 yrs → I-829. Program authorized to Sep 30, 2027.</span></td>
+          <span class="rs">Not simulated. Jan 2027 set-asides (rural 20% / high-unemployment 10% / infrastructure 2%) <strong>Current, all countries</strong>; unreserved May 1, 2024 (India), Jun 1, 2017 (China). Filed <strong>on/after Jan 1, 2027: $937,500</strong> TEA/infrastructure, <strong>$1,250,000</strong> standard (was $800k/$1.05M; holds to Dec 31, 2031). Band Sep 2028 / Sep 2029 / Mar 2031 = prep + I-526E (median ≈11–14 mo) + adjustment, set-aside staying Current. Conditional 2 yrs → I-829. Program authorized to Sep 30, 2027.</span></td>
         <td><span class="rs"><a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 bulletin</a> (checked Dec 28); <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/about-the-eb-5-visa-classification" target="_blank" rel="noopener">USCIS EB-5</a> (FR 2026-26241); times via <a href="https://www.eb5status.com/en/articles/eb5-processing-times-2026-i526e-i829-i485" target="_blank" rel="noopener">EB5Status</a>. Capital at risk — not investment advice.</span></td>
       </tr>
       <tr>
@@ -961,7 +961,7 @@ function filingInfo(){
    way to be pending is the earlier-window exception; inside the chart the
    exception is meaningless and is cleared. Status never feeds the queue
    math — seeds and demand exclude it — it only drives copy, the EAD/AP
-   and processing-tail messaging, and filed-vs-unfiled presentation. */
+   and filed-vs-unfiled presentation. */
 function deriveStatus(){
   var f = filingInfo();
   if(f.zone==="cannot"){
@@ -1465,7 +1465,7 @@ function defaults(){
    lag) — the lag only binds when the other queue is already past your date.
    EB-5 is a different queue: no priority-date porting, a new date on filing,
    and no inventory data here to simulate, so its timeline is a modeled range
-   (prep + I-526E + adjustment tail, set-aside staying Current), labeled as
+   (prep + I-526E + adjustment, set-aside staying Current), labeled as
    such wherever it appears. */
 var EB5 = {p20:20, p50:32, p80:50}; /* months from Jan 2027 to conditional residence, modeled */
 var whatIfCache = {}, whatIfSummary = "";
@@ -1559,7 +1559,7 @@ function triggerText(r, isCur){
   var pending = state.status==="pending";
   if(r.cat==="EB5") return "<strong>Trigger:</strong> diligence only if capital is spare; concurrent filing needs the set-aside still Current.";
   if(isCur) return pending
-    ? "<strong>Trigger:</strong> none — recheck monthly; approval follows Final Action."
+    ? "<strong>Trigger:</strong> none — recheck monthly until your date is current."
     : "<strong>Trigger:</strong> file the first month the accepted chart passes your date (window above) for EAD/Advance Parole.";
   if(r.cat==="EB1") return "<strong>Trigger:</strong> attorney screen now — evidence prep is the long pole; "
     + (pending ? "interfile only once current in EB-1." : "file once inside the accepted EB-1 chart.");
@@ -1568,7 +1568,7 @@ function triggerText(r, isCur){
   if(r.cat==="EB2" && state.cat==="EB3") return "<strong>Trigger:</strong> start now — new PERM + I-140 ~18 months, in parallel; "
     + (pending ? "interfile once current in EB-2." : "file inside the accepted EB-2 chart.")
     + " NIW below skips PERM — same queue.";
-  return "<strong>Trigger:</strong> petition work (~"+fmtDur(r.lag)+") in parallel; "
+  return "<strong>Trigger:</strong> petition prep (~"+fmtDur(r.lag)+") in parallel; "
     + (pending ? "interfile once current in "+r.label+"." : "file inside the accepted "+r.label+" chart.");
 }
 function eb1ScreenHtml(){
@@ -1590,7 +1590,7 @@ function renderWhatIf(){
   var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
   var curLabel = CAT_LABEL[state.cat];
   sub.innerHTML = "Your <strong>"+pdLabel+"</strong> date in every <strong>"+country().label
-    + "</strong> line (same assumptions). EB-1/2/3 <strong>keep your date</strong>; median = <strong>date current</strong>, approval trails (~8 mo if filing then, less if pending). <strong>EB-5:</strong> new queue; median = <strong>conditional residence</strong>.";
+    + "</strong> line (same assumptions). EB-1/2/3 <strong>keep your date</strong>; median = <strong>date current</strong> — approval/card processing after that isn't modeled. <strong>EB-5:</strong> different endpoint, median = <strong>conditional residence</strong> (card in hand), not directly comparable.";
   var data = computeWhatIf(), rows = data.rows, ranked = data.ranked;
   var cur = rows.filter(function(r){ return r.cat===state.cat; })[0];
   var fastest = ranked[0];
@@ -1608,7 +1608,7 @@ function renderWhatIf(){
   } else {
     v = "<strong>Fastest: "+fastest.label+"</strong> — median <strong>"+dateOrNow(fastest.p50)+"</strong>, saves <strong>~"
       + fmtDur(deltaOf(fastest))+"</strong> vs "+curLabel+" ("+dateOrNow(cur.p50)+")"
-      + (fastest.cat==="EB5" ? " — if capital is spare and the set-aside stays Current."
+      + (fastest.cat==="EB5" ? " — different endpoint (card in hand); if capital is spare and the set-aside stays Current."
          : fastest.cat==="EB1" ? " — if you qualify; self-screen below first."
          : " — new petition, date kept.");
     if(fastestNoCapital.cat!==fastest.cat){
@@ -1638,13 +1638,6 @@ function renderWhatIf(){
     var bandL = clamp(r.p20d/maxScale*100, 0, 100), bandR = clamp(r.p80d/maxScale*100, 0, 100);
     var tick = clamp(r.p50/maxScale*100, 0, 100);
     var endpoint = r.cat==="EB5" ? "conditional residence" : "date current";
-    var approval = "";
-    if(r.cat!=="EB5" && !r.unavailable){
-      approval = state.status==="pending"
-        ? (r.p50===0 ? " <strong>≈ approval imminent</strong> (pending + current)."
-                     : " <strong>≈ approval soon after "+dateOrNow(r.p50)+"</strong> (pending).")
-        : " <strong>≈ approval "+fmtMI(START+r.p50+8)+"</strong> (current + ~8 mo).";
-    }
     var stats;
     if(r.cat==="EB5"){
       stats = "<strong>Modeled range</strong> (prep + I-526E + adjustment), assumes set-aside stays Current. Unreserved EB-5 not shown.";
@@ -1654,12 +1647,11 @@ function renderWhatIf(){
       stats = "Final Action: <strong>"+fmtCutoff(r.fa)+"</strong>"
         + (isCur ? "" : " · <strong>"+fmt(r.filed)+" filed ahead</strong> (~"+fmt(r.effective)+" effective)")
         + (r.current && !isCur && r.lag>0
-            ? " · queue already past your date — median is petition time"
-            : r.lag>0 ? " · ~"+fmtDur(r.lag)+" petition work in parallel" : "")
+            ? " · queue already past your date — median is petition-prep time"
+            : r.lag>0 ? " · ~"+fmtDur(r.lag)+" petition prep in parallel" : "")
         + "."
         + (r.cat==="EB1" ? " <strong>Optimism warning:</strong> future EB-2/3 converters with earlier dates aren't counted — EB-1 can fill from the side." : "")
-        + (r.widened ? " Band <strong>widened</strong> for petition/adjudication variance." : "")
-        + approval;
+        + (r.widened ? " Band <strong>widened</strong> for petition-prep/retrogression variance." : "");
     }
     return '<article class="wi-card'+(isFast?" fastest":"")+(isCur?" current":"")+'">'
       + '<div class="wi-head"><span class="wi-cat">'+r.label+'</span>'
@@ -1742,7 +1734,7 @@ function pdGapText(n){
    pending option is disabled and the reason is stated in plain terms,
    with the earlier-window exception as the only way back to pending.
    Inside the chart both options stay live, framed by what the choice
-   actually changes (EAD/AP, processing tail, filed inventory). */
+   actually changes (EAD/AP, filed inventory). */
 function renderStatusUI(f){
   f = f || filingInfo();
   var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
@@ -1772,7 +1764,7 @@ function renderStatusUI(f){
     if(note){
       note.classList.add("show");
       note.innerHTML = state.exception
-        ? "<strong>Exception on:</strong> treated as pending; approval waits for Final Action. Queue unchanged."
+        ? "<strong>Exception on:</strong> treated as pending. Queue unchanged."
         : "<strong>Why “pending” is off:</strong> filing needs a date earlier than the accepted cutoff (Jan 2027 Dates for Filing: <strong>"
           + cutoffLabel+"</strong>, "+lineName()+"). Yours: "+pdLabel
           + (state.statusCoerced ? " — set to <strong>not filed</strong>" : "")
@@ -1781,9 +1773,9 @@ function renderStatusUI(f){
   } else if(f.zone==="current"){
     if(help) help.innerHTML = "You're <strong>current</strong> ("+pdLabel+" beats Final Action, "+lineName()+") — <strong>file now vs already pending</strong>.";
     if(pT) pT.textContent = "I have a pending I-485";
-    if(pS) pS.textContent = "Filed and current — approval is processing, not queue.";
+    if(pS) pS.textContent = "Filed and current — keep EAD/AP and medicals current.";
     if(nT) nT.textContent = "Current, but I-485 not filed yet";
-    if(nS) nS.textContent = "Number available today; approval trails ~8 months. File before any retrogression.";
+    if(nS) nS.textContent = "Number available today. File before any retrogression.";
     if(note){ note.classList.remove("show"); note.innerHTML=""; }
   } else {
     var borderline = f.zone==="borderline";
@@ -1791,13 +1783,13 @@ function renderStatusUI(f){
       ? "Your month is the filing-chart month ("+lineName()+": <strong>"+cutoffLabel+"</strong>) — <strong>exact day decides</strong>. Pick what's true."
       : "Filing is open: <strong>"+pdLabel+"</strong> beats Jan 2027 Dates for Filing ("+lineName()+": <strong>"+cutoffLabel+"</strong>). Choice affects EAD/Advance Parole, not the queue.";
     if(pT) pT.textContent = "I have a pending I-485";
-    if(pS) pS.textContent = "Filed: EAD/Advance Parole available; approval follows Final Action.";
+    if(pS) pS.textContent = "Filed: EAD/Advance Parole available while you wait.";
     if(nT) nT.textContent = borderline
       ? "Not filed — exact day decides"
       : "Eligible, not filed yet";
     if(nS) nS.textContent = borderline
       ? "Earlier than "+cutoffLabel+"? File now for EAD/Advance Parole. On/after? Wait for the chart."
-      : "File now for EAD/Advance Parole (attorney confirms eligibility); waiting adds processing later.";
+      : "File now for EAD/Advance Parole (attorney confirms eligibility).";
     if(note){ note.classList.remove("show"); note.innerHTML=""; }
   }
 }
@@ -1868,7 +1860,7 @@ function renderFiling(sim){
       + (earlierWindow
           ? 'Filed earlier; retrogression doesn\'t un-file your case. Remaining: Final Action reaching '+pdLabel
           : 'Filing chart no longer gates you. Remaining: Final Action reaching '+pdLabel)
-      + (faCurrent ? " — done: approval is processing, not queue."
+      + (faCurrent ? " — done: your date is current now."
         : faMI!==null ? " — <strong>"+pdGapText(pdMI-faMI)+"</strong> past Jan 2027 Final Action ("+fmtDateArr(b.fa)+")."
         : ".")
       + ' Keep EAD/Advance Parole, medicals, address current.</p>' + grid + standHtml;
@@ -1878,7 +1870,7 @@ function renderFiling(sim){
     el.innerHTML = '<p class="filing-answer">Yes — <span class="pct">you can file now</span>.</p>'
       + '<p class="filing-body">Your '+pdLabel+' priority date is '
       + (faCurrent
-          ? 'beats Final Action ('+lineName()+') — <strong>current</strong>; number available today, approval ~8 months after filing. <strong>File now</strong>, before any retrogression.'
+          ? 'beats Final Action ('+lineName()+') — <strong>current</strong>; number available today. <strong>File now</strong>, before any retrogression.'
           : 'beats Jan 2027 Dates for Filing ('+fmtDateArr(b.dff)+', '+lineName()+'), and USCIS accepts that chart — “Current” isn\'t required. File promptly for <strong>EAD + Advance Parole</strong> while pending; safer if dates retrogress.')
       + ' Attorney confirms eligibility.</p>' + grid + standHtml;
     return;
@@ -1985,7 +1977,7 @@ function render(){
   var trend = trendCalc(), bounds = supplyBounds(sim.effective);
   lastResult = unavailable ? {text:"Unavailable this month — no date to forecast yet."}
     : alreadyCurrent ? {text:"My date is current now."}
-    : {text:"20% chance by "+fmtMI(START+sim.p20)+" · 50% by "+fmtMI(START+sim.p50)+" · 80% by "+fmtMI(START+sim.p80)};
+    : {text:"20% current by "+fmtMI(START+sim.p20)+" · 50% current by "+fmtMI(START+sim.p50)+" · 80% current by "+fmtMI(START+sim.p80)};
   modelExplain(trend, bounds);
   renderModelAgree(trend, sim, alreadyCurrent, unavailable);
   /* Animation targets only — hero/marker text below vends instantly. */
@@ -2007,7 +1999,7 @@ function render(){
   if(unavailable){
     $("hero-answer").innerHTML = 'Unavailable <span class="pct">this month</span>';
     $("hero-sub").innerHTML = lineName()+" Final Action <strong>Unavailable</strong> (Jan 2027) — no numbers, any date. No honest date until they resume (usually October).";
-    setMarkers("20% chance by","—","","50% chance by","—","","80% chance by","—","");
+    setMarkers("20% current by","—","","50% current by","—","","80% current by","—","");
     setCurveVisible(false);
   } else if(alreadyCurrent){
     $("hero-answer").innerHTML = 'Your date is <span class="pct">current now</span>';
@@ -2016,11 +2008,11 @@ function render(){
       : "Your date beats Jan 2027 Final Action ("+fmtDateArr(b.fa)+", "+lineName()+")";
     $("hero-sub").innerHTML = faText + " — number available now. " +
       (state.status==="pending"
-        ? "Pending + current: approval is processing. Keep documents/EAD/Advance Parole current."
-        : "<strong>File now</strong> if eligible (approval ~8 months later); else consular. Dates can retrogress.");
-    setMarkers("20% chance by","Now","More visas, more exits.",
-               "50% chance by","Now","Coin flip — the headline.",
-               "80% chance by","Now","Plan around this.");
+        ? "Keep documents/EAD/Advance Parole and medicals current."
+        : "<strong>File now</strong> if eligible; else consular. Dates can retrogress.");
+    setMarkers("20% current by","Now","More visas, more exits.",
+               "50% current by","Now","Coin flip — the headline.",
+               "80% current by","Now","Plan around this.");
     setCurveVisible(false);
   } else if(state.model==="trend" && (!trend || trend.months===null)){
     $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
@@ -2052,7 +2044,7 @@ function render(){
     setCurveVisible(true);
     drawCurve(sim, {type:"supply", earliest:bounds.earliest, mid:bounds.mid, latest:bounds.latest});
   } else {
-    $("hero-answer").innerHTML = '<span class="pct">50% chance</span> by '+fmtMI(START+sim.p50);
+    $("hero-answer").innerHTML = '<span class="pct">50% current</span> by '+fmtMI(START+sim.p50);
     var estShareHero = sim.bridge.subtotal>0
       ? (sim.bridge.unfiled+sim.bridge.addonAmt)/sim.bridge.subtotal : 0;
     var filedHtml = "<strong><span id=\"hero-count\" aria-hidden=\"true\">"+fmt(q.filed)
@@ -2067,9 +2059,9 @@ function render(){
     $("hero-sub").innerHTML = attribution
       + " Median wait ~"+(sim.p50<12 ? sim.p50+" months" : (sim.p50/12).toFixed(1)+" years")+" from Jan 2027."
       + cutoffNote + converterNote;
-    setMarkers("20% chance by",fmtMI(START+sim.p20),"More visas, more exits.",
-               "50% chance by",fmtMI(START+sim.p50),"Coin flip — the headline.",
-               "80% chance by",fmtMI(START+sim.p80),"Plan around this.");
+    setMarkers("20% current by",fmtMI(START+sim.p20),"More visas, more exits.",
+               "50% current by",fmtMI(START+sim.p50),"Coin flip — the headline.",
+               "80% current by",fmtMI(START+sim.p80),"Plan around this.");
     setCurveVisible(true);
     drawCurve(sim, null);
   }
@@ -2289,14 +2281,14 @@ function render(){
           : f.zone==="borderline"
             ? "I-485 not filed yet — my priority month is the filing-chart month ("+fmtCutoff(f.cutoff)+"), so my exact day decides whether I can file now"
             : "Eligible to file (inside the Jan 2027 filing chart), I-485 not filed yet";
-    var text="My green card forecast — "+lineName()+", priority date "+pd+"\n"
+    var text="My priority-date forecast — "+lineName()+", priority date "+pd+"\n"
       +statusLine+"\n"
       +(lastResult?lastResult.text:"")+"\n"
       +(whatIfSummary?whatIfSummary+"\n":"")
       +"Estimate from public data, not legal advice. This link opens on my forecast — change the inputs to check yours: https://haribits150.github.io/currentby/?"+paramString();
     function copied(){ status.textContent="Copied — paste it anywhere (WhatsApp-friendly)."; }
     if(navigator.share){
-      navigator.share({title:"My green card forecast", text:text}).then(function(){status.textContent="Shared.";},function(){});
+      navigator.share({title:"My priority-date forecast", text:text}).then(function(){status.textContent="Shared.";},function(){});
     } else if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(copied,function(){fallback();});
     } else fallback();
