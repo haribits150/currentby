@@ -98,9 +98,12 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .model-explain .weak{color:var(--amber);font-weight:600}
 .model-agree{font-size:13.5px;line-height:1.6;color:var(--muted);margin:10px 2px 0}
 .model-agree strong{color:var(--ink)}
-@keyframes modelSwitch{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
-.curve-wrap.switching{animation:modelSwitch .35s ease}
-@media(prefers-reduced-motion:reduce){.curve-wrap.switching{animation:none}}
+/* Result vends instantly; this is only a 150ms crossfade on the new text. */
+@keyframes vendIn{from{opacity:.3}to{opacity:1}}
+.hero-answer.vend,.marker-row.vend{animation:vendIn .15s ease-out}
+.curve-receipt{font-size:12.5px;color:var(--faint);font-weight:500;margin:4px 2px 6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.hero-answer.vend,.marker-row.vend{animation:none}}
 .curve-wrap svg{width:100%;height:auto;display:block}
 .marker-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .marker{border-top:3px solid var(--green-mid);padding-top:10px}
@@ -326,7 +329,9 @@ h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .wi-screen ul{margin:0 0 8px;padding-left:20px}
 .wi-screen strong{color:var(--ink)}
 .niw-panel{border:1.5px dashed #9db8a7;border-radius:16px;padding:20px;background:#fbfcfb;margin-top:14px}
-.niw-panel h3{margin:0 0 6px;font-size:17px;letter-spacing:-.015em}
+.niw-panel summary{cursor:pointer;font-weight:700;font-size:15.5px;letter-spacing:-.015em;min-height:40px}
+.niw-panel summary span{color:var(--muted);font-weight:500}
+.niw-panel p{margin-top:10px}
 .niw-panel p{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 10px}
 .niw-panel p:last-child{margin-bottom:0}
 .niw-panel strong{color:var(--ink)}
@@ -398,7 +403,7 @@ footer strong{color:var(--muted)}
   <div class="view" id="view-forecast" role="tabpanel" aria-label="Forecast">
   <div class="disclaimer" role="note">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="#9a6a12" stroke-width="2"/><path d="M12 11v5" stroke="#9a6a12" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="#9a6a12"/></svg>
-    <div><strong>Not legal advice.</strong> An estimate from public data — not a promise. Consult an immigration attorney. Dates can move backward (retrogress); the State Dept. warns that may happen soon.</div>
+    <div><strong>Not legal advice.</strong> Estimate from public data, not a promise — ask an immigration attorney. Dates can retrogress; the State Dept. warns that may happen soon.</div>
   </div>
 
   <!-- INTAKE -->
@@ -428,31 +433,31 @@ footer strong{color:var(--muted)}
           <select id="pd-month" required aria-required="true" aria-label="Priority date month, required"></select>
           <select id="pd-year" required aria-required="true" aria-label="Priority date year, required"></select>
         </div>
-        <p class="pd-help">Your place-in-line date — usually when PERM was filed, or when the I-140 was filed for EB-1A / NIW self-petitions (no PERM). <strong>Month + year is enough</strong> — queue data is monthly.</p>
-        <p class="pd-error" id="pd-error" role="alert">Pick your priority-date <strong>month and year</strong> — no place in line, no forecast.</p>
+        <p class="pd-help">Place-in-line date: usually PERM filing; I-140 filing for EB-1A / NIW. <strong>Month + year is enough.</strong></p>
+        <p class="pd-error" id="pd-error" role="alert">Pick priority-date <strong>month + year</strong> to forecast.</p>
       </div>
     </div>
     <div class="field" style="margin-top:22px">
-      <span class="flabel" id="status-label">4 · I-485 filing status — follows your date</span>
-      <p class="status-help" id="status-help">Set from steps 1–3: you can file only when your priority date is <strong>earlier than the cutoff USCIS accepts that month</strong> (January 2027: <strong>Dates for Filing</strong>).</p>
+      <span class="flabel" id="status-label">4 · I-485 filing status</span>
+      <p class="status-help" id="status-help">You can file only when your date is <strong>earlier than the cutoff USCIS accepts</strong> (Jan 2027: <strong>Dates for Filing</strong>).</p>
       <div class="toggle-row" role="group" aria-labelledby="status-label" id="status-toggle">
         <button type="button" class="toggle-opt" data-status="pending" aria-pressed="true">
           <b id="status-pending-title">I have a pending I-485</b>
-          <span id="status-pending-sub">The green-card application itself. You're in USCIS's pending-case list.</span>
+          <span id="status-pending-sub">Already filed with USCIS.</span>
         </button>
         <button type="button" class="toggle-opt" data-status="notfiled" aria-pressed="false">
           <b id="status-notfiled-title">I-140 approved, I-485 not filed</b>
-          <span id="status-notfiled-sub">Petition approved — an employer's, or your own EB-1A / NIW self-petition. You're not in the pending list yet.</span>
+          <span id="status-notfiled-sub">Petition approved; application not filed.</span>
         </button>
       </div>
       <label class="exception-row" id="exception-row" for="exception-check">
         <input type="checkbox" id="exception-check" aria-label="I filed in an earlier window or under another petition">
         <span><b>I filed in an earlier window or under another petition</b>
-        <span>The one exception: you got an I-485 in when the chart stood further ahead (or on a different petition), then dates retrogressed behind you. Tick this and we'll treat your I-485 as pending.</span></span>
+        <span>Filed when the chart stood further ahead, then dates retrogressed behind you. Tick to treat as pending.</span></span>
       </label>
       <p class="status-warn" id="status-warn" role="status" aria-live="polite"></p>
     </div>
-    <p class="intake-note"><strong>Country of birth</strong> counts (chargeability) — “China” = mainland-born; “Rest of World” = not listed separately. Inputs live in this page's link, so a bookmark or shared link reopens on your forecast.</p>
+    <p class="intake-note"><strong>Country of birth</strong> counts — “China” = mainland-born. Inputs live in the page link; bookmarks/shares reopen this forecast.</p>
   </section>
 
   <!-- HERO ANSWER -->
@@ -460,7 +465,7 @@ footer strong{color:var(--muted)}
     <div class="hero-eyebrow" id="hero-eyebrow">EB-2 India · priority date Jan 2015 · I-485 pending</div>
     <p class="hero-answer" id="hero-answer">—</p>
     <p class="hero-sub" id="hero-sub"></p>
-    <p class="lever-label">How we calculate <span>— the recommended model is the answer; others are a cross-check.</span></p>
+    <p class="lever-label">Model <span>— recommended is the answer; others cross-check.</span></p>
     <div class="model-tabs" role="tablist" aria-label="Forecast model" id="model-tabs">
       <button type="button" role="tab" data-model="sim" aria-selected="true">Queue simulation<span class="rec">Recommended</span></button>
       <button type="button" role="tab" data-model="trend" aria-selected="false">Bulletin trend</button>
@@ -469,12 +474,12 @@ footer strong{color:var(--muted)}
     <div class="model-explain" id="model-explain"></div>
     <p class="model-agree" id="model-agree"></p>
     <div class="marker-row">
-      <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">Good luck: more visas, more exits ahead.</div></div>
-      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Coin flip — as likely earlier as later. This is the headline number.</div></div>
-      <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this date.</div></div>
+      <div class="marker"><div class="mp" id="mp20">20% chance by</div><div class="md" id="m20">—</div><div class="mn" id="mn20">More visas, more exits.</div></div>
+      <div class="marker mid"><div class="mp" id="mp50">50% chance by</div><div class="md" id="m50">—</div><div class="mn" id="mn50">Coin flip — the headline.</div></div>
+      <div class="marker"><div class="mp" id="mp80">80% chance by</div><div class="md" id="m80">—</div><div class="mn" id="mn80">Plan around this.</div></div>
     </div>
     <div class="graph-panel">
-    <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 360" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg></div>
+    <div class="curve-wrap"><svg id="curve" viewBox="0 0 860 360" role="img" aria-label="Probability curve: chance your priority date is current by each future date"></svg><p class="curve-receipt">3,000 simulations, run in your browser.</p></div>
     </div>
     <div class="waterfall" id="waterfall" aria-label="How the demand ahead of you is built"></div>
     <p class="source-line"><a href="#data" data-view-link="data">Sources &amp; receipts →</a></p>
@@ -482,12 +487,12 @@ footer strong{color:var(--muted)}
       <button type="button" class="share-btn" id="share-btn">Share my result</button>
       <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
     </div>
-    <p class="next-bulletin"><strong>Next Visa Bulletin expected mid-January 2027</strong> — recheck then; forecasts update with each bulletin.</p>
+    <p class="next-bulletin"><strong>Next bulletin: mid-January 2027</strong> — recheck then.</p>
   </section>
 
   <!-- FILING PANEL -->
   <section class="card filing-card" aria-label="Can you file your I-485 now">
-    <div class="hero-eyebrow">Your nearest milestone</div>
+    <div class="hero-eyebrow">Nearest milestone</div>
     <h2>Can you file your I-485 now?</h2>
     <div id="filing-panel" role="status" aria-live="polite"></div>
   </section>
@@ -501,8 +506,8 @@ footer strong{color:var(--muted)}
     <div id="niw-panel"></div>
     <p class="wi-note" id="whatif-note"></p>
     <div class="race-footer">
-      <p><strong>Spouse born in a different country?</strong> You may be able to use their country of birth instead (cross-chargeability) — sometimes a much shorter line. Ask an attorney.</p>
-      <p><strong>Already filed?</strong> Keep your I-485, work permit (EAD), and travel permit (Advance Parole) current, and answer any USCIS requests promptly.</p>
+      <p><strong>Spouse born elsewhere?</strong> Their country may give a shorter line (cross-chargeability) — ask an attorney.</p>
+      <p><strong>Already filed?</strong> Keep I-485, EAD, and Advance Parole current; answer USCIS requests promptly.</p>
     </div>
   </section>
 
@@ -519,43 +524,42 @@ footer strong{color:var(--muted)}
       <span style="color:var(--faint);font-size:13px;font-weight:600">… thousands of people …</span>
       <span class="person you">You</span>
     </div>
-    <p class="plain"><strong>Picture a line at a counter.</strong> Earlier priority date = closer to front; limited cards/year, so the front moves slowly; some leave without a card (<strong>queue exits</strong>). We count the line, estimate cards/year, and simulate thousands of futures for a <strong>range</strong>, not one guessed date.</p>
-    <p class="plain" id="worked-example">Example: ~<strong>26,468 filed applications</strong> ahead of Jan 2015 EB-2 India. At ~<strong>6,200 cards/year</strong> and ~5% yearly exits, division says ~4 years — but years vary. We replay the line <strong>3,000 times</strong> with different luck; how often your turn came by each date = the curve.</p>
+    <p class="plain"><strong>A line at a counter:</strong> earlier date = closer to front; limited cards/year; some leave without one (<strong>queue exits</strong>). We count the line, estimate cards/year, simulate thousands of futures — a <strong>range</strong>, not one date.</p>
+    <p class="plain" id="worked-example">Example: <strong>26,468 filed</strong> ahead (Jan 2015, EB-2 India), ~<strong>6,200 cards/year</strong>, ~5% exits. Years vary, so we replay the line <strong>3,000 times</strong>; turn-by-date frequency = the curve.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><b>Count the line</b><span>Filed applications with earlier dates than yours — official USCIS list.</span></div>
-      <div class="step"><div class="n">2</div><b>Estimate cards per year</b><span>Small base share; unused visas from others can add a lot — or almost nothing.</span></div>
-      <div class="step"><div class="n">3</div><b>Simulate thousands of futures</b><span>Different luck each run: supply, exits, unlisted people.</span></div>
-      <div class="step"><div class="n">4</div><b>Show the range</b><span>“50% by …” = your turn came by then in half the futures. Plan around 80%.</span></div>
+      <div class="step"><div class="n">1</div><b>Count the line</b><span>Earlier-dated filings — USCIS list.</span></div>
+      <div class="step"><div class="n">2</div><b>Cards per year</b><span>Small base + spillover: a lot, or almost none.</span></div>
+      <div class="step"><div class="n">3</div><b>Simulate futures</b><span>Luck varies: supply, exits, unlisted.</span></div>
+      <div class="step"><div class="n">4</div><b>Show the range</b><span>“50% by …” = half the futures. Plan on 80%.</span></div>
     </div>
-    <p class="plain" style="margin-top:14px"><strong>Filing rule:</strong> you may file the I-485 when your priority date is <strong>earlier than the cutoff USCIS accepts that month</strong> — “Current” is just the case where everyone is earlier. The Forecast intake applies this for you.</p>
   </section>
 
   <!-- THE THREE MODELS -->
   <section class="card" aria-label="The three forecast models">
-    <h2>Three models — pick your lens</h2>
-    <p class="sub">Switch on Forecast. Same published data, different assumptions. Disagreement is information.</p>
+    <h2>Three models</h2>
+    <p class="sub">Same data, different assumptions. Disagreement is information.</p>
     <div class="model-grid">
       <div class="exp"><h3>Queue simulation <span class="rec-tag">Recommended</span></h3>
-        <p>Everyone ahead, simulated thousands of times varying supply, exits, and unlisted people. <strong>Best for:</strong> a plannable range.</p></div>
+        <p>Everyone ahead, simulated 3,000× (supply, exits, unlisted vary). <strong>Best for:</strong> a plannable range.</p></div>
       <div class="exp"><h3>Bulletin trend</h3>
-        <p>Extends Final Action speed over <strong>5 years</strong> (Jan 2022 → Jan 2027), bad years included. Lines Current in Jan 2022 have no clean 5-year rate; page says so, falls back to 12 months. <strong>Best for:</strong> a gut-check. <strong>Straight line: assumes future = that average; breaks if retrogression returns.</strong> Barely-moved cutoff = no date.</p></div>
+        <p>Extends Final Action speed, <strong>5 years</strong> (Jan 2022 → 2027); Current-in-2022 lines fall back to 12 months (page says so). <strong>Best for:</strong> gut-check. <strong>Straight line — breaks if retrogression returns.</strong></p></div>
       <div class="exp"><h3>Supply math</h3>
-        <p>People ahead ÷ cards/year, no luck. <strong>Best for:</strong> bounds. <strong>Assumes steady supply — never true.</strong></p></div>
+        <p>People ahead ÷ cards/year. <strong>Best for:</strong> bounds. <strong>Assumes steady supply — never true.</strong></p></div>
     </div>
-    <p class="plain" style="margin-top:16px"><strong>Why do models usually agree?</strong> Cousins, not independent witnesses: same queue count, same cards/year estimate. Supply math = simulation minus luck; trend speed was caused by that same supply/queue. Agreement = robust to method, not proof the shared estimate is right. The honest uncertainty is the 20–80% band, which samples that shared supply estimate with wide year-to-year swings.</p>
+    <p class="plain" style="margin-top:16px"><strong>Why agree?</strong> Cousins, not witnesses: same queue, same cards/year. Agreement ≠ proof — the 20–80% band carries the real uncertainty.</p>
   </section>
 
   <!-- PLAIN-LANGUAGE DEFINITIONS -->
   <section aria-label="Plain-language definitions" style="margin-bottom:18px">
     <div class="exp-grid">
       <div class="exp"><h3>The two charts</h3>
-        <p><strong>Final Action</strong> = “now serving” — only dates <strong>earlier</strong> than it can be approved; we predict when it reaches you. <strong>Dates for Filing</strong> runs ahead of it: when USCIS accepts that chart (it does for January 2027), earlier-than-cutoff dates may file the I-485 <strong>early</strong>, unlocking possible work/travel permits while waiting. Both publish monthly in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Visa Bulletin</a>.</p></div>
+        <p><strong>Final Action</strong> = “now serving”: only <strong>earlier</strong> dates can be approved. <strong>Dates for Filing</strong> runs ahead — when USCIS accepts it (Jan 2027: yes), earlier dates may file early for work/travel permits. Monthly in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Visa Bulletin</a>.</p></div>
       <div class="exp"><h3>Spillover — unused visas</h3>
-        <p>7% per-country cap: India/China start at ~<strong>2,800 cards/year</strong> per EB category. Unused visas go to longest lines — generous year: several× base; lean year: barely more. That swing = most of your curve's width.</p></div>
+        <p>7% cap: India/China start ~<strong>2,800/year</strong> per category. Unused visas go to longest lines — several× base, or barely more. That swing = most of the curve's width.</p></div>
       <div class="exp"><h3>Retrogression</h3>
-        <p>“Now serving” sometimes moves <strong>backward</strong> (demand surge / supply shrink). Jan 2027 bulletin advanced most EB dates but warns of reversal. A forecast hiding that isn't honest.</p></div>
-      <div class="exp"><h3>Why a range, not one date?</h3>
-        <p>Inputs (spillover, exits, unlisted people) are uncertain, so the honest answer is a <strong>range with odds</strong> — 20/50/80%. Hope for 20%; plan around 80%.</p></div>
+        <p>“Now serving” can move <strong>backward</strong>. Jan 2027 advanced most dates but warns of reversal.</p></div>
+      <div class="exp"><h3>Why a range?</h3>
+        <p>Inputs are uncertain; honest answer = <strong>odds</strong> (20/50/80%). Hope for 20%, plan on 80%.</p></div>
     </div>
   </section>
   </div>
@@ -564,11 +568,11 @@ footer strong{color:var(--muted)}
   <!-- I-140 AWAITING VISA GRAPH -->
   <section class="card" aria-label="Approved I-140 petitions awaiting a visa number">
     <h2>The invisible queue: approved I-140s still waiting</h2>
-    <p class="scope-note"><b>All countries — fixed chart.</b> The bars and totals don’t change when you switch country above; only the green “Your line” callout below follows your selected country and category.</p>
-    <p class="sub">The forecast counts <strong>filed</strong> I-485s. Behind them sits a far larger line USCIS publishes quarterly: <strong>approved I-140 petitions whose priority date isn't current yet</strong> — people who mostly can't even file. September 2026, by category and country of birth. <span class="tag pub">Published</span></p>
+    <p class="scope-note"><b>Fixed chart (all countries)</b> — only the “Your line” callout follows your selection.</p>
+    <p class="sub">Behind filed I-485s: <strong>approved I-140s not yet current</strong> — mostly can't file yet. Sep 2026, by category + birth country. <span class="tag pub">Published</span></p>
     <div class="i140-stats">
-      <div class="stat"><div class="sv">705,566</div><div class="sl">Approved EB-1/EB-2/EB-3 petitions awaiting a visa number, Sep 2026</div></div>
-      <div class="stat"><div class="sv">554,901 · 78.6%</div><div class="sl">Of them, beneficiaries born in India</div></div>
+      <div class="stat"><div class="sv">705,566</div><div class="sl">Approved EB-1/2/3 petitions awaiting a number, Sep 2026</div></div>
+      <div class="stat"><div class="sv">554,901 · 78.6%</div><div class="sl">Born in India</div></div>
     </div>
     <p class="i140-yours" id="i140-yours" role="status" aria-live="polite"></p>
     <div class="i140-toggle" role="group" aria-label="Graph scale" id="i140-toggle">
@@ -589,7 +593,7 @@ footer strong{color:var(--muted)}
         <div class="i140-seg" style="flex-grow:426158;background:#0b5d3b">India 426,158</div>
         <div class="i140-seg" style="flex-grow:36473;background:#2456a6">China</div>
       </div></div>
-      <p class="i140-detail"><b>India 426,158</b> (92.1%) · <b>China 36,473</b> (7.9%) · everyone else <b>0</b> — EB-2 was Current for them. India alone added 69,798 of the quarter's 71,335 rise.</p>
+      <p class="i140-detail"><b>India 426,158</b> (92.1%) · <b>China 36,473</b> (7.9%) · else <b>0</b> (Current). India = 69,798 of the quarter's +71,335.</p>
     </div>
 
     <div class="i140-row">
@@ -614,7 +618,7 @@ footer strong{color:var(--muted)}
         <div class="i140-seg" style="flex-grow:964;background:#2456a6"></div>
         <div class="i140-seg" style="flex-grow:228;background:#0b5d3b"></div>
       </div></div>
-      <p class="i140-detail"><b>Rest of World 45,739</b> (76.1%) · <b>Mexico 7,492</b> · <b>Philippines 5,705</b> · <b>China 964</b> · <b>India 228</b> — the one EB line India barely touches.</p>
+      <p class="i140-detail"><b>Rest of World 45,739</b> (76.1%) · <b>Mexico 7,492</b> · <b>Philippines 5,705</b> · <b>China 964</b> · <b>India 228</b>.</p>
     </div>
     </details>
 
@@ -624,38 +628,38 @@ footer strong{color:var(--muted)}
         <div class="i140-seg" style="flex-grow:19560;background:#0b5d3b"></div>
         <div class="i140-seg" style="flex-grow:12968;background:#2456a6"></div>
       </div></div>
-      <p class="i140-detail"><b>India 19,560</b> (60.1%) · <b>China 12,968</b> (39.9%) · everyone else <b>0</b>. Smallest bar, fastest line — that's the what-if race in one picture.</p>
+      <p class="i140-detail"><b>India 19,560</b> (60.1%) · <b>China 12,968</b> (39.9%) · else <b>0</b>. Smallest bar, fastest line.</p>
     </div>
 
-    <div class="i140-note"><strong>Read this before quoting the bars.</strong> These are <strong>petitions, not people</strong>: one person with an EB-2, an EB-3 downgrade, and an NIW is three petitions, and USCIS states its data do not identify or exclude multiple petitions for the same person — so duplicates can't be flagged or removed from public data. Running the other way, <strong>spouses and children are excluded</strong> (primary beneficiaries only), so people waiting outnumber petitions. There's <strong>no priority-date breakdown</strong>, so this graph sizes each line but can't place you in it — that's what the filed-I-485 inventory and the forecast are for. Counts are taken against the September 2026 bulletin, when EB-2 India was <strong>Unavailable</strong> — every approved EB-2 India petition counted that month, which inflates the June→September jump. EB-4/EB-5 petitions (223,262 more, on Forms I-360/I-526) bring USCIS's all-category total to 928,828; they're excluded here because this page forecasts EB-1/EB-2/EB-3.</div>
-    <p class="source-line">Source: USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Form I-140, I-360, I-526/E Approved EB Petitions Awaiting Visa Availability</a>, as of September 2026 (FY2026 Q4, released Dec 16, 2026); June 2026 comparison from the FY2026 Q3 release. Country = beneficiary's country of birth.</p>
+    <div class="i140-note"><strong>Before quoting:</strong> <strong>petitions, not people</strong> — duplicates (EB-2 + downgrade + NIW = 3) can't be flagged in USCIS data; <strong>spouses/children excluded</strong>, so people outnumber petitions. <strong>No priority-date breakdown</strong> — sizes lines, can't place you. Sep 2026 EB-2 India was <strong>Unavailable</strong>, inflating the Jun→Sep jump. EB-4/5 (223,262; total 928,828) excluded — not forecast here.</div>
+    <p class="source-line">USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Approved EB Petitions Awaiting Visa Availability</a>, Sep 2026 (FY2026 Q4, Dec 16, 2026); Jun 2026 = Q3. Country = birth country.</p>
   </section>
 
   <!-- EB-2 INDIA ISSUED PER YEAR -->
   <section class="card" aria-label="EB-2 India green cards issued per fiscal year">
     <h2>EB-2 India green cards issued, year by year</h2>
-    <p class="scope-note"><b>India reference — fixed chart.</b> This chart always shows EB-2 India; it does not change with the country toggle above.</p>
-    <p class="sub">Visa numbers charged to India in EB-2 each <strong>fiscal year (Oct–Sep)</strong>, FY2010–FY2024 published, plus FY2025 estimated (Table V pending) — consular issuances <strong>plus</strong> adjustments of status, spouses and children included (each person uses one number). <span class="tag pub">Published</span> <span class="tag est">FY2025 Estimated</span></p>
+    <p class="scope-note"><b>Fixed chart:</b> always EB-2 India.</p>
+    <p class="sub">EB-2 numbers charged to India per <strong>fiscal year</strong>, FY2010–24 + FY2025 est. — consular <strong>+</strong> adjustments, family included. <span class="tag pub">Published</span> <span class="tag est">FY2025 Estimated</span></p>
     <div class="issued-chart"><svg id="issued-svg" viewBox="0 0 880 384" role="img" aria-label="Bar chart: EB-2 visa numbers charged to India by fiscal year, FY2010 to FY2024 published, plus FY2025 as a hatched estimated bar of about 3,000 to 4,000 with Table V pending. Values are listed in the table below the chart."></svg></div>
     <div class="issued-legend" aria-hidden="true">
-      <span><span class="dot" style="background:#0b5d3b"></span>10,000+ issued (spillover years)</span>
+      <span><span class="dot" style="background:#0b5d3b"></span>10,000+ (spillover)</span>
       <span><span class="dot" style="background:#bfe0cd"></span>Under 10,000</span>
-      <span><span class="hatch"></span>FY2025 est. ≈3,000–4,000 estimated — Table V pending (whisker = range)</span>
-      <span><span class="dash"></span>≈2,800/yr statutory base share (7% per-country cap) — everything above it is spillover</span>
+      <span><span class="hatch"></span>FY2025 est. ≈3,000–4,000 (Table V pending)</span>
+      <span><span class="dash"></span>≈2,800/yr base share — above = spillover</span>
     </div>
-    <p class="issued-insight"><strong>Two regimes, almost no middle.</strong> In 8 of the 15 published years India EB-2 got <span id="issued-floor-range">2,599–7,235</span>; in the other 7 it got <span id="issued-spill-range">17,193–59,431</span> — no year landed in between. FY2021–FY2022 alone account for <span id="issued-share">39%</span> of the 15-year published total (<span id="issued-total">223,945</span>, FY2025 estimate excluded), when pandemic-era unused family visas spilled into employment categories. The two most recent published years are back near the floor (FY2023: 4,301 · FY2024: 3,916), and the FY2025 estimate (≈3,000–4,000) is another near-floor year. That swing — not the queue count — is the forecast's biggest uncertainty, and why the forecast samples supply with wide swings instead of assuming one steady number.</p>
+    <p class="issued-insight"><strong>Two regimes, no middle:</strong> 8 years at <span id="issued-floor-range">2,599–7,235</span>, 7 at <span id="issued-spill-range">17,193–59,431</span>. FY2021–22 alone = <span id="issued-share">39%</span> of the total (<span id="issued-total">223,945</span>) — pandemic family spillover. FY2023–25 back near floor (4,301 · 3,916 · ≈3,000–4,000 est.). That swing is the forecast's biggest uncertainty — hence wide supply sampling.</p>
     <details class="issued-details"><summary>Exact numbers by fiscal year ▸</summary>
       <div class="issued-table" id="issued-table" aria-label="Exact EB-2 India numbers by fiscal year"></div>
     </details>
-    <p class="source-line"><strong>Why yearly, not monthly?</strong> The complete count — consular issuances plus adjustments of status, by category and country of chargeability — publishes only once a year, in Table V of the State Department's <em>Report of the Visa Office</em>; monthly files count only consular issuances and would badly undercount, since most EB-2 India green cards are adjustments inside the U.S. <strong>FY2025:</strong> the complete Table V is not published yet, so the hatched bar is an estimate — the consular-only count was just 129 (most India EB-2 is adjustment of status, not in monthly consular data); the estimate is the 7% share floor (≈3,000) plus possible Rest-of-World leftovers (to ≈4,000), and all EB-2 numbers were exhausted by September 2025. We'll replace it with the published figure when Table V releases. Source: U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">Report of the Visa Office</a>, Table V (Part 2), India row, FY2010–FY2024 (e.g. <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2023AnnualReport/FY2023_AR_TableV_Part2.pdf" target="_blank" rel="noopener">FY2023 Table V Part 2 (PDF)</a> · <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2016AnnualReport/FY16AnnualReport-TableV-Part2.pdf" target="_blank" rel="noopener">FY2016 Table V Part 2 (PDF)</a>). Chargeability is normally country of birth.</p>
+    <p class="source-line"><strong>Yearly only:</strong> complete count (consular + adjustments) publishes annually in Table V; monthly consular files undercount (most EB-2 India = adjustments; FY2025 consular-only = 129). FY2025 est. = 7% floor (≈3,000) + possible leftovers (→≈4,000); replaced when Table V lands. State Dept., <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">Report of the Visa Office</a>, Table V Pt. 2, India, FY2010–24 (<a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2023AnnualReport/FY2023_AR_TableV_Part2.pdf" target="_blank" rel="noopener">FY2023 PDF</a> · <a href="https://travel.state.gov/content/dam/visas/Statistics/AnnualReports/FY2016AnnualReport/FY16AnnualReport-TableV-Part2.pdf" target="_blank" rel="noopener">FY2016 PDF</a>).</p>
   </section>
 
   <!-- FORECAST ARCHIVE & ACCURACY -->
   <section class="card" aria-label="Forecast archive and accuracy">
     <h2>Forecast archive &amp; accuracy <span class="tag mod">Modeled</span></h2>
-    <p class="sub">Every month we freeze that month's forecasts for all 15 lines at a fixed set of priority dates, and never edit them afterwards. As later Visa Bulletins publish, we score the frozen forecasts against what actually happened — so accuracy is checkable instead of claimed.</p>
-    <div class="honesty-box"><strong>Snapshots frozen: 1</strong> (Dec 2026, January 2027 bulletin). <strong>Bulletins scored so far: 0</strong> — the first scoring lands with the February 2027 bulletin. <strong>No backtest is claimed:</strong> forecasts before Dec 2026 were not frozen, so they don't count.</div>
-    <p class="card-note"><strong>How scoring works:</strong> each month we record where Final Action actually stands vs the frozen 20/50/80 dates for each grid point; once a grid priority date becomes current, we record the median error in months.</p>
+    <p class="sub">Monthly forecasts (15 lines, fixed dates) frozen, never edited, scored against later bulletins — accuracy checkable, not claimed.</p>
+    <div class="honesty-box"><strong>Frozen: 1</strong> (Dec 2026). <strong>Scored: 0</strong> — first with Feb 2027 bulletin. <strong>No backtest claimed</strong> (nothing frozen before Dec 2026).</div>
+    <p class="card-note"><strong>Scoring:</strong> monthly Final Action vs frozen 20/50/80; median error (months) once a date turns current.</p>
     <details class="archive-details">
       <summary>Frozen Dec 2026 snapshot — all 15 lines ▸</summary>
       <div class="data-scroll">
@@ -664,14 +668,14 @@ footer strong{color:var(--muted)}
           <tbody id="archive-tbody"></tbody>
         </table>
       </div>
-      <p class="card-note">Queue-simulation model, 3,000 seeded runs, USCIS inventory Nov 9, 2026, per-line modeled supply/exits and +12% unlisted demand. The same snapshot is stored as a JSON file in the site repo: <a href="archive/forecast-snapshot-2026-12.json">archive/forecast-snapshot-2026-12.json</a>.</p>
+      <p class="card-note">Simulation, 3,000 seeded runs, inventory Nov 9, 2026, +12% unlisted. JSON: <a href="archive/forecast-snapshot-2026-12.json">archive/forecast-snapshot-2026-12.json</a>.</p>
     </details>
   </section>
 
   <!-- QUEUE ANATOMY -->
   <section class="card" aria-label="Queue anatomy, September to November 2026">
     <h2>Queue anatomy: what changed Sep → Nov 2026 <span class="tag pub">Published</span> <span class="tag est">D cells Estimated</span></h2>
-    <p class="sub">We diff USCIS's monthly pending-I-485 inventory releases (Sep 3, Oct 5, Nov 9, 2026) cohort by cohort: growth in a cohort = new filings/interfiles landing; shrinkage = approvals and other exits.</p>
+    <p class="sub">USCIS inventory diffed by cohort (Sep 3 / Oct 5 / Nov 9, 2026): growth = filings/interfiles; shrinkage = approvals/exits.</p>
     <div class="data-scroll">
       <table class="data-table" aria-label="Pending I-485 inventory by line, September 3, October 5 and November 9, 2026">
         <thead><tr><th scope="col">Line</th><th scope="col">Sep 3</th><th scope="col">Oct 5</th><th scope="col">Nov 9</th><th scope="col">Sep→Oct</th><th scope="col">Oct→Nov</th></tr></thead>
@@ -696,31 +700,31 @@ footer strong{color:var(--muted)}
       </table>
     </div>
     <ol class="findings">
-      <li><strong>Filing-chart wave:</strong> when the new fiscal year's Dates for Filing opened in October, whole cohorts appeared that were previously zero — China EB-2 priority-year 2022 went 0 → 66 → 3,535; China EB-3 2022–2024 added ~4,900; India EB-1 priority-year 2024 went 0 → 41 → 2,853. These people were always in line; October is when they became countable.</li>
-      <li><strong>Old India cohorts are draining, slowly:</strong> India EB-2+EB-3 with priority dates before 2015 shrank by 616 (Sep→Oct) and 184 (Oct→Nov), even though the 2014 cohort itself grew by 408 in Oct→Nov as late filers/interfiles landed — approvals at the front (2013 cohort: −602 in Oct→Nov) outran inflow behind them.</li>
-      <li><strong>Rest-of-World EB-2 peaked and turned:</strong> 43,790 → 48,430 → 46,805. The 2025 cohort is still growing (+1,826 in Oct→Nov) but 2024-cohort approvals (−2,053) now dominate — the ROW stock that eats FY2027 spillover is real but no longer ballooning.</li>
-      <li><strong>ROW EB-3 is draining fast</strong> (−2,275, then −1,932), led by its 2023 cohort (−1,729, then −1,232): approvals, not exits we can identify.</li>
+      <li><strong>Filing-chart wave:</strong> October's Dates for Filing made zero cohorts countable — China EB-2 2022: 0 → 66 → 3,535; China EB-3 2022–24: ~+4,900; India EB-1 2024: 0 → 41 → 2,853.</li>
+      <li><strong>Old India draining slowly:</strong> pre-2015 EB-2+3 −616, then −184 — front approvals (2013: −602 Oct→Nov) outran 2014 inflow (+408).</li>
+      <li><strong>ROW EB-2 peaked:</strong> 43,790 → 48,430 → 46,805 (2025 +1,826; 2024 approvals −2,053). Spillover-eating stock, no longer ballooning.</li>
+      <li><strong>ROW EB-3 draining fast</strong> (−2,275; −1,932), led by 2023 cohort (−1,729; −1,232).</li>
     </ol>
-    <p class="card-note"><strong>Caveats:</strong> counts are pending I-485 applications (dependents included), Available + Awaiting Availability summed; suppressed “D” cells (1–9 cases) counted at midpoint 5, so small deltas are noise; a cohort growing is consistent with new filings or category transfers (interfiles) but the inventory cannot tell them apart; consular and not-yet-filed demand is not in these files.</p>
+    <p class="card-note"><strong>Caveats:</strong> pending I-485s, dependents incl.; suppressed “D” cells (1–9) at midpoint 5 — small deltas are noise; growth can't split filings vs interfiles; consular/unfiled absent.</p>
   </section>
 
   <!-- SPILLOVER TRACKER -->
   <section class="card" aria-label="Spillover tracker, fiscal year 2027">
     <h2>Spillover tracker: FY2027 <span class="tag est">Estimated</span> <span class="tag mod">Modeled</span></h2>
-    <p class="sub">How many extra visas India might get this fiscal year (Oct 2026–Sep 2027) beyond its small base share, and what we watch. Refreshed when USCIS/State publish new usage data; last updated Dec 2026.</p>
+    <p class="sub">Extra FY2027 visas India might get beyond base share. Updated Dec 2026; refreshed on new USCIS/State data.</p>
     <div class="spill-grid">
       <div class="spill-tile"><div class="sv">~75,000 <span class="tag est">Estimated</span></div>
-        <div class="sl">FY2026 family visas unused, spilling into FY2027 employment (range 75,000–105,000).</div></div>
+        <div class="sl">FY2026 family unused → FY2027 employment (75,000–105,000).</div></div>
       <div class="spill-tile"><div class="sv">~215,000–245,000 <span class="tag est">Estimated</span></div>
-        <div class="sl">FY2027 employment-based limit, vs the 140,000 statutory floor. Official limit not yet published.</div></div>
+        <div class="sl">FY2027 EB limit (floor 140,000); official unpublished.</div></div>
       <div class="spill-tile"><div class="sv">~4,300–4,900 <span class="tag mod">Modeled</span></div>
-        <div class="sl">India base share per EB category at that limit (7% of the 28.6% category share), vs ~2,800 at the floor.</div></div>
+        <div class="sl">India base/category at that limit (vs ~2,800 floor).</div></div>
       <div class="spill-tile"><div class="sv">~6,500 <span class="tag mod">Modeled</span></div>
-        <div class="sl">EB-2 India FY2027 total estimate (range 4,300–9,000) — base share plus modest Rest-of-World/EB-1 leftovers. FY2026 EB-2 India was an estimated ~9,300, and leftovers shrink when ROW demand is high.</div></div>
+        <div class="sl">EB-2 India FY2027 total (4,300–9,000): base + modest leftovers. FY2026 ≈9,300; leftovers shrink as ROW demand rises.</div></div>
       <div class="spill-tile"><div class="sv">46,805 <span class="tag pub">Published</span></div>
-        <div class="sl">ROW EB-2 pending stock Nov 9, 2026 — the demand competing for leftovers (see Queue anatomy above).</div></div>
+        <div class="sl">ROW EB-2 pending, Nov 9, 2026 — competes for leftovers.</div></div>
       <div class="spill-tile"><div class="sv">255,699 vs 110,982 <span class="tag pub">Published</span></div>
-        <div class="sl">EB I-485 receipts, FY2026 vs FY2025 — the filing wave behind the ROW stock.</div></div>
+        <div class="sl">EB I-485 receipts FY2026 vs FY2025 — the filing wave.</div></div>
     </div>
     <div class="data-scroll">
       <table class="data-table" aria-label="India base share versus modeled supply by category">
@@ -732,104 +736,103 @@ footer strong{color:var(--muted)}
         </tbody>
       </table>
     </div>
-    <p class="card-note">Model supply above base share = expected spillover averaged over years, which is exactly the uncertainty the forecast curve samples.</p>
-    <p class="card-note"><strong>Watch list:</strong> official FY2027 limit when State publishes it; quarterly USCIS approvals pace (using ~215,000 numbers needs faster adjudication than FY2026); ROW pending stock in each new inventory.</p>
+    <p class="card-note">Supply above base = average expected spillover — the curve's sampled uncertainty.</p>
+    <p class="card-note"><strong>Watch:</strong> official FY2027 limit; USCIS approval pace; ROW stock per inventory.</p>
   </section>
 
   <!-- RECEIPTS -->
   <section class="card" aria-label="Data sources and receipts" id="data-sources">
     <h2>Receipts, number by number</h2>
-    <p class="sub">Three kinds, never blended silently:
-      <span class="tag pub">Published</span> government figures,
-      <span class="tag est">Estimated</span> derived from published data, and
-      <span class="tag mod">Modeled</span> simulation output.</p>
+    <p class="sub"><span class="tag pub">Published</span> government ·
+      <span class="tag est">Estimated</span> derived ·
+      <span class="tag mod">Modeled</span> simulation. Never blended silently.</p>
     <table class="receipts">
       <tr>
         <td><span class="rv">January 2027 Visa Bulletin</span> <span class="tag pub">Published</span><br>
-          <span class="rs"><strong>Final Action</strong> — EB-1: Rest of World / Mexico / Philippines <strong>Current</strong>, China Oct 1, 2023, India Jun 1, 2023. EB-2: Rest of World / Mexico / Philippines Jan 1, 2026, China Apr 1, 2022, India Mar 1, 2014. EB-3: Rest of World / Mexico Aug 15, 2024, China Jun 22, 2023, Philippines Nov 15, 2023, India May 22, 2014.<br><strong>Dates for Filing</strong> — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Jul 1, 2024. EB-2: Rest of World / Mexico / Philippines Aug 15, 2026, China Jan 1, 2023, India Jan 15, 2015. EB-3: Rest of World / Mexico Nov 1, 2024, China Apr 1, 2024, Philippines Jan 1, 2024, India Jan 15, 2015. USCIS accepts the Dates for Filing chart for January filings. No EB-1/2/3 category is “Unavailable” this month; the bulletin warns retrogression may follow the January advances.</span></td>
-        <td><span class="rs">U.S. Dept. of State, Bulletin No. 22, Vol. XI, released Dec 22, 2026, effective Jan 1, 2027. Values cross-checked Dec 26, 2026 against multiple independent reports of the bulletin (the official page itself was not directly retrievable that day); confirm in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official January 2027 bulletin at travel.state.gov</a> before acting. December 2026 dates govern through Dec 31. Which chart USCIS accepts for January filings is on the <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">USCIS filing-charts page</a>.</span></td>
+          <span class="rs"><strong>Final Action</strong> — EB-1: Rest of World / Mexico / Philippines <strong>Current</strong>, China Oct 1, 2023, India Jun 1, 2023. EB-2: Rest of World / Mexico / Philippines Jan 1, 2026, China Apr 1, 2022, India Mar 1, 2014. EB-3: Rest of World / Mexico Aug 15, 2024, China Jun 22, 2023, Philippines Nov 15, 2023, India May 22, 2014.<br><strong>Dates for Filing</strong> — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Jul 1, 2024. EB-2: Rest of World / Mexico / Philippines Aug 15, 2026, China Jan 1, 2023, India Jan 15, 2015. EB-3: Rest of World / Mexico Nov 1, 2024, China Apr 1, 2024, Philippines Jan 1, 2024, India Jan 15, 2015. USCIS accepts Dates for Filing. None “Unavailable”; retrogression warned.</span></td>
+        <td><span class="rs">State Dept. Bulletin 22, Vol. XI (Dec 22, 2026; eff. Jan 1, 2027), cross-checked Dec 26 — confirm in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official bulletin</a>. Accepted chart: <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">USCIS filing charts</a>.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Filing-window estimate</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">Assumes Dates for Filing keeps today's lead over Final Action (in priority-date months) and runs the same queue simulation for when Final Action reaches your date minus that lead; the window shown is its 20–80% range. Filing unlocks <em>applications</em> for an EAD and Advance Parole — approval and timing are USCIS's, not guaranteed — and months when USCIS accepts only the Final Action chart, or Dates for Filing retrogresses, push filing later.</span></td>
-        <td><span class="rs">Inputs: January 2027 bulletin, USCIS filing-chart decision, headline model. No separate filing-date data exists to fit against — rougher than the headline.</span></td>
+          <span class="rs">Filing chart keeps today's lead; same simulation to (your date − lead); 20–80% shown. EAD/Advance Parole = <em>applications</em>, not guaranteed; Final-Action-only months or retrogression push filing later.</span></td>
+        <td><span class="rs">Jan 2027 bulletin + USCIS chart + headline model. No filing-date data to fit — rougher than headline.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Filing-status logic (step 4)</span> <span class="tag pub">Published</span><br>
-          <span class="rs">Step 4 is derived from the charts: an I-485 may be filed only when the priority date is <strong>earlier than the accepted cutoff</strong> (January 2027: Dates for Filing). Past the cutoff, status is auto-set to not filed and “pending” is disabled — the earlier-window exception aside; a priority month equal to the cutoff month keeps the choice, since the exact day decides. Inside the chart the choice is kept (EAD/Advance Parole, processing tail, filed inventory), but status never changes the queue math, and shared links encode it only when meaningful — an impossible “pending” link is corrected on open, with the reason shown.</span></td>
-        <td><span class="rs">Cutoffs: January 2027 bulletin above; accepted chart: <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">USCIS filing-charts page</a>. Charts only — status, admissibility, and a bona fide job offer also matter; confirm with an attorney.</span></td>
+          <span class="rs">Derived: file only if date <strong>earlier than accepted cutoff</strong> (Jan 2027: Dates for Filing). Past it, “pending” disabled (exception aside); cutoff month = <strong>exact day decides</strong>. Status never changes queue math; impossible links corrected on open.</span></td>
+        <td><span class="rs">Bulletin above + <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin" target="_blank" rel="noopener">USCIS filing charts</a>. Status/admissibility/job offer also matter — attorney.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Pending I-485 inventory</span> <span class="tag pub">Published</span><br>
-          <span class="rs">Queue counts by country, category, and priority-date month. Pending totals — India: EB-1 22,293 · EB-2 27,544 · EB-3 15,357. China: 7,787 · 7,776 · 6,667. Philippines: 499 · 866 · 1,531. Mexico: 2,139 · 2,210 · 3,136. Rest of World: 31,374 · 46,805 · 26,104. Cells USCIS suppresses (1–9 cases, shown as “D”) are counted at the midpoint, 5 — that part is <span class="tag est">Estimated</span>; it is negligible for India/China/Rest of World but a larger share of the small Mexico and Philippines queues.</span></td>
-        <td><span class="rs">USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Pending Applications for Employment-Based Preference Categories</a>, as of Nov 9, 2026 (posted Dec 1, 2026). Adjustment-of-status cases only — consular and not-yet-filed cases are not in this file.</span></td>
+          <span class="rs">By country/category/month. Totals — India: 22,293 · 27,544 · 15,357. China: 7,787 · 7,776 · 6,667. Philippines: 499 · 866 · 1,531. Mexico: 2,139 · 2,210 · 3,136. ROW: 31,374 · 46,805 · 26,104 (EB-1/2/3). Suppressed “D” cells (1–9) at midpoint 5 <span class="tag est">Estimated</span> — larger share in small Mexico/Philippines queues.</span></td>
+        <td><span class="rs">USCIS, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">Pending EB Applications</a>, Nov 9, 2026. Adjustments only — no consular/unfiled.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Queue exits ≈ 6%/yr floor</span> <span class="tag est">Estimated</span><br>
-          <span class="rs">EB-2+EB-3 India, 2014 priority dates: 34,025 pending on Sep 3, 2026 → 33,846 on Oct 5, in a window when that cohort could neither file nor be approved. Net exits of at least 179 in 32 days. One window, not a fitted rate — the model samples 2–8%/yr around it.</span></td>
-        <td><span class="rs">Measured Dec 24, 2026 from the archived USCIS Sep/Oct/Nov 2026 inventory snapshots in the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. The following month the same cohort grew by 408 when Dates for Filing opened — inflow is modeled separately, gated by the filing chart.</span></td>
+          <span class="rs">EB-2+3 India 2014: 34,025 (Sep 3) → 33,846 (Oct 5, 2026), when it could neither file nor be approved — ≥179 exits/32 days. One window; model samples 2–8%/yr.</span></td>
+        <td><span class="rs">Measured Dec 24, 2026, USCIS Sep–Nov snapshots (<a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">data library</a>). Next month +408 (filing opened) — inflow modeled separately.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Visa supply &amp; spillover</span> <span class="tag est">Estimated</span><br>
-          <span class="rs">Each of EB-1/EB-2/EB-3 gets 28.6% of ~140,000 employment-based visas a year (~40,000 per category, more when unused family numbers spill over); the 7% per-country cap leaves oversubscribed India/China a small base share, dependent on spillover (see the spillover definition in How it works). Other lines are modeled from their share of the pool relative to their queues. Your line's modeled median supply, queue-exit rate, and unlisted addon are stated as static assumptions in the demand waterfall on the Forecast view; supply is the biggest uncertainty, hence the curve.</span></td>
-        <td><span class="rs">INA §§201–203 allocation structure; USCIS summarizes the ~140,000/year employment-based total on its <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers" target="_blank" rel="noopener">Permanent Workers page</a>. The real number varies by year, so the simulation samples it instead of assuming it stays constant.</span></td>
+          <span class="rs">EB-1/2/3: 28.6% each of ~140,000/yr (~40,000/category + family spillover); 7% cap → small India/China base, spillover-dependent. Your line's supply/exits/addon: waterfall assumptions. Supply = biggest uncertainty.</span></td>
+        <td><span class="rs">INA §§201–203; <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers" target="_blank" rel="noopener">USCIS Permanent Workers</a> (~140,000/yr). Varies yearly — sampled, not fixed.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Demand bridge: unfiled rate, unlisted addon, dedup</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">The waterfall reconciles exactly: filed + unfiled + addon − dedup = effective demand. <strong>Unfiled rate:</strong> past the inventory horizon (Jan 2015 for EB-2/EB-3 India, Jun 2024 for EB-1 India), demand extrapolates at a per-month rate near the filed pace of the last fully observed priority-date year, dependents included — India: EB-1 ≈950/month, EB-2 ≈1,650/month, EB-3 ≈1,150/month (other lines show in their waterfall). An extrapolation, not a count: no public file breaks the unfiled pool down by priority month. <strong>Unlisted addon, +12% of filed:</strong> consular-processing cases (inventory is adjustment-only), eligible-but-unfiled, late filers — <em>not</em> dependents (filed family is already counted), and identical whether or not you have filed. <strong>Dedup:</strong> EB-2/EB-3 double-sitting removed via overlap factor (EB-2 India 0.86, EB-3 India 0.91, EB-1 0.985). All three are <strong>sampled with noise</strong> every run around those fixed central values.</span></td>
-        <td><span class="rs">No public file counts these directly — hence Modeled labels and separate waterfall lines. Past the filing horizon most demand is this modeled part and the hero flags it (“mostly estimated — rougher forecast”).</span></td>
+          <span class="rs">Filed + unfiled + addon − dedup = effective. <strong>Unfiled:</strong> past horizon (EB-2/3 India Jan 2015; EB-1 Jun 2024), extrapolated at last observed filed pace — India ≈950 / 1,650 / 1,150 per month (EB-1/2/3). <strong>Addon +12%:</strong> consular + eligible-unfiled; <em>not</em> dependents; same filed or not. <strong>Dedup:</strong> overlap 0.86 / 0.91 / 0.985. All <strong>sampled</strong> per run.</span></td>
+        <td><span class="rs">No public count exists — hence Modeled. Past horizon, hero flags “mostly estimated.”</span></td>
       </tr>
       <tr>
         <td><span class="rv">Bulletin trend history</span> <span class="tag pub">Published</span><br>
-          <span class="rs">The trend model uses a <strong>five-year window</strong>: Final Action movement from the January 2022 bulletin to January 2027, so retrogression years are inside the average instead of a single generous year setting the speed. January 2022 Final Action — EB-1: <strong>Current</strong> in every chargeability area. EB-2: China Jan 22, 2019, India Jul 8, 2012, Rest of World / Mexico / Philippines Current. EB-3: China Mar 22, 2018, India Jan 15, 2012, Rest of World / Mexico / Philippines Current. Only the four lines with a cutoff date at both ends (EB-2/EB-3 India and China) have a clean five-year rate. Every other line was Current in January 2022 and retrogressed later, so no honest five-year rate exists for it; those lines fall back to the January 2026 → January 2027 window (January 2026 Final Action — EB-1: Rest of World / Mexico / Philippines Current, China &amp; India Feb 1, 2023; EB-2: Rest of World / Mexico / Philippines Apr 1, 2024; EB-3: Rest of World / Mexico / Philippines Apr 22, 2023) and the Forecast view states which window it used.</span></td>
-        <td><span class="rs">U.S. Dept. of State, <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html" target="_blank" rel="noopener">Visa Bulletin for January 2022 at travel.state.gov</a> (Bulletin No. 61, Vol. X), cross-checked Dec 26, 2026 against independent reproductions of that bulletin; fallback window from the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html" target="_blank" rel="noopener">January 2026 bulletin</a>. A five-year average still assumes the future resembles that average — which is why the trend answer keeps its straight-line warning.</span></td>
+          <span class="rs"><strong>Five-year window</strong> (Jan 2022 → 2027; retrogression inside the average). Jan 2022 — EB-1: Current everywhere. EB-2: China Jan 22, 2019, India Jul 8, 2012, else Current. EB-3: China Mar 22, 2018, India Jan 15, 2012, else Current. Only EB-2/3 India/China have clean rates; others (Current then) fall back to Jan 2026 → 2027 (Jan 2026 — EB-1: China/India Feb 1, 2023, else Current; EB-2 ROW/MX/PH Apr 1, 2024; EB-3 ROW/MX/PH Apr 22, 2023), stated on Forecast.</span></td>
+        <td><span class="rs"><a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2022/visa-bulletin-for-january-2022.html" target="_blank" rel="noopener">Jan 2022 bulletin</a> (61, Vol. X), cross-checked Dec 26, 2026; fallback <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2026/visa-bulletin-for-january-2026.html" target="_blank" rel="noopener">Jan 2026</a>. Straight-line warning stays.</span></td>
       </tr>
       <tr>
         <td><span class="rv">What-if category race</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">EB-1/EB-2/EB-3 rows rerun the simulation at base supply with your priority date retained — generally allowed under <strong>8 CFR 204.5(e)</strong> if the earlier I-140 was approved and not revoked for fraud/material misrepresentation. Endpoints are labeled per row (EB-1/2/3: priority date current, approval trailing by processing; EB-5: conditional residence). Petition lag (modeled ~3 months EB-2→EB-3 downgrade, ~6 months EB-1, ~18 months where a new PERM is usually needed) counts only when it outlasts the queue; where lag would collapse the EB-1 band to one month it is widened for variance the simulation can't see. <strong>Converter optimism:</strong> EB-1 rows don't add future EB-2/EB-3 converters carrying earlier dates. NIW is split out — same EB-2 queue, value is independence. Requirements summarized from 8 CFR 204.5.</span></td>
-        <td><span class="rs">Same inventory/bulletin as the headline; summaries are general information — an attorney screens eligibility. Keeping the existing petition alive is the usual hedge.</span></td>
+          <span class="rs">Simulation rerun, date retained (<strong>8 CFR 204.5(e)</strong>, if prior I-140 approved, not fraud-revoked). Endpoints labeled (EB-1/2/3 current; EB-5 conditional residence). Lag ~3 mo downgrade / ~6 EB-1 / ~18 new PERM, counts only if it outlasts queue; collapsed EB-1 band widened. <strong>Converter optimism:</strong> future converters not added. NIW = same queue.</span></td>
+        <td><span class="rs">Headline inventory/bulletin. General info — attorney screens; keep old petition as hedge.</span></td>
       </tr>
       <tr>
         <td><span class="rv">EB-5 rural set-aside row</span> <span class="tag est">Estimated</span><br>
-          <span class="rs">Not simulated — no EB-5 queue count here. January 2027: all set-asides (rural 20%, high-unemployment 10%, infrastructure 2%) <strong>Current for every country</strong>; unreserved Final Action May 1, 2024 (India), Jun 1, 2017 (China), Current elsewhere. Minimum investment, petitions filed <strong>on/after Jan 1, 2027: $937,500</strong> targeted-employment-area/infrastructure, <strong>$1,250,000</strong> standard (was $800,000/$1,050,000 through Dec 31, 2026; holds through Dec 31, 2031). Band (20% ≈ Sep 2028, median ≈ Sep 2029, 80% ≈ Mar 2031) models prep, I-526E (rural priority; FY2026 completed-case median ≈11–14 months, 80% within ≈35.5 months, Nov 2026), and adjustment tail, assuming the set-aside stays Current. Conditional residence 2 years, then I-829. Regional-center program authorized through Sep 30, 2027.</span></td>
-        <td><span class="rs"><a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">January 2027 Visa Bulletin</a> (EB-5 rows cross-checked Dec 28, 2026); <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/about-the-eb-5-visa-classification" target="_blank" rel="noopener">USCIS, About the EB-5 Visa Classification</a> (Jan 1, 2027 amounts, FR Doc. 2026-26241); processing times via <a href="https://www.eb5status.com/en/articles/eb5-processing-times-2026-i526e-i829-i485" target="_blank" rel="noopener">EB5Status summary of USCIS data</a>. Capital at risk — not investment advice.</span></td>
+          <span class="rs">Not simulated. Jan 2027 set-asides (rural 20% / high-unemployment 10% / infrastructure 2%) <strong>Current, all countries</strong>; unreserved May 1, 2024 (India), Jun 1, 2017 (China). Filed <strong>on/after Jan 1, 2027: $937,500</strong> TEA/infrastructure, <strong>$1,250,000</strong> standard (was $800k/$1.05M; holds to Dec 31, 2031). Band Sep 2028 / Sep 2029 / Mar 2031 = prep + I-526E (median ≈11–14 mo) + tail, set-aside staying Current. Conditional 2 yrs → I-829. Program authorized to Sep 30, 2027.</span></td>
+        <td><span class="rs"><a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 bulletin</a> (checked Dec 28); <a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/about-the-eb-5-visa-classification" target="_blank" rel="noopener">USCIS EB-5</a> (FR 2026-26241); times via <a href="https://www.eb5status.com/en/articles/eb5-processing-times-2026-i526e-i829-i485" target="_blank" rel="noopener">EB5Status</a>. Capital at risk — not investment advice.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Approved I-140 petitions awaiting a visa</span> <span class="tag pub">Published</span><br>
-          <span class="rs">Counts are in the graph above; this receipt is method only. Primary beneficiaries only — <strong>dependents excluded</strong>; one person may hold multiple approved petitions and USCIS does not identify or exclude duplicates; <strong>no priority-date breakdown</strong> is published. Counted against the September 2026 Final Action chart, when EB-2 India was Unavailable (inflating that quarter's jump). Full caveats sit at the graph. This count sizes each line; it does not feed the simulation.</span></td>
-        <td><span class="rs">USCIS, Form I-140, I-360, I-526/E Approved EB Petitions Awaiting Visa Availability, FY2026 Q4 (Sep 30, 2026; released Dec 16, 2026) and Q3 (June 2026), via the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. EB-4/EB-5 petitions in the same release (223,262; all-category total 928,828) are excluded from the graph.</span></td>
+          <span class="rs">Method only (counts above). Primary only — <strong>dependents excluded</strong>, duplicates unidentified, <strong>no date breakdown</strong>. Vs Sep 2026 chart (EB-2 India Unavailable). Sizes lines; doesn't feed simulation.</span></td>
+        <td><span class="rs">USCIS Approved EB Petitions, FY2026 Q4/Q3, <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">data library</a>. EB-4/5 (223,262) excluded.</span></td>
       </tr>
       <tr>
         <td><span class="rv">EB-2 India green cards issued per year</span> <span class="tag pub">Published</span> <span class="tag est">FY2025 Estimated</span><br>
-          <span class="rs">FY2025 estimate: FY2025 EB limit 150,037 × 28.6% EB-2 share × 7% India ≈ 3,004 floor, shown as ≈3,000–4,000 allowing Rest-of-World leftovers; Table V pending. Exact published years are in the chart/table above; this receipt is method only. Consular issuances + adjustments of status, dependents included — people, not workers. The ≈2,800/yr reference is the statutory base (7% × 28.6% × 140,000 = 2,803); issuance above it is spillover, and a year can undershoot when processing capacity binds. Caveats sit at the graph.</span></td>
-        <td><span class="rs">U.S. Dept. of State, <em>Report of the Visa Office</em>, Table V (Part 2), FY2010–FY2024, via the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">visa statistics pages</a>; spot-checked Dec 28, 2026 against FY2016/FY2022/FY2023/FY2024 tables. History informs the modeled supply level and its sampled swings; not itself a forecast input series.</span></td>
+          <span class="rs">Method only. FY2025: 150,037 × 28.6% × 7% ≈ 3,004 floor → ≈3,000–4,000 with leftovers; Table V pending. Consular + adjustments, dependents incl. Base ≈2,800 (7%×28.6%×140,000); above = spillover; capacity can undershoot.</span></td>
+        <td><span class="rs">State Dept. <em>Report of the Visa Office</em>, Table V Pt. 2, FY2010–24 (<a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics.html" target="_blank" rel="noopener">visa statistics</a>), spot-checked Dec 28, 2026. Informs supply level/swings, not a direct input.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Forecast archive</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">Frozen monthly snapshots, first Dec 2026, scored against later bulletins. No backtest claimed.</span></td>
-        <td><span class="rs">Snapshot table and scoring method in Forecast archive &amp; accuracy above; same snapshot stored as <a href="archive/forecast-snapshot-2026-12.json">archive/forecast-snapshot-2026-12.json</a> in the site repo.</span></td>
+          <span class="rs">Frozen monthly from Dec 2026; scored later. No backtest claimed.</span></td>
+        <td><span class="rs">Table/method above; <a href="archive/forecast-snapshot-2026-12.json">JSON snapshot</a>.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Queue anatomy</span> <span class="tag pub">Published</span><br>
-          <span class="rs">USCIS inventory releases Sep 3 / Oct 5 / Nov 9, 2026 diffed cohort by cohort; suppressed “D” cells counted at midpoint 5.</span></td>
-        <td><span class="rs">USCIS pending-I-485 inventory releases, Sep–Nov 2026, via the <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. Caveats sit at the table above.</span></td>
+          <span class="rs">Sep 3 / Oct 5 / Nov 9, 2026 diffed by cohort; “D” cells at 5.</span></td>
+        <td><span class="rs"><a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667" target="_blank" rel="noopener">USCIS data library</a>. Caveats above.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Spillover tracker</span> <span class="tag est">Estimated</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">FY2027 limit (~215,000–245,000) and EB-2 India total (~6,500) are estimates until State publishes the official limit and usage.</span></td>
-        <td><span class="rs">Arithmetic on the INA §§201–203 allocation structure and published USCIS inventory/receipts counts; refreshed when USCIS/State publish new usage data.</span></td>
+          <span class="rs">FY2027 limit + EB-2 India total are estimates until State publishes official figures.</span></td>
+        <td><span class="rs">INA §§201–203 arithmetic + published counts; refreshed on new data.</span></td>
       </tr>
       <tr>
         <td><span class="rv">Accuracy scorecard</span> <span class="tag mod">Modeled</span><br>
-          <span class="rs">No track record yet — honestly empty at launch. Monthly forecasts from all three models are archived with inputs; per-model median error and the 20–80% band hit rate (≈60% expected) publish as bulletins land. No backtest is claimed until there is one.</span></td>
-        <td><span class="rs">First entries mature with the February 2027 bulletin. If the band is wrong, the page will say so.</span></td>
+          <span class="rs">Empty at launch — no track record. All models archived; median error + 20–80% hit rate (≈60% expected) publish as bulletins land. No backtest claimed.</span></td>
+        <td><span class="rs">First entries: Feb 2027 bulletin.</span></td>
       </tr>
     </table>
   </section>
   </div>
 
   <footer>
-    <strong>Not legal advice — estimates only.</strong> Public U.S. data (Visa Bulletins; USCIS I-485 inventory releases Sep–Nov 2026; USCIS approved-petition count Sep 2026, all areas; frozen forecast archive (first snapshot Dec 2026); State Dept. Table V issuance history FY2010–FY2024 plus FY2025 estimate). No accounts/ads/data collection; inputs stay in this page's link, never sent to a server. Confirm dates in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official Visa Bulletin</a> and with an attorney before acting.
+    <strong>Not legal advice — estimates only.</strong> Public data: Visa Bulletins; USCIS inventory Sep–Nov 2026; approved petitions Sep 2026; frozen archive from Dec 2026; Table V FY2010–24 + FY2025 est. No accounts/ads/collection — inputs stay in the link. Confirm in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">official bulletin</a> + attorney before acting.
   </footer>
 </div>
 
@@ -1117,14 +1120,14 @@ function supplyBounds(effective){
 function modelExplain(trend, bounds){
   var el = $("model-explain");
   if(state.model==="sim"){
-    el.innerHTML = "<strong>Queue simulation</strong> (recommended) — everyone ahead, simulated thousands of times. Full model notes in <a href=\"#how\" data-view-link=\"how\">How it works</a>.";
+    el.innerHTML = "<strong>Queue simulation</strong> (recommended) — everyone ahead, 3,000 futures. Notes: <a href=\"#how\" data-view-link=\"how\">How it works</a>.";
   } else if(state.model==="trend"){
     var win = trend && trend.fallback
-      ? "last 12 months (Jan 2026 → Jan 2027); <strong>Current</strong> in Jan 2022, so no clean 5-year rate — this window is more optimistic"
-      : "last 5 years (Jan 2022 → Jan 2027), bad years included";
-    el.innerHTML = "<strong>Bulletin trend.</strong> Extends Final Action speed — here, " + win + ". <span class=\"weak\">Straight line: assumes future = that average; breaks if retrogression returns.</span>";
+      ? "last 12 months (Jan 2026 → 2027); <strong>Current</strong> in Jan 2022, so no 5-year rate — more optimistic"
+      : "last 5 years (Jan 2022 → 2027)";
+    el.innerHTML = "<strong>Bulletin trend.</strong> Extends Final Action speed, " + win + ". <span class=\"weak\">Straight line — breaks if retrogression returns.</span>";
   } else {
-    el.innerHTML = "<strong>Supply math.</strong> People ahead ÷ cards/year, no luck. <span class=\"weak\">Assumes steady supply — never true.</span>";
+    el.innerHTML = "<strong>Supply math.</strong> People ahead ÷ cards/year. <span class=\"weak\">Steady supply assumed — never true.</span>";
   }
   var link = el.querySelector("[data-view-link]");
   if(link) link.addEventListener("click", function(e){
@@ -1136,9 +1139,148 @@ function modelExplain(trend, bounds){
 /* ---------- rendering ---------- */
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- result animation: animate the explanation, never gate it ----------
+   Hero + marker text are written instantly by render(); only the curve
+   shape, marker emphasis, overlay, and people-ahead counts morph, from
+   whatever is currently on screen to the new final state. A new render
+   cancels the running frame and retargets from the interrupted state, so
+   animations never queue. First curve ~650ms, later changes ~350ms,
+   reduced-motion fully instant. Ticking numbers are aria-hidden with an
+   sr-only final value beside them, so screen readers hear the answer once. */
+var anim = {raf:0, active:false, start:0, dur:350, hasDrawn:false, lastSig:"",
+  cur:null, from:null, to:null, refs:null, geom:null,
+  curCounts:null, fromCounts:null, toCounts:null, heroKey:"",
+  trendLabel:"", supplyLabels:null, curveDrawnRender:false};
+function animEase(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+function cancelAnim(){
+  if(anim.raf) cancelAnimationFrame(anim.raf);
+  anim.raf = 0; anim.active = false;
+}
+function registerCounts(total, filed, hero, heroKey){
+  anim.toCounts = {total:total, filed:filed, hero:hero};
+  /* Hero count changes quantity across models (filed vs effective):
+     snap it rather than tick between two different meanings. */
+  if(anim.curCounts && heroKey !== anim.heroKey) anim.curCounts.hero = hero;
+  anim.heroKey = heroKey;
+}
+function interpState(a, b, e){
+  function mix(x,y){ return x+(y-x)*e; }
+  return {
+    probs: b.probs.map(function(p,i){ return mix(a.probs[i]||0, p); }),
+    markers: b.markers.map(function(m,i){ return mix(a.markers[i], m); }),
+    overlay: {
+      trendFrac: mix(a.overlay.trendFrac, b.overlay.trendFrac),
+      trendOp: mix(a.overlay.trendOp, b.overlay.trendOp),
+      supplyFracs: b.overlay.supplyFracs.map(function(f,i){ return mix(a.overlay.supplyFracs[i], f); }),
+      supplyOp: mix(a.overlay.supplyOp, b.overlay.supplyOp)
+    }
+  };
+}
+function paintAnim(tRaw){
+  var e = tRaw>=1 ? 1 : animEase(tRaw);
+  var st = (anim.from && anim.to) ? interpState(anim.from, anim.to, e) : anim.to;
+  anim.cur = st;
+  if(anim.fromCounts && anim.toCounts){
+    var fc = anim.fromCounts, tc = anim.toCounts;
+    anim.curCounts = {
+      total: fc.total+(tc.total-fc.total)*e,
+      filed: fc.filed+(tc.filed-fc.filed)*e,
+      hero: tc.hero===null ? null : (fc.hero===null ? tc.hero : fc.hero+(tc.hero-fc.hero)*e)
+    };
+    var el;
+    if((el=$("wf-total-num"))) el.textContent = fmt(anim.curCounts.total);
+    if((el=$("wf-filed-num"))) el.textContent = fmt(anim.curCounts.filed);
+    if(anim.curCounts.hero!==null && (el=$("hero-count"))) el.textContent = fmt(anim.curCounts.hero);
+  }
+  var r = anim.refs, g = anim.geom;
+  if(!r || !g || !st) return;
+  function Xf(f){ return g.padL + g.iw*clamp(f,0,1); }
+  function Y(p){ return g.padT + g.ih*(1-p); }
+  var line = st.probs.map(function(p,i){
+    return (i?"L":"M")+Xf(i/(st.probs.length-1)).toFixed(1)+" "+Y(p).toFixed(1);
+  }).join(" ");
+  r.line.setAttribute("d", line);
+  r.area.setAttribute("d", line+" L"+Xf(1).toFixed(1)+" "+Y(0)+" L"+Xf(0).toFixed(1)+" "+Y(0)+" Z");
+  var probs = [.2,.5,.8];
+  r.markers.forEach(function(mk,i){
+    var x = Xf(st.markers[i]), y = Y(probs[i]);
+    mk.line.setAttribute("x1",x); mk.line.setAttribute("x2",x);
+    mk.dot.setAttribute("cx",x);
+    mk.text.setAttribute("x", clamp(x, g.padL+34, g.W-g.padR-34));
+    /* Markers land in sequence: a halo pulse per marker, text already final. */
+    var local = clamp((tRaw-(.12+i*.22))/.34, 0, 1);
+    var base = mk.big ? 7 : 5.5, pulsing = tRaw<1 && local>0 && local<1;
+    mk.dot.setAttribute("r", pulsing ? base*(1+.35*Math.sin(Math.PI*local)) : base);
+    mk.halo.setAttribute("cx",x); mk.halo.setAttribute("cy",y);
+    mk.halo.setAttribute("r", base+local*16);
+    mk.halo.setAttribute("opacity", pulsing ? ((1-local)*.55).toFixed(3) : 0);
+  });
+  var ov = st.overlay;
+  r.trend.g.style.display = ov.trendOp>.01 ? "" : "none";
+  r.trend.g.setAttribute("opacity", ov.trendOp.toFixed(3));
+  var tx = Xf(ov.trendFrac);
+  r.trend.line.setAttribute("x1",tx); r.trend.line.setAttribute("x2",tx);
+  r.trend.dot.setAttribute("cx",tx);
+  r.trend.text.setAttribute("x", clamp(tx, g.padL+58, g.W-g.padR-58));
+  r.supply.g.style.display = ov.supplyOp>.01 ? "" : "none";
+  r.supply.g.setAttribute("opacity", ov.supplyOp.toFixed(3));
+  var x1 = Xf(ov.supplyFracs[0]), xm = Xf(ov.supplyFracs[1]), x2 = Xf(ov.supplyFracs[2]);
+  r.supply.rect.setAttribute("x",x1);
+  r.supply.rect.setAttribute("width", Math.max(4,x2-x1));
+  r.supply.mid.setAttribute("x1",xm); r.supply.mid.setAttribute("x2",xm);
+  r.supply.t1.setAttribute("x", clamp(x1, g.padL+34, g.W-g.padR-34));
+  r.supply.t2.setAttribute("x", clamp(x2, g.padL+34, g.W-g.padR-34));
+  r.supply.tm.setAttribute("x", clamp(xm, g.padL+52, g.W-g.padR-52));
+}
+function startAnim(to, refs, sig){
+  cancelAnim();
+  var toCounts = anim.toCounts || {total:0, filed:0, hero:null};
+  var fromCounts = anim.curCounts
+    ? {total:anim.curCounts.total, filed:anim.curCounts.filed, hero:anim.curCounts.hero}
+    : {total:0, filed:0, hero:0};
+  if(toCounts.hero===null) fromCounts.hero = null;
+  else if(fromCounts.hero===null) fromCounts.hero = toCounts.hero;
+  var countsSame = fromCounts.total===toCounts.total && fromCounts.filed===toCounts.filed
+    && fromCounts.hero===toCounts.hero;
+  var same = to ? (sig===anim.lastSig && !!anim.cur) : countsSame;
+  if(to && !anim.cur){
+    /* First curve: rise from the baseline, markers already at final x. */
+    anim.from = {probs:to.probs.map(function(){return 0}), markers:to.markers.slice(),
+      overlay:{trendFrac:to.overlay.trendFrac, trendOp:0,
+               supplyFracs:to.overlay.supplyFracs.slice(), supplyOp:0}};
+  } else {
+    anim.from = to ? anim.cur : anim.cur;
+  }
+  anim.to = to || anim.cur;
+  anim.fromCounts = fromCounts; anim.toCounts = toCounts; anim.refs = refs;
+  if(to) anim.lastSig = sig;
+  if(reduceMotion || same){
+    anim.cur = anim.to;
+    anim.curCounts = {total:toCounts.total, filed:toCounts.filed, hero:toCounts.hero};
+    anim.from = anim.to; anim.fromCounts = anim.curCounts;
+    paintAnim(1);
+    if(to) anim.hasDrawn = true;
+    return;
+  }
+  anim.dur = anim.hasDrawn ? 350 : 650;
+  if(to) anim.hasDrawn = true;
+  anim.start = performance.now(); anim.active = true;
+  paintAnim(0);
+  var step = function(now){
+    var t = clamp((now-anim.start)/anim.dur, 0, 1);
+    paintAnim(t);
+    if(t<1){ anim.raf = requestAnimationFrame(step); }
+    else { anim.raf = 0; anim.active = false; }
+  };
+  anim.raf = requestAnimationFrame(step);
+}
+/* Current / Unavailable: no curve to morph, counts still tick in place. */
+function startCountAnim(){ startAnim(null, null, ""); }
+
 function drawCurve(sim, overlay){
   /* Draw at the panel's real pixel width so axis labels stay readable on
      phones instead of shrinking with a fixed 860-wide viewBox. */
+  anim.curveDrawnRender = true;
   var svg = $("curve");
   var W = clamp(Math.round(svg.clientWidth) || 860, 300, 900);
   var narrow = W < 560;
@@ -1162,36 +1304,85 @@ function drawCurve(sim, overlay){
     var yr = 2027 + m/12;
     s += '<text x="'+clamp(X(m),padL+16,W-padR-16)+'" y="'+(H-14)+'" text-anchor="middle" font-size="12.5" fill="#84948a" font-weight="600">'+yr+'</text>';
   }
-  var pts = [[0,0]], res = sim.results, n = res.length;
-  for(var m2=1;m2<=maxM;m2++){
+  /* Sample the CDF at fixed fractions of the axis so the previous shape
+     can morph into this one even when the axis domain changes. */
+  var res = sim.results, n = res.length, SAMPLES = 160;
+  function probAt(months){
     var lo=0, hi=n;
-    while(lo<hi){var mid=(lo+hi)>>1; if(res[mid]<=m2) lo=mid+1; else hi=mid;}
-    pts.push([m2, lo/n]);
+    while(lo<hi){var mid=(lo+hi)>>1; if(res[mid]<=months) lo=mid+1; else hi=mid;}
+    return lo/n;
   }
-  var line = pts.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ");
-  s += '<path d="'+line+' L'+X(maxM)+' '+Y(0)+' L'+X(0)+' '+Y(0)+' Z" fill="rgba(14,122,76,.10)"/>';
-  s += '<path d="'+line+'" fill="none" stroke="#0e7a4c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  var probs = [];
+  for(var i=0;i<SAMPLES;i++) probs.push(probAt(i/(SAMPLES-1)*maxM));
+  var trendOn = !!(overlay && overlay.type==="trend" && overlay.months!==null && overlay.months>=0);
+  var supplyOn = !!(overlay && overlay.type==="supply");
+  var to = {
+    probs: probs,
+    markers: [sim.p20,sim.p50,sim.p80].map(function(v){ return clamp(v/maxM,0,1); }),
+    overlay: {
+      trendFrac: trendOn ? clamp(overlay.months/maxM,0,1) : 0,
+      trendOp: trendOn ? 1 : 0,
+      supplyFracs: supplyOn
+        ? [overlay.earliest,overlay.mid,overlay.latest].map(function(v){ return clamp(v/maxM,0,1); })
+        : [0,0,0],
+      supplyOp: supplyOn ? 1 : 0
+    }
+  };
+  /* Overlays fade in place / out in place instead of sliding from an edge. */
+  if(anim.cur){
+    if(trendOn && anim.cur.overlay.trendOp<.5) anim.cur.overlay.trendFrac = to.overlay.trendFrac;
+    if(!trendOn) to.overlay.trendFrac = anim.cur.overlay.trendFrac;
+    if(supplyOn && anim.cur.overlay.supplyOp<.5) anim.cur.overlay.supplyFracs = to.overlay.supplyFracs.slice();
+    if(!supplyOn) to.overlay.supplyFracs = anim.cur.overlay.supplyFracs.slice();
+  }
+  var trendLabel = trendOn ? "Trend: "+fmtMI(START+overlay.months) : anim.trendLabel;
+  if(trendOn) anim.trendLabel = trendLabel;
+  var supplyLabels = supplyOn
+    ? [fmtMI(START+overlay.earliest), fmtMI(START+overlay.latest)] : (anim.supplyLabels || ["",""]);
+  if(supplyOn) anim.supplyLabels = supplyLabels;
+  var yBar = Y(0.93);
+  s += '<path class="cv-area" fill="rgba(14,122,76,.10)"/>'
+     + '<path class="cv-line" fill="none" stroke="#0e7a4c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+     + '<g class="cv-trend" opacity="0">'
+     +   '<line y1="'+padT+'" y2="'+Y(0)+'" stroke="#9a6a12" stroke-width="2.5" stroke-dasharray="6 4"/>'
+     +   '<circle cy="'+Y(0.5)+'" r="6" fill="#fff" stroke="#9a6a12" stroke-width="3"/>'
+     +   '<text y="'+(padT-9)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9a6a12">'+trendLabel+'</text>'
+     + '</g>'
+     + '<g class="cv-supply" opacity="0">'
+     +   '<rect y="'+(yBar-6)+'" height="12" rx="6" fill="rgba(36,86,166,.28)"/>'
+     +   '<line y1="'+(yBar-10)+'" y2="'+(yBar+10)+'" stroke="#2456a6" stroke-width="3"/>'
+     +   '<text class="cv-s1" y="'+(yBar-14)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#2456a6">'+supplyLabels[0]+'</text>'
+     +   '<text class="cv-s2" y="'+(yBar-14)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#2456a6">'+supplyLabels[1]+'</text>'
+     +   '<text class="cv-sm" y="'+(yBar+27)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2456a6">Supply-math range</text>'
+     + '</g>';
   [[sim.p20,.2],[sim.p50,.5],[sim.p80,.8]].forEach(function(mk,i){
     var big = i===1;
-    s += '<line x1="'+X(mk[0])+'" x2="'+X(mk[0])+'" y1="'+Y(mk[1])+'" y2="'+Y(0)+'" stroke="#0b5d3b" stroke-opacity="'+(big?.35:.18)+'" stroke-dasharray="3 4"/>'
-       + '<circle cx="'+X(mk[0])+'" cy="'+Y(mk[1])+'" r="'+(big?7:5.5)+'" fill="#fff" stroke="#0b5d3b" stroke-width="3"/>'
-       + '<text x="'+clamp(X(mk[0]),padL+34,W-padR-34)+'" y="'+(Y(mk[1])-15)+'" text-anchor="middle" font-size="'+(big?16:14)+'" font-weight="800" fill="#0b5d3b">'+fmtMI(START+mk[0])+'</text>';
+    s += '<g class="cv-marker">'
+       + '<line y1="'+Y(mk[1])+'" y2="'+Y(0)+'" stroke="#0b5d3b" stroke-opacity="'+(big?.35:.18)+'" stroke-dasharray="3 4"/>'
+       + '<circle class="cv-halo" fill="none" stroke="#0e7a4c" stroke-width="2.5" opacity="0"/>'
+       + '<circle class="cv-dot" cy="'+Y(mk[1])+'" r="'+(big?7:5.5)+'" fill="#fff" stroke="#0b5d3b" stroke-width="3"/>'
+       + '<text y="'+(Y(mk[1])-15)+'" text-anchor="middle" font-size="'+(big?16:14)+'" font-weight="800" fill="#0b5d3b">'+fmtMI(START+mk[0])+'</text>'
+       + '</g>';
   });
-  if(overlay && overlay.type==="trend" && overlay.months!==null && overlay.months>=0){
-    var tx = X(overlay.months), anchor = tx > W-170 ? "end" : (tx < padL+70 ? "start" : "middle");
-    s += '<line x1="'+tx+'" x2="'+tx+'" y1="'+padT+'" y2="'+Y(0)+'" stroke="#9a6a12" stroke-width="2.5" stroke-dasharray="6 4"/>'
-       + '<circle cx="'+tx+'" cy="'+Y(0.5)+'" r="6" fill="#fff" stroke="#9a6a12" stroke-width="3"/>'
-       + '<text x="'+tx+'" y="'+(padT-9)+'" text-anchor="'+anchor+'" font-size="13.5" font-weight="800" fill="#9a6a12">Trend: '+fmtMI(START+overlay.months)+'</text>';
-  }
-  if(overlay && overlay.type==="supply"){
-    var yBar = Y(0.93), x1 = X(overlay.earliest), x2 = X(overlay.latest), xm = X(overlay.mid);
-    s += '<rect x="'+x1+'" y="'+(yBar-6)+'" width="'+Math.max(4,x2-x1)+'" height="12" rx="6" fill="rgba(36,86,166,.28)"/>'
-       + '<line x1="'+xm+'" x2="'+xm+'" y1="'+(yBar-10)+'" y2="'+(yBar+10)+'" stroke="#2456a6" stroke-width="3"/>'
-       + '<text x="'+clamp(x1,padL+34,W-padR-34)+'" y="'+(yBar-14)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#2456a6">'+fmtMI(START+overlay.earliest)+'</text>'
-       + '<text x="'+clamp(x2,padL+34,W-padR-34)+'" y="'+(yBar-14)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#2456a6">'+fmtMI(START+overlay.latest)+'</text>'
-       + '<text x="'+clamp(xm,padL+52,W-padR-52)+'" y="'+(yBar+27)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2456a6">Supply-math range</text>';
-  }
   svg.innerHTML = s;
+  anim.geom = {W:W, H:H, padL:padL, padR:padR, padT:padT, padB:padB, iw:iw, ih:ih};
+  var tg = svg.querySelector(".cv-trend"), sg = svg.querySelector(".cv-supply");
+  var refs = {
+    area: svg.querySelector(".cv-area"), line: svg.querySelector(".cv-line"),
+    markers: Array.prototype.map.call(svg.querySelectorAll(".cv-marker"), function(gEl,i){
+      return {line:gEl.querySelector("line"), halo:gEl.querySelector(".cv-halo"),
+              dot:gEl.querySelector(".cv-dot"), text:gEl.querySelector("text"), big:i===1};
+    }),
+    trend: {g:tg, line:tg.querySelector("line"), dot:tg.querySelector("circle"), text:tg.querySelector("text")},
+    supply: {g:sg, rect:sg.querySelector("rect"), mid:sg.querySelector("line"),
+             t1:sg.querySelector(".cv-s1"), t2:sg.querySelector(".cv-s2"), tm:sg.querySelector(".cv-sm")}
+  };
+  var tc = anim.toCounts || {};
+  var sig = probs.map(function(p){return p.toFixed(3)}).join(",")
+    + "|" + to.markers.join(",") + "|" + trendLabel + "|" + supplyLabels.join(",")
+    + "|" + to.overlay.trendOp + to.overlay.supplyOp
+    + "|" + tc.total + "," + tc.filed + "," + tc.hero;
+  startAnim(to, refs, sig);
 }
 
 var QUEUE_COLORS = ["#cfe0d4","#a9cbb5","#7fb294","#549a72","#2f7f52","#0e7a4c","#0b5d3b","#084a2f"];
@@ -1226,7 +1417,7 @@ function drawStand(){
     return '<div class="stand-pt" style="left:'+x+'%;background:'+color+'"></div>'
       + '<div class="stand-lab'+(above?" above":"")+'" style="left:'+x+'%"><b style="color:'+color+'">'+title+'</b><span>'+date+'</span></div>';
   }
-  var src = '<a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 Visa Bulletin</a>, '+lineName()+' — Final Action = served now; Dates for Filing = may join paperwork line. ';
+  var src = '<a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html" target="_blank" rel="noopener">Jan 2027 bulletin</a> · '+lineName()+' · USCIS accepts Dates for Filing. ';
   if(b.fa==="C" || b.fa==="U"){
     var isC = b.fa==="C";
     $("stand").innerHTML =
@@ -1235,8 +1426,8 @@ function drawStand(){
       + pt(50, "#549a72", "Dates for Filing", fmtCutoff(b.dff))
       + pt(84, "#0b5d3b", "Your priority date", pdLabel, true);
     $("stand-sub").innerHTML = src + (isC
-      ? "<strong>Final Action is Current</strong> — no cutoff; visa available regardless of date. Only processing remains."
-      : "<strong>Unavailable</strong> — no numbers issued this month. Usually lifts in October (new fiscal year); check next bulletin.");
+      ? "<strong>Current</strong> — number available; only processing remains."
+      : "<strong>Unavailable</strong> — no numbers this month; usually lifts in October.");
     return;
   }
   var fa = mi(b.fa[0],b.fa[1]) + (b.fa[2]-1)/30;
@@ -1366,21 +1557,19 @@ function computeWhatIf(){
 }
 function triggerText(r, isCur){
   var pending = state.status==="pending";
-  if(r.cat==="EB5") return "<strong>Trigger:</strong> start diligence only if the capital is genuinely spare — project/source-of-funds prep takes months, and concurrent I-485 filing needs the set-aside still Current when you file.";
+  if(r.cat==="EB5") return "<strong>Trigger:</strong> diligence only if capital is spare; concurrent filing needs the set-aside still Current.";
   if(isCur) return pending
-    ? "<strong>Trigger:</strong> none to start — recheck each monthly bulletin; when Final Action passes your date, approval is adjudication, and a transfer to another category only becomes possible once your date is current there."
-    : "<strong>Trigger:</strong> file the I-485 in the first month Dates for Filing (or Final Action) passes your priority date <em>and</em> USCIS accepts that chart — the filing panel above estimates that window. Filing early unlocks EAD/Advance Parole applications.";
-  if(r.cat==="EB1") return "<strong>Trigger:</strong> attorney screen now (evidence prep is the long pole). "
-    + (pending ? "Interfile the pending I-485 only once your priority date is current in EB-1 — USCIS won't transfer it onto a basis that isn't available."
-               : "File the I-485 once your priority date is inside the EB-1 chart USCIS accepts that month.");
-  if(r.cat==="EB3" && state.cat==="EB2") return "<strong>Trigger:</strong> the downgrade I-140 on the same PERM can be premium-processed in ~15 business days, so it can be filed late — many employers wait until EB-3 is current for your date before starting. "
-    + (pending ? "Interfiling requires your priority date to be <strong>current in EB-3 on the day USCIS receives the request</strong>; filing the I-140 early just holds the option."
-               : "Then file the I-485 when your date is inside the EB-3 chart USCIS accepts.");
-  if(r.cat==="EB2" && state.cat==="EB3") return "<strong>Trigger:</strong> start now if you're going to — a new PERM written for the advanced degree plus I-140 is modeled at ~18 months and runs while you wait. "
-    + (pending ? "Interfile only once your priority date is current in EB-2." : "File the I-485 once your date is inside the EB-2 chart USCIS accepts.")
-    + " Or skip PERM entirely via NIW below — same EB-2 queue.";
-  return "<strong>Trigger:</strong> petition work (~"+fmtDur(r.lag)+" modeled) runs in parallel with the wait; "
-    + (pending ? "interfile once your priority date is current in "+r.label+"." : "file once your date is inside the "+r.label+" chart USCIS accepts.");
+    ? "<strong>Trigger:</strong> none — recheck monthly; approval follows Final Action."
+    : "<strong>Trigger:</strong> file the first month the accepted chart passes your date (window above) for EAD/Advance Parole.";
+  if(r.cat==="EB1") return "<strong>Trigger:</strong> attorney screen now — evidence prep is the long pole; "
+    + (pending ? "interfile only once current in EB-1." : "file once inside the accepted EB-1 chart.");
+  if(r.cat==="EB3" && state.cat==="EB2") return "<strong>Trigger:</strong> downgrade I-140 (same PERM, premium ~15 business days) can wait until EB-3 is current for you; "
+    + (pending ? "interfile requires <strong>current in EB-3 on receipt day</strong>." : "then file inside the accepted EB-3 chart.");
+  if(r.cat==="EB2" && state.cat==="EB3") return "<strong>Trigger:</strong> start now — new PERM + I-140 ~18 months, in parallel; "
+    + (pending ? "interfile once current in EB-2." : "file inside the accepted EB-2 chart.")
+    + " NIW below skips PERM — same queue.";
+  return "<strong>Trigger:</strong> petition work (~"+fmtDur(r.lag)+") in parallel; "
+    + (pending ? "interfile once current in "+r.label+"." : "file inside the accepted "+r.label+" chart.");
 }
 function eb1ScreenHtml(){
   return '<div class="wi-screen">'
@@ -1400,11 +1589,8 @@ function renderWhatIf(){
   if(!grid) return;
   var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
   var curLabel = CAT_LABEL[state.cat];
-  sub.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date, priced in every line for <strong>"
-    + country().label + "</strong> — EB-1/EB-2/EB-3 generally let you <strong>keep that date</strong> when you switch; "
-    + "<strong>EB-5 does not</strong> (new queue, new date, capital instead). Base assumptions for every line, so it's "
-    + "apples-to-apples. Median = 50% chance by that date. "
-    + "EB-1/EB-2/EB-3 medians are <strong>priority date current</strong> — approval trails by I-485 processing, modeled <strong>~8 months (roughly 6–12)</strong> if you file when current, less if already pending; each card gives its median approval date. The EB-5 median is <strong>conditional residence</strong> itself.";
+  sub.innerHTML = "Your <strong>"+pdLabel+"</strong> date in every <strong>"+country().label
+    + "</strong> line (same assumptions). EB-1/2/3 <strong>keep your date</strong>; median = <strong>date current</strong>, approval trails (~8 mo if filing then, less if pending). <strong>EB-5:</strong> new queue; median = <strong>conditional residence</strong>.";
   var data = computeWhatIf(), rows = data.rows, ranked = data.ranked;
   var cur = rows.filter(function(r){ return r.cat===state.cat; })[0];
   var fastest = ranked[0];
@@ -1416,25 +1602,22 @@ function renderWhatIf(){
   /* verdict */
   var v = "";
   if(fastest.cat===state.cat){
-    v = "<strong>Staying in "+curLabel+" is already your fastest line</strong> — median <strong>"
-      + dateOrNow(cur.p50) + "</strong>.";
+    v = "<strong>Staying in "+curLabel+" is fastest</strong> — median <strong>"+dateOrNow(cur.p50)+"</strong>.";
     var next = ranked[1];
-    if(next) v += " Next best is "+next.label+" at "+dateOrNow(next.p50)
-      + " ("+fmtDur(Math.abs(deltaOf(next)))+" later) — a switch buys nothing on speed.";
+    if(next) v += " Next: "+next.label+" "+dateOrNow(next.p50)+" ("+fmtDur(Math.abs(deltaOf(next)))+" later).";
   } else {
-    v = "<strong>Fastest: "+fastest.label+"</strong> — median <strong>"+dateOrNow(fastest.p50)+"</strong>, saving <strong>~"
-      + fmtDur(deltaOf(fastest))+"</strong> vs staying in "+curLabel+" ("+dateOrNow(cur.p50)+")"
-      + (fastest.cat==="EB5" ? " to conditional residence, if the capital is genuinely spare and the rural set-aside stays Current."
-         : fastest.cat==="EB1" ? ", if you can actually qualify — run the EB-1A self-screen in that row before believing the ranking."
-         : ", via a new petition that keeps your priority date.");
+    v = "<strong>Fastest: "+fastest.label+"</strong> — median <strong>"+dateOrNow(fastest.p50)+"</strong>, saves <strong>~"
+      + fmtDur(deltaOf(fastest))+"</strong> vs "+curLabel+" ("+dateOrNow(cur.p50)+")"
+      + (fastest.cat==="EB5" ? " — if capital is spare and the set-aside stays Current."
+         : fastest.cat==="EB1" ? " — if you qualify; self-screen below first."
+         : " — new petition, date kept.");
     if(fastestNoCapital.cat!==fastest.cat){
-      v += " Fastest <strong>without capital</strong>: "+fastestNoCapital.label+" at "+dateOrNow(fastestNoCapital.p50)
-        + (fastestNoCapital.cat===state.cat ? " — i.e. staying put." : " (saves ~"+fmtDur(deltaOf(fastestNoCapital))+").");
+      v += " Without capital: <strong>"+fastestNoCapital.label+" "+dateOrNow(fastestNoCapital.p50)+"</strong>"
+        + (fastestNoCapital.cat===state.cat ? " (staying put)." : " (saves ~"+fmtDur(deltaOf(fastestNoCapital))+").");
     }
     var bestSwitch = ranked.filter(function(r){ return r.cat!=="EB5" && r.cat!==state.cat; })[0];
     if(bestSwitch && deltaOf(bestSwitch)>0 && deltaOf(bestSwitch)<=3 && fastest.cat==="EB5"){
-      v += " The best petition switch ("+bestSwitch.label+") gains only ~"+fmtDur(deltaOf(bestSwitch))
-        + " — inside the noise; not worth it on speed alone.";
+      v += " Best petition switch gains ~"+fmtDur(deltaOf(bestSwitch))+" — noise; not worth it for speed.";
     }
   }
   verdict.innerHTML = v;
@@ -1444,40 +1627,38 @@ function renderWhatIf(){
   grid.innerHTML = rows.map(function(r){
     var isCur = r.cat===state.cat, isFast = r.rank===1;
     var rel = isCur ? "You are here"
-      : r.cat==="EB5" ? "New queue · no priority-date porting"
-      : "Switch · priority date retained";
+      : r.cat==="EB5" ? "New queue · no porting"
+      : "Switch · date retained";
     var delta = deltaOf(r);
     var deltaHtml = isCur
-      ? '<span class="wi-delta">Your current line — the baseline</span>'
-      : delta>0 ? '<span class="wi-delta save">Saves ~'+fmtDur(delta)+' vs staying</span>'
-      : delta<0 ? '<span class="wi-delta cost">~'+fmtDur(-delta)+' slower than staying</span>'
-      : '<span class="wi-delta">Same median as staying</span>';
+      ? '<span class="wi-delta">Baseline</span>'
+      : delta>0 ? '<span class="wi-delta save">Saves ~'+fmtDur(delta)+'</span>'
+      : delta<0 ? '<span class="wi-delta cost">~'+fmtDur(-delta)+' slower</span>'
+      : '<span class="wi-delta">Same median</span>';
     var bandL = clamp(r.p20d/maxScale*100, 0, 100), bandR = clamp(r.p80d/maxScale*100, 0, 100);
     var tick = clamp(r.p50/maxScale*100, 0, 100);
-    var endpoint = r.cat==="EB5" ? "conditional residence" : "priority date current";
+    var endpoint = r.cat==="EB5" ? "conditional residence" : "date current";
     var approval = "";
     if(r.cat!=="EB5" && !r.unavailable){
       approval = state.status==="pending"
-        ? (r.p50===0 ? " <strong>≈ approval imminent</strong> at the median (already pending and current)."
-                     : " <strong>≈ approval within months of "+dateOrNow(r.p50)+"</strong> at the median (I-485 already pending).")
-        : " <strong>≈ approval "+fmtMI(START+r.p50+8)+"</strong> at the median (current + ~8 months processing).";
+        ? (r.p50===0 ? " <strong>≈ approval imminent</strong> (pending + current)."
+                     : " <strong>≈ approval soon after "+dateOrNow(r.p50)+"</strong> (pending).")
+        : " <strong>≈ approval "+fmtMI(START+r.p50+8)+"</strong> (current + ~8 mo).";
     }
     var stats;
     if(r.cat==="EB5"){
-      stats = "Timeline is a <strong>modeled range to conditional residence</strong> — prep + I-526E + adjustment — not a queue simulation; "
-        + "it assumes the rural set-aside stays Current. Unreserved EB-5 is a different, backlogged line and isn't shown.";
+      stats = "<strong>Modeled range</strong> (prep + I-526E + adjustment), assumes set-aside stays Current. Unreserved EB-5 not shown.";
     } else if(r.unavailable){
-      stats = "Final Action <strong>Unavailable</strong> this month — no numbers issued.";
+      stats = "Final Action <strong>Unavailable</strong> — no numbers this month.";
     } else {
-      stats = "Final Action today: <strong>"+fmtCutoff(r.fa)+"</strong>"
-        + (isCur ? "" : " · <strong>"+fmt(r.filed)
-          + " filed ahead</strong> of your date (~"+fmt(r.effective)+" effective demand)")
+      stats = "Final Action: <strong>"+fmtCutoff(r.fa)+"</strong>"
+        + (isCur ? "" : " · <strong>"+fmt(r.filed)+" filed ahead</strong> (~"+fmt(r.effective)+" effective)")
         + (r.current && !isCur && r.lag>0
-            ? " · the queue is already past your date — the date above is petition prep/approval time, starting now"
-            : r.lag>0 ? " · ~"+fmtDur(r.lag)+" of petition work runs in parallel with the wait" : "")
+            ? " · queue already past your date — median is petition time"
+            : r.lag>0 ? " · ~"+fmtDur(r.lag)+" petition work in parallel" : "")
         + "."
-        + (r.cat==="EB1" ? " <strong>Optimism warning:</strong> future EB-2/EB-3 converters carrying earlier priority dates aren't added to this queue, so EB-1 can fill from the side." : "")
-        + (r.widened ? " The 20–80% band is <strong>widened on purpose</strong>: the queue simulation alone collapses to the petition lag, so the range shown adds petition, adjudication, and retrogression variance." : "")
+        + (r.cat==="EB1" ? " <strong>Optimism warning:</strong> future EB-2/3 converters with earlier dates aren't counted — EB-1 can fill from the side." : "")
+        + (r.widened ? " Band <strong>widened</strong> for petition/adjudication variance." : "")
         + approval;
     }
     return '<article class="wi-card'+(isFast?" fastest":"")+(isCur?" current":"")+'">'
@@ -1485,12 +1666,12 @@ function renderWhatIf(){
       + '<span class="wi-rank'+(isFast?"":" grey")+'">#'+r.rank+(isFast?" · Fastest":"")+'</span>'
       + '<span class="wi-rel">'+rel+'</span></div>'
       + (r.cat==="EB5"
-          ? '<p class="wi-gate"><strong>Affordability gate:</strong> only relevant with <strong>~$1M liquid</strong> — <strong>$937,500 at risk</strong> in the project (plus fees), illiquid for years, return not guaranteed. No capital, no row.</p>'
+          ? '<p class="wi-gate"><strong>Gate:</strong> needs <strong>~$1M liquid</strong> — <strong>$937,500 at risk</strong> + fees, illiquid, return not guaranteed.</p>'
           : '')
       + '<div class="wi-median"><small>Median (50%) '+endpoint+' by</small>'+dateOrNow(r.p50)+'</div>'
       + deltaHtml
       + (r.cat==="EB5"
-          ? '<p class="scope-note wi-scope"><b>Same timeline for every country.</b> The rural set-aside is Current for all countries, so this row doesn’t change when you switch country above.</p>'
+          ? '<p class="scope-note wi-scope"><b>Fixed row:</b> same for every country (set-aside Current for all).</p>'
           : '')
       + '<div class="wi-track" aria-hidden="true"><div class="wi-band" style="left:'+bandL+'%;width:'+Math.max(1.5,bandR-bandL)+'%"></div>'
       + '<div class="wi-tick" style="left:'+tick+'%"></div></div>'
@@ -1509,22 +1690,19 @@ function renderWhatIf(){
   var eb2row = rows.filter(function(r){ return r.cat==="EB2"; })[0];
   var niwDelta = cur.p50 - eb2row.p50;
   var niwCompare = state.cat==="EB2"
-    ? "You are already in the EB-2 queue, so an NIW changes <strong>nothing about speed</strong> — median stays <strong>"+dateOrNow(eb2row.p50)+"</strong>. Its value to you would be purely independence from your employer."
+    ? "Already in EB-2: <strong>no speed change</strong> (median <strong>"+dateOrNow(eb2row.p50)+"</strong>) — value is employer independence only."
     : niwDelta<0
-    ? "For you that is <strong>~"+fmtDur(-niwDelta)+" slower than staying in "+curLabel+"</strong> ("+dateOrNow(cur.p50)+") — an NIW is not a speed play from "+curLabel+"."
+    ? "<strong>~"+fmtDur(-niwDelta)+" slower</strong> than staying in "+curLabel+" — not a speed play."
     : niwDelta>0
-    ? "That matches the EB-2 row above (~"+fmtDur(niwDelta)+" faster than staying in "+curLabel+") — the gain is the EB-2 queue, not the NIW itself."
-    : "Same median as staying in "+curLabel+" — no speed gain, only independence.";
-  $("niw-panel").innerHTML = '<div class="niw-panel"><h3>EB-2 NIW (National Interest Waiver) — same queue, different value</h3>'
-    + '<p>An NIW is a <strong>self-petition into the EB-2 line</strong>: no PERM, no job offer, no employer sponsor — but the <strong>identical EB-2 queue</strong>, median priority date current <strong>'
-    + dateOrNow(eb2row.p50)+'</strong> for your '+pdLabel+' date in '+country().short+'. '+niwCompare+'</p>'
-    + '<p>What you\'d need (the <strong>Dhanasar</strong> test): an endeavor with <strong>substantial merit and national importance</strong>, proof you are <strong>well positioned</strong> to advance it, and a showing that <strong>on balance it benefits the U.S. to waive</strong> the job-offer/PERM requirements. Premium processing is available; priority date is generally retained from an earlier approved I-140.</p>'
-    + '<p><strong>Trigger:</strong> file when employer independence is the point — job-change risk, startup plans, a sponsor who won\'t file — not to jump the line. It doesn\'t.</p></div>';
+    ? "Matches the EB-2 row (~"+fmtDur(niwDelta)+" faster) — gain is the queue, not the NIW."
+    : "Same median as "+curLabel+" — independence only.";
+  $("niw-panel").innerHTML = '<details class="niw-panel"><summary>EB-2 NIW — same queue, no speed gain <span>· value = employer independence ▸</span></summary>'
+    + '<p><strong>Self-petition into EB-2</strong>: no PERM, job offer, or sponsor — <strong>identical queue</strong>, median <strong>'
+    + dateOrNow(eb2row.p50)+'</strong> ('+pdLabel+', '+country().short+'). '+niwCompare+'</p>'
+    + '<p><strong>Dhanasar test:</strong> endeavor of <strong>substantial merit + national importance</strong>; you\'re <strong>well positioned</strong> to advance it; <strong>waiving</strong> job-offer/PERM benefits the U.S. on balance. Premium processing available; date generally retained.</p>'
+    + '<p><strong>Trigger:</strong> independence (job risk, startup, sponsor won\'t file) — not line-jumping.</p></details>';
 
-  note.innerHTML = "<strong>How to read this:</strong> EB-1/EB-2/EB-3 rows rerun the headline simulation at base supply per line; "
-    + "petition time counts only when it outlasts the queue itself. <strong>EB-5 is not simulated</strong> — a modeled range from "
-    + "published processing times (receipts in <a href=\"#data\" data-view-link=\"data\">Data &amp; sources</a>), assuming the "
-    + "rural set-aside stays Current. Qualifying, capital risk, and retrogression decide the real answer.";
+  note.innerHTML = "EB-1/2/3 rerun the headline simulation; petition time counts only if it outlasts the queue. <strong>EB-5: modeled range, not simulated</strong> (<a href=\"#data\" data-view-link=\"data\">receipts</a>). Qualification, capital risk, retrogression decide.";
   /* the note's view-link is rendered after the nav wiring ran; bind it here */
   var link = note.querySelector("[data-view-link]");
   if(link) link.addEventListener("click", function(e){
@@ -1548,10 +1726,10 @@ function renderI140Note(){
   var el = $("i140-yours"); if(!el) return;
   var n = I140_WAIT[state.country][state.cat], total = I140_TOTAL[state.cat];
   if(n===0){
-    el.innerHTML = "Your line — <strong>"+lineName()+"</strong>: <strong>0 approved petitions</strong> were awaiting a visa in Sep 2026, because the category was Current for "+country().short+" then. No invisible queue behind you in this count.";
+    el.innerHTML = "Your line — <strong>"+lineName()+"</strong>: <strong>0 awaiting</strong> Sep 2026 (Current then).";
   } else {
     var share = (n/total*100).toFixed(1).replace(/\.0$/,"");
-    el.innerHTML = "Your line — <strong>"+lineName()+"</strong>: <strong>"+fmt(n)+" approved petitions</strong> awaiting a visa number in Sep 2026 — "+share+"% of all "+CAT_LABEL[state.cat]+" petitions waiting, before spouses and children, and counting duplicates USCIS can't flag. The filed I-485s in the forecast are the front slice of this line.";
+    el.innerHTML = "Your line — <strong>"+lineName()+"</strong>: <strong>"+fmt(n)+" petitions</strong> awaiting, Sep 2026 ("+share+"% of "+CAT_LABEL[state.cat]+"; excl. family, incl. unflaggable duplicates). Filed I-485s = front slice.";
   }
 }
 
@@ -1584,45 +1762,42 @@ function renderStatusUI(f){
   var pT=$("status-pending-title"), pS=$("status-pending-sub"),
       nT=$("status-notfiled-title"), nS=$("status-notfiled-sub");
   if(f.zone==="cannot"){
-    if(help) help.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date hasn't reached the January 2027 filing chart for "
-      + lineName()+" (Dates for Filing: <strong>"+cutoffLabel+"</strong>), so this step is set for you — see below.";
+    if(help) help.innerHTML = "Your <strong>"+pdLabel+"</strong> date hasn't reached the Jan 2027 filing chart ("+lineName()+": <strong>"+cutoffLabel+"</strong>) — set for you.";
     if(pT) pT.textContent = "I have a pending I-485";
     if(pS) pS.textContent = state.exception
-      ? "Pending via the earlier-window exception below — you're in USCIS's pending-case list."
-      : "Not available yet: your date hasn't reached the filing chart, so you can't have filed in this line yet.";
+      ? "Pending via the exception below."
+      : "Not yet possible in this line.";
     if(nT) nT.textContent = "I-485 not filed yet";
-    if(nS) nS.textContent = "This is you for now. Filing opens when your priority date is earlier than the cutoff USCIS accepts — the panel below estimates that window.";
+    if(nS) nS.textContent = "Filing opens when your date beats the accepted cutoff — window below.";
     if(note){
       note.classList.add("show");
       note.innerHTML = state.exception
-        ? "<strong>Earlier-window exception on:</strong> your I-485 is treated as pending even though your date is past today's filing chart — the chart retrogressed behind a case you already filed. EAD/Advance Parole renewals still apply; approval waits for Final Action. The queue ahead of you is unchanged either way."
-        : "<strong>Why “pending” is off:</strong> you can file an I-485 only when your priority date is earlier than the cutoff USCIS accepts that month (January 2027: Dates for Filing, <strong>"
-          + cutoffLabel+"</strong> for "+lineName()+"). Yours is "+pdLabel+", so you can't have filed in this line yet"
-          + (state.statusCoerced ? " — status was set to <strong>not filed</strong> for you" : "")
-          + ". The only exception is below.";
+        ? "<strong>Exception on:</strong> treated as pending; approval waits for Final Action. Queue unchanged."
+        : "<strong>Why “pending” is off:</strong> filing needs a date earlier than the accepted cutoff (Jan 2027 Dates for Filing: <strong>"
+          + cutoffLabel+"</strong>, "+lineName()+"). Yours: "+pdLabel
+          + (state.statusCoerced ? " — set to <strong>not filed</strong>" : "")
+          + ". Only exception: below.";
     }
   } else if(f.zone==="current"){
-    if(help) help.innerHTML = "Your <strong>"+pdLabel+"</strong> priority date is already earlier than Final Action for "
-      + lineName()+" — you're <strong>current</strong>. So this is now a real choice: <strong>file now vs already pending</strong>, with approval imminent either way once USCIS processes the case.";
+    if(help) help.innerHTML = "You're <strong>current</strong> ("+pdLabel+" beats Final Action, "+lineName()+") — <strong>file now vs already pending</strong>.";
     if(pT) pT.textContent = "I have a pending I-485";
-    if(pS) pS.textContent = "Already filed and current — approval is processing (adjudication, medicals, RFEs), not queue. Keep EAD/Advance Parole current until it lands.";
+    if(pS) pS.textContent = "Filed and current — approval is processing, not queue.";
     if(nT) nT.textContent = "Current, but I-485 not filed yet";
-    if(nS) nS.textContent = "File now: a visa number is available today. Approval then trails filing by I-485 processing (modeled ~8 months, roughly 6–12) — and dates can retrogress, so a filed case is safer.";
+    if(nS) nS.textContent = "Number available today; approval trails ~8 months. File before any retrogression.";
     if(note){ note.classList.remove("show"); note.innerHTML=""; }
   } else {
     var borderline = f.zone==="borderline";
     if(help) help.innerHTML = borderline
-      ? "Your priority month is the Dates for Filing month for "+lineName()+" (<strong>"+cutoffLabel+"</strong>), so your <strong>exact day decides</strong> whether you could have filed — this page only knows month + year, so both options stay open. Pick the one that's true."
-      : "Your <strong>"+pdLabel+"</strong> priority date is earlier than the January 2027 Dates for Filing cutoff for "
-        + lineName()+" (<strong>"+cutoffLabel+"</strong>), and USCIS is using that chart — so filing is open and this choice is real. It doesn't move the queue ahead of you; it changes EAD/Advance Parole, the processing tail, and whether you're already in USCIS's filed inventory.";
+      ? "Your month is the filing-chart month ("+lineName()+": <strong>"+cutoffLabel+"</strong>) — <strong>exact day decides</strong>. Pick what's true."
+      : "Filing is open: <strong>"+pdLabel+"</strong> beats Jan 2027 Dates for Filing ("+lineName()+": <strong>"+cutoffLabel+"</strong>). Choice affects EAD/Advance Parole, not the queue.";
     if(pT) pT.textContent = "I have a pending I-485";
-    if(pS) pS.textContent = "Already filed: you're in USCIS's pending-case list, can apply for/renew EAD and Advance Parole, and approval can follow within months once Final Action reaches you.";
+    if(pS) pS.textContent = "Filed: EAD/Advance Parole available; approval follows Final Action.";
     if(nT) nT.textContent = borderline
-      ? "I-485 not filed yet — filing depends on my exact day"
-      : "Eligible to file, I-485 not filed yet";
+      ? "Not filed — exact day decides"
+      : "Eligible, not filed yet";
     if(nS) nS.textContent = borderline
-      ? "If your exact priority date is earlier than "+cutoffLabel+", you can file now; if it's on/after that day, you wait for the chart to advance past it. Either way, filing when open unlocks EAD/Advance Parole applications."
-      : "You can file now (confirm status/admissibility with an attorney). Filing unlocks EAD/Advance Parole applications; waiting adds I-485 processing time after your date becomes current.";
+      ? "Earlier than "+cutoffLabel+"? File now for EAD/Advance Parole. On/after? Wait for the chart."
+      : "File now for EAD/Advance Parole (attorney confirms eligibility); waiting adds processing later.";
     if(note){ note.classList.remove("show"); note.innerHTML=""; }
   }
 }
@@ -1636,25 +1811,26 @@ function renderWaterfall(q, sim){
       + (why ? '<span class="wf-why">'+why+'</span>' : '') + '</span>'
       + '<span class="wf-num'+(num.charAt(0)==="−"?" minus":"")+'">'+num+'</span></div>';
   }
-  el.innerHTML = "<h3>How the demand ahead of you is built</h3>"
-    + '<p class="wf-sub">Central values — the simulation samples each line with noise. The lines reconcile exactly to effective demand. About <strong>'
-    + estShare+'%</strong> of it is estimated rather than counted. Derivations in <a href="#data" data-view-link="data">Data &amp; sources</a>.</p>'
+  el.innerHTML = "<h3>Demand ahead of you</h3>"
+    + '<p class="wf-sub">Central values, sampled each run; lines reconcile exactly. ~<strong>'
+    + estShare+'%</strong> estimated. Derivations: <a href="#data" data-view-link="data">Data &amp; sources</a>.</p>'
     + row("<strong>Filed I-485s ahead</strong> <span class=\"tag pub\">Published</span>",
-          "USCIS pending inventory, earlier priority dates in "+lineName()+", dependents included.", fmt(br.filed))
+          "USCIS inventory, earlier dates, dependents included.",
+          '<span id="wf-filed-num" aria-hidden="true">'+fmt(br.filed)+'</span><span class="sr-only">'+fmt(br.filed)+'</span>')
     + row("<strong>+ Estimated unfiled demand</strong> <span class=\"tag mod\">Modeled</span>",
           q.unfiledMonths>0
-            ? fmt(c.unfiledMonthly)+"/month × "+q.unfiledMonths+" priority-date months past the filing horizon ("+horizonLabel+"). Rate set near the filed pace of the last fully observed priority-date year, dependents included — an extrapolation, not a count."
-            : "Your priority date is inside the inventory horizon ("+horizonLabel+"), so the filed count already covers your cohort.",
+            ? fmt(c.unfiledMonthly)+"/mo × "+q.unfiledMonths+" months past horizon ("+horizonLabel+") — extrapolation, not a count."
+            : "Inside inventory horizon ("+horizonLabel+") — filed count covers you.",
           "+"+fmt(br.unfiled))
     + row("<strong>+ Unlisted people ahead</strong> <span class=\"tag mod\">Modeled</span>",
-          "+"+br.addonPct+"% of filed: consular-processing cases (the inventory is adjustment-of-status only) plus eligible-but-not-yet-filed people inside the horizon. Same whether or not you have filed — not a dependents add-on.",
+          "+"+br.addonPct+"% of filed: consular + eligible-unfiled. Same filed or not; not dependents.",
           "+"+fmt(br.addonAmt))
     + row("<strong>− Dedup / overlap discount</strong> <span class=\"tag mod\">Modeled</span>",
-          "Removes double-counting: many people sit in both the EB-2 and EB-3 queues after a downgrade or upgrade (overlap factor "+br.overlap+" for this line).",
+          "People in both EB-2 and EB-3 queues (overlap "+br.overlap+").",
           "−"+fmt(br.dedup))
-    + row("<strong>Effective demand ahead of you</strong>",
-          "What the simulation actually clears, at "+fmt(d.supply)+" visas/year with "+d.attr+"%/year queue exits and +"+d.addon+"% unlisted demand — this line's modeled assumptions, sampled with noise each run.",
-          fmt(sim.effective), "total")
+    + row("<strong>Effective demand ahead</strong>",
+          "Cleared at "+fmt(d.supply)+" visas/yr · "+d.attr+"%/yr exits · +"+d.addon+"% unlisted (sampled).",
+          '<span id="wf-total-num" aria-hidden="true">'+fmt(sim.effective)+'</span><span class="sr-only">'+fmt(sim.effective)+'</span>', "total")
     + '<details class="queue-details"><summary>See the queue by year ▸</summary>'
     + '<p class="queue-sub" id="queue-sub"></p>'
     + '<div class="queue-bar" id="queue-bar" role="img" aria-label="Bar showing applications ahead of you, grouped by priority-date year"></div>'
@@ -1676,51 +1852,41 @@ function renderFiling(sim){
   var faCurrent = f.faCurrent;
   var eligible = f.zone==="eligible" || f.zone==="current";
   var borderline = f.zone==="borderline";
-  var grid = '<div class="filing-grid">'
-    + '<div class="stat"><div class="sv">'+MONTHS[state.month-1]+" "+state.year+'</div><div class="sl">Your priority date</div></div>'
-    + '<div class="stat"><div class="sv">'+fmtCutoff(b.dff)+'</div><div class="sl">Dates for Filing, '+lineName()+' (Jan 2027)</div></div>'
-    + '<div class="stat"><div class="sv">'+fmtCutoff(b.fa)+'</div><div class="sl">Final Action, '+lineName()+' (Jan 2027)</div></div>'
-    + '<div class="stat"><div class="sv">Filing chart</div><div class="sl">USCIS accepts <strong>Dates for Filing</strong> for Jan 2027 employment-based filings</div></div>'
-    + '</div>';
+  var grid = ""; /* timeline below carries the three dates; no duplicate grid */
   var standHtml = '<div class="stand" id="stand"></div><p class="stand-note" id="stand-sub"></p>';
   var switchNote = "";
   if(state.cat==="EB2" || state.cat==="EB3"){
     var other = state.cat==="EB2" ? "EB3" : "EB2";
     var od = BULLETIN[state.country][other].dff;
     if(JSON.stringify(od)===JSON.stringify(b.dff) && b.dff!=="C")
-      switchNote = " Switching between EB-2 and EB-3 today would <strong>not</strong> unlock filing — both filing charts for "
-        + country().short+" sit at "+fmtDateArr(b.dff)+".";
+      switchNote = " EB-2↔EB-3 switching wouldn't unlock filing — both charts sit at "+fmtDateArr(b.dff)+".";
   }
   if(state.status==="pending"){
     var earlierWindow = state.exception && f.zone==="cannot";
-    el.innerHTML = '<p class="filing-answer">You\'ve <span class="pct">already filed</span> — this door is behind you.</p>'
+    el.innerHTML = '<p class="filing-answer">You\'ve <span class="pct">already filed</span>.</p>'
       + '<p class="filing-body">'
       + (earlierWindow
-          ? 'You filed in an earlier window (or under another petition), so your I-485 stays pending even though your '+pdLabel
-            + ' priority date is now past the January 2027 Dates for Filing cutoff for '+lineName()+' ('+fmtDateArr(b.dff)
-            + ') — the chart retrogressed behind you, it doesn\'t un-file your case. What remains is Final Action reaching your date'
-          : 'Your I-485 is pending, so the filing chart no longer gates you; what remains is Final Action reaching '+pdLabel)
-      + (faCurrent ? " — and it already has, so approval is imminent: processing (adjudication, medicals, RFEs), not queue."
-        : faMI!==null ? ", still <strong>"+pdGapText(pdMI-faMI)+"</strong> past the January 2027 Final Action date ("+fmtDateArr(b.fa)+")."
+          ? 'Filed earlier; retrogression doesn\'t un-file your case. Remaining: Final Action reaching '+pdLabel
+          : 'Filing chart no longer gates you. Remaining: Final Action reaching '+pdLabel)
+      + (faCurrent ? " — done: approval is processing, not queue."
+        : faMI!==null ? " — <strong>"+pdGapText(pdMI-faMI)+"</strong> past Jan 2027 Final Action ("+fmtDateArr(b.fa)+")."
         : ".")
-      + ' Keep EAD/Advance Parole renewals, medicals, and address updates current while you wait.</p>' + grid + standHtml;
+      + ' Keep EAD/Advance Parole, medicals, address current.</p>' + grid + standHtml;
     return;
   }
   if(eligible){
     el.innerHTML = '<p class="filing-answer">Yes — <span class="pct">you can file now</span>.</p>'
       + '<p class="filing-body">Your '+pdLabel+' priority date is '
       + (faCurrent
-          ? 'already earlier than Final Action for '+lineName()+' — you are <strong>current</strong>, a visa number is available today, and approval is imminent once a filed case is processed (modeled ~8 months, roughly 6–12, of I-485 processing). This is <strong>file now vs already pending</strong>, not a queue wait.'
-          : 'earlier than the January 2027 Dates for Filing cutoff ('+fmtDateArr(b.dff)+') for '+lineName()
-            + ', and USCIS is accepting the Dates for Filing chart this month. It doesn\'t need to say “Current” — earlier than the cutoff is enough. Filing promptly matters: it lets you apply for a <strong>work permit (EAD) and travel permit (Advance Parole)</strong> while the I-485 pends, approval can follow within months once Final Action reaches you instead of trailing a late filing, and a filed case is safer if dates retrogress.')
-      + ' Confirm eligibility (status, admissibility, job offer) with an attorney — this panel only reads the charts.</p>' + grid + standHtml;
+          ? 'beats Final Action ('+lineName()+') — <strong>current</strong>; number available today, approval ~8 months after filing. <strong>File now</strong>, before any retrogression.'
+          : 'beats Jan 2027 Dates for Filing ('+fmtDateArr(b.dff)+', '+lineName()+'), and USCIS accepts that chart — “Current” isn\'t required. File promptly for <strong>EAD + Advance Parole</strong> while pending; safer if dates retrogress.')
+      + ' Attorney confirms eligibility.</p>' + grid + standHtml;
     return;
   }
   if(borderline){
-    el.innerHTML = '<p class="filing-answer">Maybe — <span class="pct">your exact day decides</span>.</p>'
-      + '<p class="filing-body">Your priority month is the Dates for Filing month for '+lineName()+' ('+fmtDateArr(b.dff)
-      + '), and this page only knows month + year. If your exact priority date is earlier than '+fmtDateArr(b.dff)
-      + ', you can file in January 2027 (USCIS is using the filing chart) and apply for EAD/Advance Parole while it pends; if not, you wait for the chart to advance past your day.</p>' + grid + standHtml;
+    el.innerHTML = '<p class="filing-answer">Maybe — <span class="pct">exact day decides</span>.</p>'
+      + '<p class="filing-body">Your month is the filing-chart month ('+lineName()+': '+fmtDateArr(b.dff)
+      + '). Earlier than that day? File now (EAD/Advance Parole while pending). Otherwise wait for the chart to pass your day.</p>' + grid + standHtml;
     return;
   }
   /* Not eligible: estimate when Dates for Filing reaches the PD. Method:
@@ -1734,18 +1900,15 @@ function renderFiling(sim){
     [state.cat,state.year,state.month,0,"pending"].join("|")+"|filing|"+d.supply+"|"+d.attr+"|"+d.addon);
   var windowHtml = '<p class="filing-window"><strong>Estimated filing window: '
     + fmtMI(START+fsim.p20)+" – "+fmtMI(START+fsim.p80)+'</strong> (median '+fmtMI(START+fsim.p50)
-    + ') <span class="tag est">Estimated</span><br>Method: Dates for Filing currently leads Final Action by about '
-    + Math.round(lead)+' priority-date months in this line; we assume that lead holds and run the same queue simulation for when Final Action reaches '
-    + fmtMI(targetMI)+'. Rougher than the headline — the State Department sets the filing chart by judgment, it can retrogress, and in some months USCIS accepts only the Final Action chart, which would push filing later.'
-    + (fsim.p50>=sim.p50 ? ' Note the median filing estimate is not ahead of the median current date here — the filing chart may not buy you much lead in this line.' : '')
+    + ') <span class="tag est">Estimated</span><br>Assumes the filing chart keeps its ~'
+    + Math.round(lead)+'-month lead over Final Action (same simulation to '+fmtMI(targetMI)
+    + '). Rougher than the headline: chart is set by judgment, can retrogress, and USCIS sometimes accepts Final Action only.'
+    + (fsim.p50>=sim.p50 ? ' Median filing isn\'t ahead of median current here — little lead to buy.' : '')
     + '</p>';
   el.innerHTML = '<p class="filing-answer">Not yet — the filing door is <span class="pct">'
     + pdGapText(pdMI-dffMI)+'</span> away.</p>'
-    + '<p class="filing-body">January 2027 Dates for Filing for '+lineName()+' is <strong>'+fmtDateArr(b.dff)
-    + '</strong>; your priority date is '+pdLabel+', and Final Action ('+fmtDateArr(b.fa)+') is '
-    + pdGapText(pdMI-faMI)+' behind you. USCIS <strong>is</strong> using the Dates for Filing chart this month — the chart just hasn\'t reached you. '
-    + 'That\'s why step 4 above is set to <strong>not filed</strong>: until your date is earlier than the accepted cutoff, there is no I-485 to have pending in this line (the earlier-window exception aside). '
-    + 'When the chart reaches you, filing unlocks applications for a <strong>work permit (EAD) and travel permit (Advance Parole)</strong> while the I-485 pends — for many people that, not the green card itself, is the nearest life-changing milestone.'
+    + '<p class="filing-body">Jan 2027 Dates for Filing ('+lineName()+'): <strong>'+fmtDateArr(b.dff)
+    + '</strong>; yours: '+pdLabel+'; Final Action '+pdGapText(pdMI-faMI)+' behind. USCIS accepts the filing chart — it just hasn\'t reached you, so step 4 is <strong>not filed</strong>. When it does, filing unlocks <strong>EAD + Advance Parole</strong> while pending.'
     + switchNote + '</p>' + grid + windowHtml + standHtml;
 }
 function renderModelAgree(trend, sim, alreadyCurrent, unavailable){
@@ -1753,12 +1916,12 @@ function renderModelAgree(trend, sim, alreadyCurrent, unavailable){
   if(!unavailable && !alreadyCurrent && trend && trend.months!==null
      && Math.abs(trend.months-sim.p50)>=18){
     var why = trend.months<sim.p50
-      ? "The trend extends recent cutoff speed in a straight line and ignores how many people are packed ahead of your date (filed plus modeled unfiled) and the yearly visa cap; the simulation counts that queue and divides by supply. A cutoff that recently moved through thin priority-date years can look fast right up until it hits dense ones — which is what the simulation is pricing."
-      : "The trend extrapolates a stretch when the cutoff barely moved — retrogression or a stall — as if it lasts forever; the simulation counts the queue ahead against yearly supply and queue exits, so it can see clearing the trend misses. If the stall persists, the trend is the warning to take seriously.";
-    el.innerHTML = "<strong>Why do models disagree here?</strong> Bulletin trend says <strong>"
-      + fmtMI(START+trend.months)+"</strong>; queue simulation median is <strong>"+fmtMI(START+sim.p50)
-      + "</strong> — about "+fmtDur(Math.abs(trend.months-sim.p50))+" apart. "+why
-      + " The simulation is the headline because it uses the queue; the gap itself is the uncertainty signal.";
+      ? "Trend extends cutoff speed, ignoring queue density + yearly cap; simulation counts both. Fast through thin years ≠ fast through dense ones."
+      : "Trend extrapolates a stall forever; simulation sees queue clearing via supply + exits. If the stall persists, trend is the warning.";
+    el.innerHTML = "<strong>Models disagree:</strong> trend <strong>"
+      + fmtMI(START+trend.months)+"</strong> vs simulation <strong>"+fmtMI(START+sim.p50)
+      + "</strong> ("+fmtDur(Math.abs(trend.months-sim.p50))+" apart). "+why
+      + " Simulation is the headline; the gap = uncertainty.";
   } else {
     /* Models agree: say nothing here — the full explanation lives in
        How it works. Forecast keeps divergence copy only. */
@@ -1778,14 +1941,15 @@ function render(){
   if(ySel) ySel.setAttribute("aria-invalid", state.year?"false":"true");
   if(pdValid) renderStatusUI(deriveStatus());
   if(!pdValid){
+    cancelAnim(); anim.cur=null; anim.curCounts=null; anim.lastSig="";
     $("hero-eyebrow").textContent = lineName()+" · priority date needed";
     $("hero-answer").innerHTML = 'Pick your <span class="pct">priority date</span>';
-    $("hero-sub").innerHTML = "Priority date = your place in line; forecast needs it. Pick <strong>month + year</strong> above.";
-    $("whatif-sub").textContent = "Pick your priority-date month + year above and every line gets priced against your current one.";
+    $("hero-sub").innerHTML = "Pick <strong>month + year</strong> above.";
+    $("whatif-sub").textContent = "Pick month + year above to price every line.";
     $("whatif-verdict").textContent = "No priority date, no race.";
     $("whatif-grid").innerHTML = "";
     $("whatif-note").textContent = "";
-    $("filing-panel").innerHTML = '<p class="filing-body">Pick your priority-date month + year above and this panel reads the January 2027 filing chart against it.</p>';
+    $("filing-panel").innerHTML = '<p class="filing-body">Pick month + year above; this panel reads the Jan 2027 filing chart.</p>';
     $("waterfall").innerHTML = "";
     $("niw-panel").innerHTML = "";
     var sw0=$("status-warn"); if(sw0) sw0.classList.remove("show");
@@ -1807,7 +1971,7 @@ function render(){
   var pdMI = mi(state.year,state.month);
   var alreadyCurrent = b.fa==="C" || (!unavailable && pdMI < mi(b.fa[0],b.fa[1]));
   var cutoffNote = (!unavailable && b.fa!=="C" && pdMI===mi(b.fa[0],b.fa[1]))
-    ? " Your priority month matches the Final Action month — your exact day decides whether you're already current; check the bulletin." : "";
+    ? " Your month matches Final Action month — <strong>exact day decides</strong> if you're current." : "";
 
   var pdLabel = MONTHS_FULL[state.month-1]+" "+state.year;
   $("hero-eyebrow").textContent = lineName()+" · priority date "+pdLabel+" · "+
@@ -1824,8 +1988,16 @@ function render(){
     : {text:"20% chance by "+fmtMI(START+sim.p20)+" · 50% by "+fmtMI(START+sim.p50)+" · 80% by "+fmtMI(START+sim.p80)};
   modelExplain(trend, bounds);
   renderModelAgree(trend, sim, alreadyCurrent, unavailable);
+  /* Animation targets only — hero/marker text below vends instantly. */
+  var heroCount = (unavailable || alreadyCurrent) ? null
+    : state.model==="sim" ? q.filed
+    : state.model==="supply" ? sim.effective : null;
+  registerCounts(sim.effective, q.filed, heroCount,
+    heroCount===null ? "none" : state.model==="sim" ? "filed" : "effective");
+  anim.curveDrawnRender = false;
+  var prevHeroText = $("hero-answer").textContent;
   var converterNote = (state.cat==="EB1" && !alreadyCurrent && !unavailable)
-    ? " <strong>EB-1 optimism warning:</strong> this estimate does not add future EB-2/EB-3 converters carrying earlier priority dates who may move into EB-1 ahead of you — the true EB-1 queue can grow from the side, so treat EB-1 dates as optimistic."
+    ? " <strong>EB-1 optimism warning:</strong> future EB-2/3 converters with earlier dates aren't counted — EB-1 can fill from the side; treat dates as optimistic."
     : "";
   function setMarkers(l20,v20,n20,l50,v50,n50,l80,v80,n80){
     $("mp20").textContent=l20; $("m20").textContent=v20; $("mn20").textContent=n20;
@@ -1834,38 +2006,38 @@ function render(){
   }
   if(unavailable){
     $("hero-answer").innerHTML = 'Unavailable <span class="pct">this month</span>';
-    $("hero-sub").innerHTML = "Jan 2027: "+lineName()+" Final Action <strong>Unavailable</strong> — no numbers issued, any date. No honest date until numbers resume (usually October). Check next bulletin.";
+    $("hero-sub").innerHTML = lineName()+" Final Action <strong>Unavailable</strong> (Jan 2027) — no numbers, any date. No honest date until they resume (usually October).";
     setMarkers("20% chance by","—","","50% chance by","—","","80% chance by","—","");
     setCurveVisible(false);
   } else if(alreadyCurrent){
     $("hero-answer").innerHTML = 'Your date is <span class="pct">current now</span>';
     var faText = b.fa==="C"
-      ? "Final Action for "+lineName()+" is <strong>Current</strong> (Jan 2027) — no cutoff"
-      : "Your date precedes Jan 2027 Final Action ("+fmtDateArr(b.fa)+") for "+lineName();
-    $("hero-sub").innerHTML = faText + ", so a visa number is available now — no forecast needed. " +
+      ? lineName()+" Final Action <strong>Current</strong> (Jan 2027)"
+      : "Your date beats Jan 2027 Final Action ("+fmtDateArr(b.fa)+", "+lineName()+")";
+    $("hero-sub").innerHTML = faText + " — number available now. " +
       (state.status==="pending"
-        ? "Already pending and current — approval is imminent: processing, not queue. Keep medical/documents and EAD/Advance Parole current; answer RFEs promptly."
-        : "File now vs already pending: in the U.S. and eligible? File the I-485 now (approval then trails by processing, modeled ~8 months); else consular processing. Don't wait — dates can retrogress; a filed case is safer.");
-    setMarkers("20% chance by","Now","Good luck: more visas, more exits ahead.",
-               "50% chance by","Now","Coin flip — as likely earlier as later. This is the headline number.",
-               "80% chance by","Now","Plan around this date.");
+        ? "Pending + current: approval is processing. Keep documents/EAD/Advance Parole current."
+        : "<strong>File now</strong> if eligible (approval ~8 months later); else consular. Dates can retrogress.");
+    setMarkers("20% chance by","Now","More visas, more exits.",
+               "50% chance by","Now","Coin flip — the headline.",
+               "80% chance by","Now","Plan around this.");
     setCurveVisible(false);
   } else if(state.model==="trend" && (!trend || trend.months===null)){
     $("hero-answer").innerHTML = 'No trend <span class="pct">to extend</span>';
     $("hero-sub").innerHTML = (!trend
-      ? "Current in Jan 2022 and Jan 2026 — no verified rate to extend; inventing one = fake precision. Use simulation for a range."
-      : lineName()+" Final Action didn't advance over the "+(trend.fallback?"last 12 months":"last 5 years")+", so trend gives no date. Simulation handles this better.") + cutoffNote;
+      ? "Current in Jan 2022 and 2026 — no rate to extend. Use simulation."
+      : lineName()+" didn't advance over the "+(trend.fallback?"last 12 months":"last 5 years")+" — trend gives no date.") + cutoffNote;
     setMarkers("Trend date","—","No verified rate.",
                "Simulation 50% by",fmtMI(START+sim.p50),"Recommended model, for comparison.",
-               "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this date.");
+               "Simulation 80% by",fmtMI(START+sim.p80),"Plan around this.");
     setCurveVisible(true);
     drawCurve(sim, null);
   } else if(state.model==="trend"){
     $("hero-answer").innerHTML = 'Trend says <span class="pct">'+fmtMI(START+trend.months)+'</span>';
-    var winWords = trend.fallback ? "last 12 months" : "last 5 years";
-    $("hero-sub").innerHTML = lineName()+" Final Action advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> over "+winWords+" ("+fmtDateArr(trend.faThen)+" "+trend.startLabel+" → "+fmtDateArr(b.fa)+" Jan 2027) = <strong>"+trend.rate.toFixed(2)+" PD-months/month</strong>"
-      + (trend.fallback ? ". Current in Jan 2022 — no clean 5-year rate; this window is more optimistic" : ", bad years included")
-      + ". Extending across the "+Math.round(trend.gap)+" months to your date: <strong>"+fmtMI(START+trend.months)+"</strong> (amber line). Gap vs simulation = what a straight line misses." + cutoffNote + converterNote;
+    var winWords = trend.fallback ? "12 months" : "5 years";
+    $("hero-sub").innerHTML = lineName()+" advanced <strong>"+trend.advance.toFixed(1).replace(/\.0$/,"")+" months</strong> in "+winWords+" ("+fmtDateArr(trend.faThen)+" → "+fmtDateArr(b.fa)+") = <strong>"+trend.rate.toFixed(2)+" PD-months/mo</strong>"
+      + (trend.fallback ? " (Current in Jan 2022 — no 5-year rate; optimistic)" : "")
+      + ". Across your "+Math.round(trend.gap)+"-month gap: <strong>"+fmtMI(START+trend.months)+"</strong> (amber). Gap vs simulation = what a straight line misses." + cutoffNote + converterNote;
     setMarkers("Final Action "+trend.startLabel.replace("January","Jan"),fmtDateArr(trend.faThen),"Cutoff then.",
                "Trend date",fmtMI(START+trend.months),"If that speed continues.",
                "Simulation 50% by",fmtMI(START+sim.p50),"Recommended model, for comparison.");
@@ -1873,7 +2045,7 @@ function render(){
     drawCurve(sim, {type:"trend", months:trend.months});
   } else if(state.model==="supply"){
     $("hero-answer").innerHTML = 'Between <span class="pct">'+fmtMI(START+bounds.earliest)+'</span> and '+fmtMI(START+bounds.latest);
-    $("hero-sub").innerHTML = "Pure division, no luck: <strong>"+fmt(sim.effective)+"</strong> effective demand ahead, exits "+d.attr+"%/yr. Generous ("+fmt(d.supply*SUPPLY_BOUNDS.generous)+"/yr): <strong>"+fmtMI(START+bounds.earliest)+"</strong>. Retrogression ("+fmt(d.supply*SUPPLY_BOUNDS.retro)+"/yr): <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue bar). Real supply jumps within — simulation accounts for that." + cutoffNote + converterNote;
+    $("hero-sub").innerHTML = "<strong><span id=\"hero-count\" aria-hidden=\"true\">"+fmt(sim.effective)+"</span><span class=\"sr-only\">"+fmt(sim.effective)+"</span></strong> effective demand, exits "+d.attr+"%/yr. Generous "+fmt(d.supply*SUPPLY_BOUNDS.generous)+"/yr → <strong>"+fmtMI(START+bounds.earliest)+"</strong>; retrogression "+fmt(d.supply*SUPPLY_BOUNDS.retro)+"/yr → <strong>"+fmtMI(START+bounds.latest)+"</strong> (blue). Simulation models the jumps." + cutoffNote + converterNote;
     setMarkers("Earliest (generous supply)",fmtMI(START+bounds.earliest),fmt(d.supply*SUPPLY_BOUNDS.generous)+"/yr, every year.",
                "At base supply",fmtMI(START+bounds.mid),fmt(d.supply)+"/yr, every year.",
                "Latest (retrogression supply)",fmtMI(START+bounds.latest),fmt(d.supply*SUPPLY_BOUNDS.retro)+"/yr, every year.");
@@ -1883,39 +2055,50 @@ function render(){
     $("hero-answer").innerHTML = '<span class="pct">50% chance</span> by '+fmtMI(START+sim.p50);
     var estShareHero = sim.bridge.subtotal>0
       ? (sim.bridge.unfiled+sim.bridge.addonAmt)/sim.bridge.subtotal : 0;
+    var filedHtml = "<strong><span id=\"hero-count\" aria-hidden=\"true\">"+fmt(q.filed)
+      +"</span><span class=\"sr-only\">"+fmt(q.filed)+"</span> filed</strong>";
     var attribution = estShareHero>=0.5
-      ? "Demand ahead of you is <strong>mostly estimated</strong> — about "+Math.round(estShareHero*100)
-        +"% modeled unfiled/unlisted demand against <strong>"+fmt(q.filed)+" filed applications</strong> actually counted — so this is a <strong>rougher forecast</strong> than a filed-queue line. See the demand bridge below."
+      ? "Demand is <strong>mostly estimated</strong> (~"+Math.round(estShareHero*100)
+        +"% modeled vs "+filedHtml+" counted) — <strong>rougher forecast</strong>; bridge below."
       : estShareHero>=0.25
-      ? "Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead plus modeled unfiled demand (about "
-        + Math.round(estShareHero*100)+"% of the total — see the demand bridge below) and 3,000 simulated futures."
-      : "Based on <strong>"+fmt(q.filed)+" filed applications</strong> ahead and 3,000 simulated futures.";
-    $("hero-sub").innerHTML = "A <strong>coin flip</strong> — as likely to beat it as miss it. <strong>Plan around the 80% date ("+fmtMI(START+sim.p80)+")</strong> if you need certainty. " + attribution
-      + " Median wait from January 2027: ~"+(sim.p50<12 ? sim.p50+" months" : (sim.p50/12).toFixed(1)+" years")+"."
+      ? filedHtml+" ahead + modeled unfiled (~"
+        + Math.round(estShareHero*100)+"%; bridge below)."
+      : filedHtml+" ahead.";
+    $("hero-sub").innerHTML = attribution
+      + " Median wait ~"+(sim.p50<12 ? sim.p50+" months" : (sim.p50/12).toFixed(1)+" years")+" from Jan 2027."
       + cutoffNote + converterNote;
-    setMarkers("20% chance by",fmtMI(START+sim.p20),"Good luck: more visas, more exits ahead.",
-               "50% chance by",fmtMI(START+sim.p50),"Coin flip — as likely earlier as later. This is the headline number.",
-               "80% chance by",fmtMI(START+sim.p80),"Plan around this date.");
+    setMarkers("20% chance by",fmtMI(START+sim.p20),"More visas, more exits.",
+               "50% chance by",fmtMI(START+sim.p50),"Coin flip — the headline.",
+               "80% chance by",fmtMI(START+sim.p80),"Plan around this.");
     setCurveVisible(true);
     drawCurve(sim, null);
   }
+  /* Instant vend: text is already final; 150ms crossfade only. */
+  if(!reduceMotion && $("hero-answer").textContent !== prevHeroText){
+    ["hero-answer"].forEach(function(id){
+      var el=$(id); el.classList.remove("vend"); void el.offsetWidth; el.classList.add("vend");
+    });
+    var mr=document.querySelector(".marker-row");
+    if(mr){ mr.classList.remove("vend"); void mr.offsetWidth; mr.classList.add("vend"); }
+  }
   var we=$("worked-example");
   if(we) we.innerHTML = (alreadyCurrent || unavailable)
-    ? "No simulation needed — Jan 2027 bulletin already answers it. Simulation matters with a cutoff + queue; pick such a line to see it."
-    : "Your numbers: <strong>"+fmt(q.filed)+" filed applications</strong> ahead of "+pdLabel+" in "+lineName()+". At ~<strong>"+fmt(d.supply)+" cards/year</strong> and "+d.attr+"% yearly queue exits, division gives one rough answer — but years vary. So we replay the line <strong>3,000 times</strong> with different luck; how often your turn came by each date = the curve.";
+    ? "Jan 2027 bulletin already answers it — simulation needs a cutoff + queue."
+    : "Your numbers: <strong>"+fmt(q.filed)+" filed</strong> ahead ("+pdLabel+", "+lineName()+"), ~<strong>"+fmt(d.supply)+" cards/year</strong>, "+d.attr+"% exits. Replay <strong>3,000×</strong>; turn-by-date frequency = curve.";
 
   renderWaterfall(q, sim);
   drawQueue(q);
-  $("queue-sub").innerHTML = "Filed I-485s by priority-date year — <a href=\"https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667\" target=\"_blank\" rel=\"noopener\">USCIS inventory, Nov 9, 2026</a>."
-    + (q.unfiledMonths>0 ? " Hatched segment = <strong>estimated</strong> unfiled demand past the filing horizon." : "");
+  $("queue-sub").innerHTML = "Filed I-485s by priority year — <a href=\"https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data?combined=&amp;field_native_doc_issue_date_value%5Bvalue%5D%5Bmonth%5D=&amp;field_native_doc_issue_date_value_1%5Bvalue%5D%5Byear%5D=&amp;items_per_page=100&amp;topic_id=20667\" target=\"_blank\" rel=\"noopener\">USCIS, Nov 9, 2026</a>."
+    + (q.unfiledMonths>0 ? " Hatched = <strong>estimated</strong> unfiled." : "");
   $("you-text").innerHTML = unavailable
-    ? "No numbers issued this month, wherever you stand."
+    ? "No numbers this month."
     : alreadyCurrent
     ? "At the front: inside Final Action."
-    : "Segments run up to your priority date ("+pdLabel+").";
+    : "Up to your date ("+pdLabel+").";
   renderFiling(sim);
   drawStand();
   syncUrl();
+  if(!anim.curveDrawnRender) startCountAnim();
 
   renderWhatIf();
 }
@@ -1969,9 +2152,7 @@ function render(){
     var btn=e.target.closest("button[data-model]"); if(!btn) return;
     state.model=btn.dataset.model;
     this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected", x===btn?"true":"false")});
-    render();
-    var cw=document.querySelector(".curve-wrap");
-    cw.classList.remove("switching"); void cw.offsetWidth; cw.classList.add("switching");
+    render(); /* curve morphs to the overlay; hero vends instantly */
   });
   /* The curve is drawn at the panel's pixel width; redraw it (debounced)
      when a resize or rotation changes that width materially. */
